@@ -241,7 +241,26 @@ def run_state_command(args):
         print("\nOptional, after review: add to your existing AGENTS.md (do not replace it):\n"
               "  Project state: run `agentg resume`, then `agentg context TASK` for a task packet.")
         return
-    project = _project(args)
+    root = state.find_root(args.root)
+    if args.command in MUTATING:
+        with state.locked(root) as project:
+            return _dispatch(args, project)
+    return _dispatch(args, state.Project(root))
+
+
+MUTATING = {"add", "freeze", "amend", "claim", "done", "fail", "block", "release", "unblock",
+            "cancel", "retry", "handoff", "conclude", "decide"}
+
+
+def _commit_state(root, message):
+    """Commit only .agentg/state so a worktree branch starts from the claim."""
+    git = ["git", "-C", str(root)]
+    subprocess.run(git + ["add", "--", ".agentg/state"], check=True, capture_output=True)
+    subprocess.run(git + ["commit", "-q", "-m", message, "--", ".agentg/state"], check=True,
+                   capture_output=True)
+
+
+def _dispatch(args, project):
     actor = getattr(args, "actor", None)
     cmd = args.command
     if cmd == "add":
@@ -254,22 +273,39 @@ def run_state_command(args):
             _show(project.get(kind, args.id))
     elif cmd == "freeze":
         _show(project.freeze(args.spec, actor))
+    elif cmd == "amend":
+        _show(project.amend(args.spec, _pairs(args.fields), args.reason, actor))
     elif cmd == "next":
         for task in project.eligible():
             print(f"{task['id']}  {task['title']}  role={task.get('role', '-')}  "
                   f"paths={','.join(task.get('paths', [])) or '-'}")
     elif cmd == "claim":
-        task = project.transition(args.task, "claimed", actor or args.owner, owner=args.owner)
+        owner = args.owner or os.environ.get("AGENTG_OWNER") or "agent"
         if args.worktree:
-            path = state.worktree(project, args.task)
-            task["worktree"] = str(path)
-            project.save("task", task, "worktree", args.owner)
-            print(f"Worktree: {path} (branch agentg/{args.task})")
+            state.worktree_preflight(project, args.task)
+        task = project.transition(args.task, "claimed", actor or owner, owner=owner)
+        if args.worktree:
+            try:
+                _commit_state(project.root, f"agentg: claim {args.task} for {owner}")
+                path = state.worktree(project, args.task)
+            except subprocess.CalledProcessError:
+                project.transition(args.task, "todo", owner)  # do not strand the claim
+                raise
+            print(f"Worktree: {path} (branch agentg/{args.task}). Work and record state there; "
+                  "merge the branch back when done.")
         _show(task)
     elif cmd in ("done", "fail", "block", "release", "unblock", "cancel", "retry"):
         target = {"done": "done", "fail": "failed", "block": "blocked", "release": "todo",
                   "unblock": "todo", "cancel": "cancelled", "retry": "todo"}[cmd]
         extra = {"reason": args.reason} if args.reason else {}
+        caller = os.environ.get("AGENTG_OWNER")
+        current = project.get("task", args.task)
+        if caller and current["status"] == "claimed" and current.get("owner") not in (None, caller):
+            raise ValueError(f"{args.task} is claimed by {current['owner']}, not {caller}")
+        if cmd == "done" and args.evidence:
+            fields = {"task": args.task, "summary": args.evidence, "level": args.level,
+                      "outcome": args.outcome, "artifacts": args.artifacts}
+            print(f"Recorded {project.add('evidence', fields, actor)['id']}")
         _show(project.transition(args.task, target, actor, **extra))
     elif cmd == "handoff":
         task = project.get("task", args.task)
@@ -278,7 +314,8 @@ def run_state_command(args):
         project.save("task", task, "handoff", actor)
         print(f"Handoff recorded for {args.task}; previous handoffs remain in log.jsonl only.")
     elif cmd == "conclude":
-        _show(project.conclude(args.spec, args.hypothesis, args.status, args.evidence, actor))
+        _show(project.conclude(args.spec, args.hypothesis, args.status, args.evidence, actor,
+                               revise=args.revise))
     elif cmd == "decide":
         _show(project.decide(args.decision, args.choice, args.by, args.rationale or ""))
     elif cmd == "status":
@@ -314,9 +351,10 @@ def run_state_command(args):
         out.parent.mkdir(parents=True, exist_ok=True)
         if args.overview:
             rows = []
-            for other in [project.root] + [Path(p) for p in args.overview]:
+            for index, other in enumerate([project.root] + [Path(p) for p in args.overview]):
                 proj = state.Project(state.find_root(other))
-                link = proj.root / ".agentg/build/dashboard.html"
+                # Pages go next to the overview; other projects are only read.
+                link = out.parent / "projects" / f"{index:02d}-{proj.root.name}.html"
                 link.parent.mkdir(parents=True, exist_ok=True)
                 link.write_text(dashboard.render(proj, proj.validate(), link.parent))
                 rows.append((proj.meta.get("name", proj.root.name),
@@ -365,10 +403,15 @@ def main():
     freeze = sub.add_parser("freeze", help="fix a spec's criteria before testing")
     freeze.add_argument("spec")
     freeze.add_argument("--actor")
+    amend = sub.add_parser("amend", help="change a spec with a reason; re-freezes changed criteria")
+    amend.add_argument("spec")
+    amend.add_argument("fields", nargs="+")
+    amend.add_argument("--reason", required=True)
+    amend.add_argument("--actor")
     sub.add_parser("next", help="list tasks eligible to start")
     claim = sub.add_parser("claim", help="take ownership of an eligible task")
     claim.add_argument("task")
-    claim.add_argument("--owner", required=True)
+    claim.add_argument("--owner", help="defaults to $AGENTG_OWNER or 'agent'")
     claim.add_argument("--worktree", action="store_true", help="create Git worktree agentg/TASK")
     claim.add_argument("--actor")
     for name in ("done", "fail", "block", "release", "unblock", "cancel", "retry"):
@@ -376,6 +419,11 @@ def main():
         p.add_argument("task")
         p.add_argument("--reason")
         p.add_argument("--actor")
+        if name == "done":
+            p.add_argument("--evidence", help="record evidence with this summary, then finish")
+            p.add_argument("--level", choices=state.LEVELS, default="execution")
+            p.add_argument("--outcome", choices=state.OUTCOMES)
+            p.add_argument("--artifacts", help="comma-separated output paths to hash")
     handoff = sub.add_parser("handoff", help="replace a task's handoff note (bounded)")
     handoff.add_argument("task")
     handoff.add_argument("text", nargs="+")
@@ -386,6 +434,7 @@ def main():
     conclude.add_argument("status", choices=state.HYPOTHESIS_STATES[1:])
     conclude.add_argument("--evidence", nargs="+", default=[])
     conclude.add_argument("--actor")
+    conclude.add_argument("--revise", action="store_true", help="replace an earlier conclusion")
     decide = sub.add_parser("decide", help="record a decision (humans for needs_human)")
     decide.add_argument("decision")
     decide.add_argument("--choice", required=True)

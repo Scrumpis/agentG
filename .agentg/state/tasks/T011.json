@@ -1,0 +1,15 @@
+{
+  "created": "2026-12-03T21:59:16.879615+00:00",
+  "depends_on": [],
+  "id": "T011",
+  "owner": "agent",
+  "paths": [
+    "tools",
+    "tests/test_audit.py"
+  ],
+  "role": "implementation-agent",
+  "spec": "S004",
+  "status": "claimed",
+  "title": "Audit fixes from review and own audit",
+  "updated": "2026-12-03T21:59:17.169268+00:00"
+}

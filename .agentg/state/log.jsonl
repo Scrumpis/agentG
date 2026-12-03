@@ -56,3 +56,10 @@
 {"event": "add", "id": "E014", "kind": "evidence", "time": "2026-12-03T21:23:35+00:00"}
 {"event": "conclude:H1:inconclusive", "id": "S003", "kind": "spec", "time": "2026-12-03T21:23:35+00:00"}
 {"event": "status:done", "id": "T010", "kind": "task", "time": "2026-12-03T21:23:36+00:00"}
+{"event": "add", "id": "E015", "kind": "evidence", "time": "2026-12-03T21:59:16.737679+00:00"}
+{"event": "add", "id": "S004", "kind": "spec", "time": "2026-12-03T21:59:16.807687+00:00"}
+{"event": "add", "id": "T011", "kind": "task", "time": "2026-12-03T21:59:16.880610+00:00"}
+{"event": "add", "id": "T012", "kind": "task", "time": "2026-12-03T21:59:16.951269+00:00"}
+{"event": "add", "id": "T013", "kind": "task", "time": "2026-12-03T21:59:17.026547+00:00"}
+{"event": "add", "id": "T014", "kind": "task", "time": "2026-12-03T21:59:17.099132+00:00"}
+{"actor": "agent", "event": "status:claimed", "id": "T011", "kind": "task", "time": "2026-12-03T21:59:17.170067+00:00"}

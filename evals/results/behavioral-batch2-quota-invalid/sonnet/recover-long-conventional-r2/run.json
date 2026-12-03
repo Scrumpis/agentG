@@ -1,0 +1,73 @@
+{
+  "scenario": "recover-long",
+  "condition": "conventional",
+  "rep": 2,
+  "model": "sonnet",
+  "score": null,
+  "critical": [],
+  "notes": [
+    "invalid: no valid answer.json"
+  ],
+  "elapsed_s": 4.8,
+  "exit": 1,
+  "cost_usd": 0.014530600000000001,
+  "num_turns": 2,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 3209,
+    "cache_read_input_tokens": 5206,
+    "output_tokens": 117,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 3209,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 117,
+        "cache_read_input_tokens": 5206,
+        "cache_creation_input_tokens": 3209,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3209
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "final_message": "You've hit your 5-hour limit \u00b7 resets 4:20pm (America/Detroit)",
+  "command": [
+    "claude",
+    "--model",
+    "sonnet",
+    "--output-format",
+    "json",
+    "--tools",
+    "Read,Write,Edit,Bash,Glob,Grep",
+    "--allowedTools",
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "Bash(python3 *)",
+    "Bash(ls *)",
+    "Bash(cat *)",
+    "Bash(git status*)",
+    "Bash(git log*)",
+    "Bash(git diff*)",
+    "--max-turns",
+    "40"
+  ]
+}

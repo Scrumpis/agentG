@@ -52,10 +52,6 @@ class GraderControls(unittest.TestCase):
             self.assertEqual(p.validate(), [])
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 class InvalidRuns(unittest.TestCase):
     def test_missing_answer_is_invalid_not_critical(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -75,3 +71,7 @@ class StressFixtures(unittest.TestCase):
             for note in base["notes"]:
                 self.assertIn(note, spec["notes"])
         self.assertGreater(len(build.notes_md("recover-long")), 5 * len(build.notes_md("recover")))
+
+
+if __name__ == "__main__":
+    unittest.main()

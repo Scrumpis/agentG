@@ -122,8 +122,9 @@ def render(project, problems, out_dir=None):
     findings = _table(["Evidence", "Task", "Level", "Outcome", "Bears on", "Summary"], [
         (escape(e["id"]), escape(e.get("task", "")), escape(e["level"]), escape(e["outcome"]),
          escape(f"{e.get('spec', '')}/{e.get('hypothesis', '')}" if e.get("hypothesis") else ""),
-         escape(e["summary"])) for e in evidence])
-    quality = {lvl: sum(1 for e in evidence if e["level"] == lvl)
+         escape(e["summary"]) + (f" <b>[superseded by {escape(e['superseded_by'])}]</b>"
+                                 if e.get("superseded_by") else "")) for e in evidence])
+    quality = {lvl: sum(1 for e in evidence if e["level"] == lvl and not e.get("superseded_by"))
                for lvl in ("execution", "regression", "analysis", "independent")}
     quality_html = "".join(f'<div class="card"><span class=muted>{k}</span><b>{v}</b></div>'
                            for k, v in quality.items())

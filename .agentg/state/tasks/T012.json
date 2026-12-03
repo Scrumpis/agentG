@@ -1,0 +1,14 @@
+{
+  "created": "2026-12-03T21:59:16.950481+00:00",
+  "depends_on": [
+    "T011"
+  ],
+  "id": "T012",
+  "paths": [
+    "evals/behavioral"
+  ],
+  "role": "validation-engineer",
+  "spec": "S004",
+  "status": "todo",
+  "title": "Harder behavioral scenarios and execution metrics"
+}

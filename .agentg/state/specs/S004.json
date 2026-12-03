@@ -1,0 +1,15 @@
+{
+  "acceptance": [
+    "independent review findings fixed or documented",
+    "concurrency/worktree/staleness/amendment tests pass and fail on pre-fix code",
+    "harder scenarios graded symmetrically with grader controls",
+    "total execution tokens/tool calls/cost measured per condition",
+    "portable local-model method documented",
+    "PanAsm pilot criteria and decisions written"
+  ],
+  "created": "2026-12-03T21:59:16.806548+00:00",
+  "id": "S004",
+  "kind": "engineering",
+  "status": "active",
+  "title": "0.2 pilot readiness: audit, harder evaluation, simplification"
+}

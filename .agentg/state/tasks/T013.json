@@ -1,0 +1,14 @@
+{
+  "created": "2026-12-03T21:59:17.025801+00:00",
+  "depends_on": [
+    "T012"
+  ],
+  "id": "T013",
+  "paths": [
+    "evals/portable"
+  ],
+  "role": "validation-engineer",
+  "spec": "S004",
+  "status": "todo",
+  "title": "Portable local-model evaluation method"
+}

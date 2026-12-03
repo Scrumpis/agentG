@@ -1,0 +1,15 @@
+{
+  "created": "2026-12-03T21:59:17.098238+00:00",
+  "depends_on": [
+    "T012",
+    "T013"
+  ],
+  "id": "T014",
+  "paths": [
+    "docs"
+  ],
+  "role": "implementation-agent",
+  "spec": "S004",
+  "status": "todo",
+  "title": "Pilot readiness docs"
+}
