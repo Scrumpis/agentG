@@ -2,7 +2,10 @@
   "blocks": [
     "T009"
   ],
+  "by": "Scrumpis",
   "created": "2026-12-03T17:24:41+00:00",
+  "decided": "2026-12-03T22:42:56.554444+00:00",
+  "decision": "approve",
   "id": "D001",
   "needs_human": true,
   "options": [
@@ -11,5 +14,6 @@
     "reject"
   ],
   "question": "Approve agentG 0.2 policy additions and licensing before any downstream pilot?",
-  "status": "pending"
+  "rationale": "Approved for one bounded PanAsm pilot on a separate cluster, pinned to this commit. Not a release, merge or licence; licensing unchanged. No new features until pilot lessons.",
+  "status": "decided"
 }

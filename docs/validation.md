@@ -1,3 +1,15 @@
+# Validation records
+
+**Current status (0.2.0 candidate, 2026-12-03):** the deterministic rules are
+tested (79 unit tests, multi-process locking and worktree-merge tests). The
+behavioral evaluations are **inconclusive**: in synthetic scenarios, models
+made almost no critical errors with conventional instructions, with 0.1.0, or
+with 0.2.0, so no behavioral benefit of agentG has been measured. 0.2.0 costs
+about 33–38% more measured tokens per agentic run. It is approved only for a
+bounded PanAsm pilot, which is the first real-use test. Details are in the
+revision-2 section at the end; older sections are kept as written, and their
+figures are superseded where a later section remeasures them.
+
 # Validation of candidate 0.1.0
 
 Date: 2026-11-02. Executor, implementation author and initial evaluator: the

@@ -1,0 +1,18 @@
+{
+  "artifacts": [
+    "docs/adoption-panasm.md"
+  ],
+  "created": "2026-12-03T22:42:59.532003+00:00",
+  "id": "E024",
+  "level": "execution",
+  "observed": "2026-12-03T22:18:48.384908+00:00",
+  "outcome": "n/a",
+  "revision": "eeac5a3e3072bfa728a341fff341f190759b7282+dirty",
+  "sha256": {
+    "docs/adoption-panasm.md": "b227205d4672eaf82a13c50384e7aae1211f9c1cd3358ba7885f124f396a82ab"
+  },
+  "spec": "S004",
+  "summary": "Pilot plan revised after D001 approval: transfer, pin discovery, remaining decisions",
+  "supersedes": "E019",
+  "task": "T014"
+}

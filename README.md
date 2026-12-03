@@ -13,6 +13,11 @@ it does not yet orchestrate genomics analyses or select parameters automatically
 
 ## Use it
 
+**Adopting agentG in an existing project, for example the PanAsm pilot:**
+follow [docs/adoption-panasm.md](docs/adoption-panasm.md). It covers the
+pinned commit, verification, adoption, success criteria and rollback. The
+block below is a quick tour only.
+
 Python 3.9+ and Git are sufficient; no model API or network is required.
 
 ```sh
@@ -43,7 +48,20 @@ the [0.2 specification](docs/specification.md) and
 - [Versioned lessons](docs/lessons.md), [roadmap](docs/roadmap.md) and
   [PanAsm pilot plan](docs/adoption-panasm.md).
 
-Candidate version 0.2.0 is under active development. Tests and a small
-behavioral pilot do not prove agent behavior or scientific validity in
-general. agentG's license and maintainer approval remain open decisions; no
-upstream material is silently relicensed.
+## Status
+
+Candidate 0.2.0, on branch `dev/portable-foundation` (not merged into `main`,
+not released). The maintainer approved it for one bounded pilot, in PanAsm
+(decision D001 in `.agentg/state`). Tests show that the code enforces its rules.
+The behavioral evaluations are inconclusive: they show **no measured
+improvement in agent behavior**, and about a third more tokens per agentic run
+([validation](docs/validation.md)). The pilot is meant to find out whether it
+helps in real use.
+
+The repository has no license. Upstream material keeps its own license, and
+none of it is relicensed.
+
+To adopt agentG in a project on another machine, including how to find the
+pinned commit and validate the checkout, follow
+[docs/adoption-panasm.md](docs/adoption-panasm.md). Its steps are generic,
+except for the PanAsm-specific success criteria.

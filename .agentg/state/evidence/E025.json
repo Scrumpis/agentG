@@ -1,0 +1,17 @@
+{
+  "artifacts": [
+    "docs/releases.md"
+  ],
+  "created": "2026-12-03T22:46:31.081333+00:00",
+  "id": "E025",
+  "level": "execution",
+  "observed": "2026-12-03T17:32:17+00:00",
+  "outcome": "n/a",
+  "revision": "0c3dd030f5398c33499c1d58272f4e6ab3a5ccdf+dirty",
+  "sha256": {
+    "docs/releases.md": "729df32c0b7eb063cdba4e778a432f1f920205aa0fa86287780b5da75f7c1429"
+  },
+  "summary": "Revised after fresh-agent docs-only adoption test: pin by commit subject, rollback incl. .agentg/build, worked commands",
+  "supersedes": "E022",
+  "task": "T006"
+}

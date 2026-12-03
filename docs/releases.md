@@ -50,8 +50,8 @@ bulk. Restaging the full bundle is optional; the manifest will record 0.2.0.
 
 ### Rollback
 
-State files are additive: delete `.agentg/state/` (or `git revert` the commit
-that added it) to return to 0.1.0 behavior. Framework rollback is checking out
+State files are additive: delete `.agentg/state/` and the generated
+`.agentg/build/` (or `git revert` the commit that added them) to return to 0.1.0 behavior. Framework rollback is checking out
 the prior reviewed agentG commit (`ca16329` for 0.1.0); project state written by
 0.2.0 is plain JSON and remains readable without the tool.
 

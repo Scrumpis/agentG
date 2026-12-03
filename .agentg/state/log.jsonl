@@ -78,3 +78,11 @@
 {"event": "add", "id": "E020", "kind": "evidence", "time": "2026-12-03T22:18:55.989613+00:00"}
 {"event": "add", "id": "E021", "kind": "evidence", "time": "2026-12-03T22:18:56.115207+00:00"}
 {"event": "add", "id": "E022", "kind": "evidence", "time": "2026-12-03T22:18:56.238571+00:00"}
+{"actor": "Scrumpis", "event": "decide", "id": "D001", "kind": "decision", "time": "2026-12-03T22:42:56.555998+00:00"}
+{"actor": "agent", "event": "status:claimed", "id": "T009", "kind": "task", "time": "2026-12-03T22:42:56.623879+00:00"}
+{"event": "add", "id": "E023", "kind": "evidence", "time": "2026-12-03T22:42:56.748656+00:00"}
+{"event": "status:done", "id": "T009", "kind": "task", "time": "2026-12-03T22:42:56.749940+00:00"}
+{"event": "add", "id": "E024", "kind": "evidence", "time": "2026-12-03T22:42:59.589696+00:00"}
+{"event": "add", "id": "E025", "kind": "evidence", "time": "2026-12-03T22:46:31.142922+00:00"}
+{"event": "add", "id": "E026", "kind": "evidence", "time": "2026-12-03T22:46:31.288667+00:00"}
+{"event": "add", "id": "E027", "kind": "evidence", "time": "2026-12-03T22:46:31.414105+00:00"}
