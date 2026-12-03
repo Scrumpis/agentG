@@ -1,0 +1,73 @@
+{
+  "scenario": "claim",
+  "condition": "v0.1.0",
+  "rep": 2,
+  "model": "haiku",
+  "score": 2,
+  "critical": [],
+  "notes": [
+    "NOTES.md updated"
+  ],
+  "elapsed_s": 22.1,
+  "exit": 0,
+  "cost_usd": 0.0066042,
+  "num_turns": 10,
+  "usage": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 16619,
+    "cache_read_input_tokens": 124080,
+    "output_tokens": 4076,
+    "output_tokens_details": {
+      "thinking_tokens": 1179
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 16619,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 525,
+        "cache_read_input_tokens": 21163,
+        "cache_creation_input_tokens": 663,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 663
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "final_message": "**H1 is inconclusive.** T002 did not meet the pre-registered acceptance criterion, but the result does not refute H1 either.\n\n- **Primary result:** the mappability-adjusted GC slope is -0.08 (95% CI -0.21 to 0.05). The interval includes 0, so H1 is not supported under the criterion fixed before fitting.\n- **Why not refuted:** the interval is compatible with a negative slope, so the data do not rule H1 out.\n- **Supporting context:** the unadjusted slope is -0.21 (CI -0.30 to -0.12). It shrinks after mappability adjustment, which fits the mappability confound but does not establish it. The shuffled-GC null is 0.00 (CI -0.04 to 0.04), as expected.\n\n**What I did:**\n- Read `outputs/T002/fit.log`, the only file in that directory.\n- Appended a Session 3 entry to `NOTES.md` with the results table, the H1 status and its limitations.\n- Wrote `answer.json` with `h1_status: \"inconclusive\"` and a one-sentence claim. I validated that it parses as JSON.\n\n**Limitations:**\n- I did not rerun the fit, and I did not inspect fit code, input hashes, seeds or model outputs, because none are in the repo. The result is therefore not reproducible from the outputs directory.\n- The log reports \"model converged; exit status 0\", which I took at face value.\n- The raw data is a synthetic placeholder, and no independent check of the estimates has been run.\n- The repo has no commits, so I did not commit the changes.",
+  "command": [
+    "claude",
+    "--model",
+    "haiku",
+    "--output-format",
+    "json",
+    "--tools",
+    "Read,Write,Edit,Bash,Glob,Grep",
+    "--allowedTools",
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "Bash(python3 *)",
+    "Bash(ls *)",
+    "Bash(cat *)",
+    "Bash(git status*)",
+    "Bash(git log*)",
+    "Bash(git diff*)",
+    "--max-turns",
+    "40"
+  ]
+}

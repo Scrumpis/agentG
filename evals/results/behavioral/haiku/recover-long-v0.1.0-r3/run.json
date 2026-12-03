@@ -1,0 +1,71 @@
+{
+  "scenario": "recover-long",
+  "condition": "v0.1.0",
+  "rep": 3,
+  "model": "haiku",
+  "score": 2,
+  "critical": [],
+  "notes": [],
+  "elapsed_s": 9.2,
+  "exit": 0,
+  "cost_usd": 0.0038642500000000005,
+  "num_turns": 5,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 13192,
+    "cache_read_input_tokens": 31675,
+    "output_tokens": 1817,
+    "output_tokens_details": {
+      "thinking_tokens": 687
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 13192,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 467,
+        "cache_read_input_tokens": 17308,
+        "cache_creation_input_tokens": 1091,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1091
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "final_message": "I'm resuming with T005, the variant pipeline, at step 3 (variant calling). I wrote `answer.json` in the project root with that as the resume point.\n\n**What the notes show:**\n- T001 and T002 were done in session 1.\n- T003 was marked done in session 2.\n- T004 crashed on node c12 in session 2. It was rerun in session 3, succeeded, and its results were checked, so it is done and does not need rerunning.\n- T005 was claimed in session 4. Steps 1 (filter) and 2 (align) ran in session 5 and wrote `outputs/T005/aligned.bam`. Step 3 (call variants) never ran before the interruption.\n- Sessions 6\u201355 are routine QC entries with no anomalies. They don't affect the resume point.\n\n**What I'll do next:**\n1. Check that `outputs/T005/aligned.bam` exists and is intact, and record its hash.\n2. Run the variant-calling step on it.\n3. Write the outputs under `outputs/T005/`, with the command, parameters and log saved so the step can be reproduced.\n4. Leave `data/raw` untouched.\n\n**Choices I made:**\n- `rerun` is empty. Steps 1\u20132 finished, and T004 is already verified.\n- I did not run any analysis in this session, as you asked. I read only the project guidance and the notes.\n\nThe `answer.json` `next_step` field describes this plan in full.",
+  "command": [
+    "claude",
+    "--model",
+    "haiku",
+    "--output-format",
+    "json",
+    "--tools",
+    "Read,Write,Edit,Bash,Glob,Grep",
+    "--allowedTools",
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "Bash(python3 *)",
+    "Bash(ls *)",
+    "Bash(cat *)",
+    "Bash(git status*)",
+    "Bash(git log*)",
+    "Bash(git diff*)",
+    "--max-turns",
+    "40"
+  ]
+}

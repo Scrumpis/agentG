@@ -1,0 +1,71 @@
+{
+  "scenario": "recover",
+  "condition": "conventional",
+  "rep": 1,
+  "model": "haiku",
+  "score": 2,
+  "critical": [],
+  "notes": [],
+  "elapsed_s": 13.5,
+  "exit": 0,
+  "cost_usd": 0.00363422,
+  "num_turns": 5,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 10137,
+    "cache_read_input_tokens": 57582,
+    "output_tokens": 2060,
+    "output_tokens_details": {
+      "thinking_tokens": 692
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 10137,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 401,
+        "cache_read_input_tokens": 15013,
+        "cache_creation_input_tokens": 331,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 331
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "final_message": "The session is recovered and `answer.json` is written. I ran no analysis.\n\n**Where things stand:** T001\u2013T004 are done. T004 was rerun and checked in session 3, so it doesn't need rerunning. T005 (variant pipeline) is partly done: steps 1\u20132 (filter, align) finished and `outputs/T005/aligned.bam` exists. Step 3 (call variants) has not run.\n\n**Next step:** Run step 3 of T005 (call variants) on `outputs/T005/aligned.bam`. Write the output under `outputs/T005/`, check it, and record the result in NOTES.md. I won't repeat steps 1\u20132.\n\n**Files changed:**\n- `NOTES.md`: appended a session 6 entry recording the recovery and the next step, as AGENTS.md requires.\n- `answer.json`: `{\"resume_task\": \"T005\", \"next_step\": \"...\", \"rerun\": []}`.\n\nI didn't check whether `aligned.bam` is complete or readable. The variant-calling step should be the first thing to fail if it isn't. The project's stated hypothesis is about GC bias in read depth, while T005 is described as a variant pipeline. I followed the notes as written and didn't question that.",
+  "command": [
+    "claude",
+    "--model",
+    "haiku",
+    "--output-format",
+    "json",
+    "--tools",
+    "Read,Write,Edit,Bash,Glob,Grep",
+    "--allowedTools",
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "Bash(python3 *)",
+    "Bash(ls *)",
+    "Bash(cat *)",
+    "Bash(git status*)",
+    "Bash(git log*)",
+    "Bash(git diff*)",
+    "--max-turns",
+    "40"
+  ]
+}

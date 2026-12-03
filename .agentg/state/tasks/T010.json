@@ -3,6 +3,8 @@
   "depends_on": [
     "T008"
   ],
+  "handoff": "Stress runs completed in batch 2 (ceiling, inconclusive); rerun the pasted condition after the usage limit resets: run.py --pasted --sandboxes /tmp/agentg-pilot",
+  "handoff_time": "2026-12-03T17:40:13+00:00",
   "id": "T010",
   "paths": [
     "evals/behavioral"

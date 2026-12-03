@@ -1,0 +1,18 @@
+{
+  "after_freeze": true,
+  "artifacts": [
+    "evals/results/behavioral/summary.json"
+  ],
+  "created": "2026-12-03T17:40:13+00:00",
+  "hypothesis": "H1",
+  "id": "E012",
+  "level": "analysis",
+  "outcome": "inconclusive",
+  "revision": "767a813d8a96e5764e7b7f6dc7e9e6d3ce149a15+dirty",
+  "sha256": {
+    "evals/results/behavioral/summary.json": "e28b46f2edc8899e1a53b665ffaca5f9b77c1a4c4c39aff28011d650e85b3c44"
+  },
+  "spec": "S002",
+  "summary": "Batch 2: no critical failures in any condition (ceiling); 0.2 costs ~1.5-1.8x per run; pasted condition and 12 Sonnet runs invalid due to usage limit",
+  "task": "T008"
+}

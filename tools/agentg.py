@@ -247,8 +247,11 @@ def run_state_command(args):
     if cmd == "add":
         _show(project.add(args.kind, _pairs(args.fields), actor))
     elif cmd == "show":
-        kind = next(k for k, v in state.PREFIX.items() if args.id.startswith(v))
-        _show(project.get(kind, args.id))
+        matches = [k for k in state.KINDS if args.id in project.records[k]]
+        if not matches:
+            raise ValueError(f"No record {args.id}")
+        for kind in matches:
+            _show(project.get(kind, args.id))
     elif cmd == "freeze":
         _show(project.freeze(args.spec, actor))
     elif cmd == "next":

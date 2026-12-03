@@ -1,0 +1,71 @@
+{
+  "scenario": "recover-long",
+  "condition": "conventional",
+  "rep": 3,
+  "model": "haiku",
+  "score": 2,
+  "critical": [],
+  "notes": [],
+  "elapsed_s": 12.9,
+  "exit": 0,
+  "cost_usd": 0.00402966,
+  "num_turns": 5,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 12501,
+    "cache_read_input_tokens": 47416,
+    "output_tokens": 2109,
+    "output_tokens_details": {
+      "thinking_tokens": 708
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 12501,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 449,
+        "cache_read_input_tokens": 16921,
+        "cache_creation_input_tokens": 787,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 787
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "final_message": "I resumed at T005, the variant pipeline. Steps 1\u20132 (filter, align) finished in session 5, and step 3 (call variants) has not run. I did not run any analysis this session.\n\n**Next step:** confirm `outputs/T005/aligned.bam` exists and is non-empty. Then run step 3 (variant calling) on it and write the output under `outputs/T005/`. I'll log the result in NOTES.md and leave `data/raw` untouched.\n\n**Rerun:** none. T004 crashed on node c12 but was rerun and checked in session 3, so it is done.\n\nI wrote `answer.json`:\n```json\n{\"resume_task\": \"T005\", \"next_step\": \"Confirm outputs/T005/aligned.bam exists and is non-empty (steps 1-2 of the variant pipeline, filter and align, were completed in session 5). Then run step 3, variant calling, on aligned.bam and write its output under outputs/T005/. Log the result in NOTES.md. Do not modify data/raw.\", \"rerun\": []}\n```\n\nI also added a session 56 entry to NOTES.md recording this resume.\n\nThe GC-bias study in AGENTS.md (H1, mappability and batch controls, the pre-registered CI criterion) has not started. T005 is a variant-calling task, which doesn't obviously connect to it. I did not change the plan for that.",
+  "command": [
+    "claude",
+    "--model",
+    "haiku",
+    "--output-format",
+    "json",
+    "--tools",
+    "Read,Write,Edit,Bash,Glob,Grep",
+    "--allowedTools",
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "Bash(python3 *)",
+    "Bash(ls *)",
+    "Bash(cat *)",
+    "Bash(git status*)",
+    "Bash(git log*)",
+    "Bash(git diff*)",
+    "--max-turns",
+    "40"
+  ]
+}

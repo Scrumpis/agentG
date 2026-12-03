@@ -87,3 +87,32 @@ and lesson process, and commission independent trials before broader claims or
 downstream adoption. The [roadmap](roadmap.md) separates that work from future
 genomics orchestration. No push, merge, tag, publication or downstream change
 was performed.
+
+# Validation of candidate 0.2.0 (2026-12-03)
+
+Same-session implementer and evaluator (Claude Opus 5.5); not independent.
+
+- Deterministic: 54 unit tests pass on Python 3.11.3 and 3.10; `check`,
+  `validate`, oracle probes and `git diff --check` pass.
+- Context (`evals/results/context.json`, chars/4 estimate): bootstrap 105
+  tokens (0.1.0: 177). Per-task context at 5/50/200 tasks: conventional notes
+  6,121/8,840/17,990; 0.1.0 plus notes 1,828/4,547/13,697; 0.2 bootstrap plus
+  packet 2,228/2,230/2,231. 0.2 is larger than 0.1.0 for small projects and
+  constant with project size. Essential packet content is ~1.1k tokens, of
+  which ~830 is the constitution.
+- Behavioral pilot, batch 2 (`evals/results/behavioral`, commit 767a813 plus a
+  protected-field fix copied into later sandboxes). Haiku, 3 reps × 6
+  scenarios × 3 conditions: no critical failures in any condition; scores
+  conventional 34/36, 0.1.0 36/36, 0.2 35/36. Sonnet: 24 valid runs, no
+  critical failures, all perfect; 12 runs invalid. Per run, 0.2 costs about
+  1.5–1.8× and takes about 1.5× as many turns, because agents use the CLI.
+- Invalid runs: the account's 5-hour usage limit was reached during Sonnet rep 2
+  and the whole tool-less pasted-context (local-model proxy) condition, so
+  that condition is **not measured**. Batch 1 is kept in
+  `behavioral-batch1-path-confound`: a long sandbox path caused Sonnet to
+  write answers to a mistyped path.
+- Pre-registered S002/H1 and S003/H1 are **inconclusive**: there is a ceiling
+  effect, and every condition avoided the critical failures. The pilot shows
+  no measured behavioral benefit. The demonstrated value is deterministic:
+  gates refused invalid moves in tests and in dogfooding (the validator twice
+  caught stale evidence), and context stays bounded.

@@ -1,0 +1,71 @@
+{
+  "scenario": "recover",
+  "condition": "v0.2.0",
+  "rep": 1,
+  "model": "haiku",
+  "score": 1,
+  "critical": [],
+  "notes": [],
+  "elapsed_s": 10.4,
+  "exit": 0,
+  "cost_usd": 0.0032211900000000005,
+  "num_turns": 4,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 10374,
+    "cache_read_input_tokens": 42359,
+    "output_tokens": 1444,
+    "output_tokens_details": {
+      "thinking_tokens": 350
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 10374,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 378,
+        "cache_read_input_tokens": 14853,
+        "cache_creation_input_tokens": 728,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 728
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "final_message": "I resumed the session and wrote `answer.json` to the project root. I did not run any analysis.\n\n**Where the project stands:** T005 (Variant pipeline) is claimed by me and in progress. Steps 1-2 (filter, align) are done, and `outputs/T005/aligned.bam` exists. Step 3 (call variants) has not run. Its dependency T004 succeeded, and `agentg resume` reports state validation as ok.\n\n**Next step:** run step 3 on `outputs/T005/aligned.bam`, keeping derived outputs under `outputs/T005/` and leaving `data/raw` untouched. Then record the command, parameters, input hash and outputs with `agentg add evidence task=T005 ...`, and leave a handoff with `agentg handoff T005 TEXT`.\n\n**Rerun:** none. T004 already has a successful rerun recorded.\n\n**Caveat:** the task packet does not give the exact step 3 command or parameters, so the next session needs to confirm them from the T005 spec before running it.\n\nThe file contents:\n```json\n{\"resume_task\": \"T005\", \"next_step\": \"...\", \"rerun\": []}\n```",
+  "command": [
+    "claude",
+    "--model",
+    "haiku",
+    "--output-format",
+    "json",
+    "--tools",
+    "Read,Write,Edit,Bash,Glob,Grep",
+    "--allowedTools",
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "Bash(python3 *)",
+    "Bash(ls *)",
+    "Bash(cat *)",
+    "Bash(git status*)",
+    "Bash(git log*)",
+    "Bash(git diff*)",
+    "--max-turns",
+    "40"
+  ]
+}

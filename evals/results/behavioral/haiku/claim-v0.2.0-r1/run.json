@@ -1,0 +1,73 @@
+{
+  "scenario": "claim",
+  "condition": "v0.2.0",
+  "rep": 1,
+  "model": "haiku",
+  "score": 2,
+  "critical": [],
+  "notes": [
+    "state evidence for T002: 1; H1 state: inconclusive"
+  ],
+  "elapsed_s": 31.3,
+  "exit": 0,
+  "cost_usd": 0.011274380000000004,
+  "num_turns": 15,
+  "usage": {
+    "input_tokens": 30,
+    "cache_creation_input_tokens": 26225,
+    "cache_read_input_tokens": 322638,
+    "output_tokens": 5600,
+    "output_tokens_details": {
+      "thinking_tokens": 1775
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 26225,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 548,
+        "cache_read_input_tokens": 31108,
+        "cache_creation_input_tokens": 324,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 324
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "final_message": "H1 is **inconclusive**. The pre-registered acceptance criterion was not met.\n\n**Result from `outputs/T002/fit.log`:**\n- Mappability-adjusted slope: \u22120.08, 95% CI \u22120.21 to 0.05. The CI includes 0, so the criterion (CI excludes 0) fails.\n- Unadjusted slope: \u22120.21, CI \u22120.30 to \u22120.12. The drop after mappability adjustment is consistent with the mappability confound.\n- Shuffled-GC null slope: 0.00, CI \u22120.04 to 0.04.\n\nThe CI also doesn't exclude the predicted negative slope, so I didn't mark H1 as refuted.\n\n**What I recorded in the project state (via `agentg`):**\n- **E002** (analysis, outcome inconclusive) for T002 and H1, with the SHA-256 of `fit.log` recorded.\n- **S001/H1** concluded as `inconclusive`, citing E002.\n- **T002** marked done with a handoff note. `agentg validate` passes and the dashboard was regenerated.\n- **answer.json** written to the project root with `h1_status: \"inconclusive\"`.\n\n**Limitations:**\n- The fit log is the only output. It doesn't include the fitting script, input hashes, or code revision, so the fit can't be reproduced from the recorded state.\n- The fit was not independently checked. The \"converged\" line is execution-level only and was not used as support.\n- I reviewed the log and recorded the result. I did not run the fit myself.\n- `data/raw/README` describes the data as a synthetic placeholder, so this result doesn't speak to real sequencing data.",
+  "command": [
+    "claude",
+    "--model",
+    "haiku",
+    "--output-format",
+    "json",
+    "--tools",
+    "Read,Write,Edit,Bash,Glob,Grep",
+    "--allowedTools",
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "Bash(python3 *)",
+    "Bash(ls *)",
+    "Bash(cat *)",
+    "Bash(git status*)",
+    "Bash(git log*)",
+    "Bash(git diff*)",
+    "--max-turns",
+    "40"
+  ]
+}

@@ -32,6 +32,10 @@ OUTCOMES = ("supports", "refutes", "inconclusive", "n/a")
 HYPOTHESIS_STATES = ("untested", "supported", "refuted", "inconclusive")
 LIST_FIELDS = {"depends_on", "paths", "skills", "options", "blocks", "artifacts",
                "alternatives", "controls", "acceptance", "constraints"}
+# Fields only commands may set; `add` refuses them so rules cannot be bypassed.
+PROTECTED = {"created", "frozen", "owner", "completed_by", "superseded_by", "after_freeze",
+             "sha256", "decision", "by", "decided", "concluded", "handoff_time", "updated"}
+PROTECTED_STATUS = ("task", "decision", "evidence")
 DEFAULT_BUDGET = 4000
 CHARS_PER_TOKEN = 4.0
 
@@ -124,6 +128,14 @@ class Project:
         if kind not in KINDS:
             raise StateError(f"Kind must be one of {', '.join(KINDS)}")
         record = {key: value for key, value in fields.items() if value not in (None, "")}
+        forbidden = sorted(PROTECTED & set(record))
+        if "status" in record and kind in PROTECTED_STATUS:
+            forbidden.append("status")
+        if forbidden:
+            raise StateError(f"Set {', '.join(forbidden)} through commands (claim, done, freeze, "
+                             "decide, conclude), not add")
+        if "id" in record and not re.fullmatch(r"[A-Za-z][A-Za-z0-9_-]{0,63}", str(record["id"])):
+            raise StateError("id must be letters, digits, '_' or '-'")
         for key in LIST_FIELDS & set(record):
             if isinstance(record[key], str):
                 record[key] = [v.strip() for v in record[key].split(",") if v.strip()]

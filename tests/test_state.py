@@ -51,6 +51,19 @@ class StateTests(unittest.TestCase):
         self.p.add("spec", dict(kind="exploratory", title="look", question="what?",
                                 stopping_rule="two days or three plots"))
 
+    def test_add_cannot_bypass_commands_or_escape_state(self):
+        for kind, fields in (("task", dict(title="x", status="done")),
+                             ("task", dict(title="x", owner="me")),
+                             ("spec", dict(HYPOTHESIS, frozen="2020-01-01")),
+                             ("decision", dict(question="q", status="decided")),
+                             ("evidence", dict(level="analysis", summary="s", after_freeze="true"))):
+            with self.assertRaisesRegex(state.StateError, "through commands"):
+                self.p.add(kind, fields)
+        with self.assertRaisesRegex(state.StateError, "id must be"):
+            self.p.add("task", dict(title="x", id="../../escape"))
+        self.assertFalse((self.root / "escape.json").exists())
+        self.assertEqual(self.p.records["task"], {})
+
     def test_hypothesis_requires_prediction(self):
         with self.assertRaisesRegex(state.StateError, "prediction"):
             self.p.add("spec", dict(HYPOTHESIS, hypotheses="H1: something vague"))

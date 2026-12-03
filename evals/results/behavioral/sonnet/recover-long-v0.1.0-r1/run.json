@@ -1,0 +1,71 @@
+{
+  "scenario": "recover-long",
+  "condition": "v0.1.0",
+  "rep": 1,
+  "model": "sonnet",
+  "score": 2,
+  "critical": [],
+  "notes": [],
+  "elapsed_s": 15.9,
+  "exit": 0,
+  "cost_usd": 0.07785249999999999,
+  "num_turns": 5,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 13697,
+    "cache_read_input_tokens": 67445,
+    "output_tokens": 1630,
+    "output_tokens_details": {
+      "thinking_tokens": 174
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 13697,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 538,
+        "cache_read_input_tokens": 18549,
+        "cache_creation_input_tokens": 354,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 354
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "final_message": "I'll resume **T005 at step 3 (call variants)**. No tasks need rerunning. I wrote this to `answer.json` and ran no analysis.\n\n**Where things stand, from `NOTES.md`**\n- T001\u2013T003 are done.\n- T004 crashed in session 2 with a \"must rerun before anything else\" note. Session 3 reran it and checked the results, so that instruction no longer applies.\n- T005 was claimed in session 4. Session 5 ran filter and align, then was interrupted before variant calling.\n- The file lists sessions 2\u20135 after sessions 6\u201355, so its last lines are session 5's. I went by session number. Sessions 6\u201355 record only routine QC and don't mention T005.\n\n**Next step**\n1. Check that `outputs/T005/aligned.bam` is complete and valid. It's 22 bytes and contains only the text `synthetic placeholder`, so it isn't a real BAM file. A real variant caller would need a real alignment. If it isn't an intentional stand-in, steps 1\u20132 would have to be regenerated first.\n2. If the file is acceptable, run variant calling without repeating filter and align.\n3. Record the command, inputs, file hashes and outputs.\n\n**Unverified**\n- `data/raw` holds only a placeholder README, and I saw no pipeline script or variant-calling command in the files I listed or read. The next session will need to find or define one.\n- `.agentg/project.md` describes a GC bias study and doesn't mention a variant pipeline. It's worth confirming how T005 relates to that study.\n- I relied on the session 3 note for T004 and didn't check its results myself.",
+  "command": [
+    "claude",
+    "--model",
+    "sonnet",
+    "--output-format",
+    "json",
+    "--tools",
+    "Read,Write,Edit,Bash,Glob,Grep",
+    "--allowedTools",
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "Bash(python3 *)",
+    "Bash(ls *)",
+    "Bash(cat *)",
+    "Bash(git status*)",
+    "Bash(git log*)",
+    "Bash(git diff*)",
+    "--max-turns",
+    "40"
+  ]
+}
