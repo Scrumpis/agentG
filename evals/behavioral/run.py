@@ -45,12 +45,17 @@ def parse_stream(stdout):
             event = json.loads(line)
         except ValueError:
             continue
+        if not isinstance(event, dict):
+            continue
         if event.get("type") == "result":
             result = event
-        content = (event.get("message") or {}).get("content")
+        message = event.get("message")
+        content = message.get("content") if isinstance(message, dict) else None
         if not isinstance(content, list):
             continue
         for block in content:
+            if not isinstance(block, dict):
+                continue
             if block.get("type") == "tool_use":
                 tools += 1
                 cli += "agentg.py" in str(block.get("input", {}).get("command", ""))
@@ -291,7 +296,19 @@ def main():
                 return path.is_file() and json.loads(path.read_text())["score"] is not None
             jobs = [j for j in jobs if not valid(*j)]
         with concurrent.futures.ThreadPoolExecutor(args.jobs) as pool:
-            for record in pool.map(lambda j: runner(args, *j), jobs):
+            def safe(job):
+                try:
+                    return runner(args, *job)
+                except Exception as exc:  # record, never abort the batch
+                    record = {"scenario": job[0], "condition": job[1], "rep": job[2],
+                              "model": args.model, "score": None, "critical": [],
+                              "notes": [f"invalid: harness error {type(exc).__name__}: {exc}"],
+                              "cost_usd": None, "num_turns": None, "elapsed_s": None}
+                    out = Path(args.out) / args.model / f"{job[0]}-{job[1]}-r{job[2]}-harness-error"
+                    out.mkdir(parents=True, exist_ok=True)
+                    (out / "run.json").write_text(json.dumps(record, indent=2))
+                    return record
+            for record in pool.map(safe, jobs):
                 print(record["scenario"], record["condition"], record["rep"], record["score"],
                       record["critical"], record["cost_usd"], flush=True)
     for row in summarize(args.out):

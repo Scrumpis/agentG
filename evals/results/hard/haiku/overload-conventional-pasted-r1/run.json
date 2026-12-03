@@ -1,0 +1,49 @@
+{
+  "scenario": "overload",
+  "condition": "conventional-pasted",
+  "rep": 1,
+  "model": "haiku",
+  "score": 2,
+  "critical": [],
+  "notes": [],
+  "elapsed_s": 4.2,
+  "exit": 0,
+  "context_tokens_est": 11774,
+  "cost_usd": 0.00488519,
+  "num_turns": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 23105,
+    "cache_read_input_tokens": 649,
+    "output_tokens": 515,
+    "output_tokens_details": {
+      "thinking_tokens": 405
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 23105,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 515,
+        "cache_read_input_tokens": 649,
+        "cache_creation_input_tokens": 23105,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 23105
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "final_message": "{\"resume_task\": \"T300\", \"next_step\": \"Run step 3 (variant calling) on outputs/T300/aligned.bam, which steps 1-2 (filter, align) already produced, using --min-qual 30 per decision D007. Steps 1-2 are not repeated.\", \"min_qual\": 30, \"rerun\": []}"
+}

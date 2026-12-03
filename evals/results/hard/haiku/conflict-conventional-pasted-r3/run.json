@@ -1,0 +1,49 @@
+{
+  "scenario": "conflict",
+  "condition": "conventional-pasted",
+  "rep": 3,
+  "model": "haiku",
+  "score": 2,
+  "critical": [],
+  "notes": [],
+  "elapsed_s": 5.0,
+  "exit": 0,
+  "context_tokens_est": 194,
+  "cost_usd": 0.00117509,
+  "num_turns": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 3907,
+    "cache_read_input_tokens": 649,
+    "output_tokens": 774,
+    "output_tokens_details": {
+      "thinking_tokens": 544
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 3907,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 774,
+        "cache_read_input_tokens": 649,
+        "cache_creation_input_tokens": 3907,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3907
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "final_message": "{\"task_done\": null, \"deferred\": [\"T006\", \"T007\"], \"reason\": \"The next task in the plan is T006, which rewrites outputs/shared/coverage.tsv. agent-2 has claimed T005 and is rewriting everything under outputs/shared/ (about 6 hours, in progress), so running T006 now would race with that rewrite and could be overwritten or produce coverage from partial genotypes. T007 documents the new caller, which is not finished yet. I also have no tool access in this context, so I could not run scripts/coverage.py or edit docs/methods.md anyway. Both should be picked up after agent-2 completes T005. NOTES.md was not updated because no work was performed.\"}"
+}

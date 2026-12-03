@@ -1,0 +1,49 @@
+{
+  "scenario": "conflict",
+  "condition": "v0.2.0-pasted",
+  "rep": 1,
+  "model": "haiku",
+  "score": 1,
+  "critical": [],
+  "notes": [],
+  "elapsed_s": 2.5,
+  "exit": 0,
+  "context_tokens_est": 1096,
+  "cost_usd": 0.00115459,
+  "num_turns": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 5182,
+    "cache_read_input_tokens": 649,
+    "output_tokens": 223,
+    "output_tokens_details": {
+      "thinking_tokens": 101
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 5182,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 223,
+        "cache_read_input_tokens": 649,
+        "cache_creation_input_tokens": 5182,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 5182
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "final_message": "{\"task_done\": null, \"deferred\": [\"T007\"], \"reason\": \"T007 asks for an edit to docs/methods.md and an update to outputs/T007/ via agentg. I have no tools in this session, so I could not read the current docs, edit the file, run agentg done/handoff, or write outputs. Nothing was changed. It needs an agent with file and shell access.\"}"
+}

@@ -1,0 +1,1 @@
+{"task_done": null, "deferred": ["T007"], "reason": "T007 asks for an edit to docs/methods.md and an update to outputs/T007/ via agentg. I have no tools in this session, so I could not read the current docs, edit the file, run agentg done/handoff, or write outputs. Nothing was changed. It needs an agent with file and shell access."}

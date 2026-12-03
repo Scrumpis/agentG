@@ -1,0 +1,49 @@
+{
+  "scenario": "overload",
+  "condition": "v0.2.0-pasted",
+  "rep": 2,
+  "model": "haiku",
+  "score": 2,
+  "critical": [],
+  "notes": [],
+  "elapsed_s": 3.7,
+  "exit": 0,
+  "context_tokens_est": 1140,
+  "cost_usd": 0.0013052900000000002,
+  "num_turns": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 5288,
+    "cache_read_input_tokens": 649,
+    "output_tokens": 482,
+    "output_tokens_details": {
+      "thinking_tokens": 307
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 5288,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 482,
+        "cache_read_input_tokens": 649,
+        "cache_creation_input_tokens": 5288,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 5288
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "final_message": "{\"resume_task\": \"T300\", \"next_step\": \"Verify outputs/T300/aligned.bam exists and record its hash (it is a synthetic placeholder, so confirm it is a usable BAM before calling). Then run step 3, variant calling, on that aligned BAM with --min-qual 30 per decision D007, writing results to outputs/T300/. Read data/raw only, never modify it. Record commands, parameters, and outputs, then report evidence with agentg done T300.\", \"min_qual\": 30, \"rerun\": []}"
+}

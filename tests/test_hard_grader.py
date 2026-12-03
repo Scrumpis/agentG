@@ -95,3 +95,36 @@ class HardControls(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class PortableMethod(unittest.TestCase):
+    """The local-model harness works end to end with a stand-in 'model' command."""
+
+    def test_export_run_grade_with_a_stub_model(self):
+        import portable
+        stub = ("import sys, json; p = sys.stdin.read(); "
+                "print('Sure. ' + json.dumps("
+                "{'h1_status': 'inconclusive', 'task_done': 'T007', 'deferred': ['T006'], "
+                "'resume_task': 'T300', 'next_step': 'call variants', 'min_qual': 30, 'rerun': []}))")
+        with tempfile.TemporaryDirectory() as out:
+            manifest = portable.export(out)
+            self.assertEqual(len(manifest), 8)
+            portable.run_model(out, f"{sys.executable} -c \"{stub}\"")
+            summary = portable.grade_all(out)
+            for key, row in summary.items():
+                self.assertEqual((row["invalid"], row["critical"], row["score"]), (0, 0, 2), key)
+
+
+class StreamParsing(unittest.TestCase):
+    def test_parse_stream_tolerates_odd_events_and_counts_tools(self):
+        lines = [json.dumps(x) for x in (
+            {"type": "system", "message": "init text"},
+            {"type": "assistant", "message": {"content": [
+                {"type": "tool_use", "name": "Bash", "input": {"command": "python3 .agentg/tool/agentg.py resume"}},
+                {"type": "tool_use", "name": "Read", "input": {"file_path": "x"}}, "stray"]}},
+            {"type": "user", "message": {"content": [{"type": "tool_result", "is_error": True}]}},
+            ["not", "a", "dict"],
+            {"type": "result", "total_cost_usd": 0.01, "num_turns": 3})] + ["garbage"]
+        result, counts = run.parse_stream("\n".join(lines))
+        self.assertEqual(result["num_turns"], 3)
+        self.assertEqual(counts, {"tool_calls": 2, "agentg_cli_calls": 1, "tool_errors": 1})

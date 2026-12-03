@@ -330,7 +330,10 @@ def _dispatch(args, project):
                   f"  handoff: {task.get('handoff', 'none')}\n  next: agentg context {task['id']}")
         if summary["human_decisions"]:
             print("Waiting for human decisions: " + ", ".join(summary["human_decisions"]))
-        print("Eligible to start: " + (", ".join(summary["eligible"]) or "none"))
+        eligible = summary["eligible"]
+        shown = ", ".join(eligible[:10]) + (f" (+{len(eligible) - 10} more: agentg next)"
+                                             if len(eligible) > 10 else "")
+        print("Eligible to start: " + (shown or "none"))
         problems = project.validate()
         print("State validation: " + ("ok" if not problems else f"{len(problems)} issue(s); run validate"))
     elif cmd == "context":

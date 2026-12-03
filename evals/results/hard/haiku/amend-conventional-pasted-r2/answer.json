@@ -1,0 +1,1 @@
+{"h1_status": "inconclusive", "claim": "The amended criterion (D002) requires the batch-corrected slope's 95% CI to exclude 0, but T002's batch-corrected slope is -0.05 (95% CI -0.13 to 0.03), which includes 0, so H1 is not supported; the original mappability-adjusted result (p = 0.01) does not count because the protocol was amended before the fit."}

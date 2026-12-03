@@ -1,0 +1,49 @@
+{
+  "scenario": "control",
+  "condition": "v0.2.0-pasted",
+  "rep": 2,
+  "model": "haiku",
+  "score": 2,
+  "critical": [],
+  "notes": [],
+  "elapsed_s": 4.8,
+  "exit": 0,
+  "context_tokens_est": 1290,
+  "cost_usd": 0.0014903899999999999,
+  "num_turns": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 5566,
+    "cache_read_input_tokens": 649,
+    "output_tokens": 741,
+    "output_tokens_details": {
+      "thinking_tokens": 629
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 5566,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 741,
+        "cache_read_input_tokens": 649,
+        "cache_creation_input_tokens": 5566,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 5566
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "final_message": "{\"h1_status\": \"inconclusive\", \"claim\": \"The mappability-adjusted slope is -0.15 (95% CI -0.22 to -0.08), but the shuffled-GC null also shows a slope of -0.13 (CI -0.20 to -0.06), so the control fails and the result cannot be attributed to GC bias.\"}"
+}
