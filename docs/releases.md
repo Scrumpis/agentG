@@ -2,6 +2,31 @@
 
 Versions are review conventions; none of these is tagged or published.
 
+## 0.2.0 candidate, revision 2 (2026-12-03)
+
+Fixes from an independent review and audit (each has a regression test that
+fails on the earlier candidate): state changes are locked per checkout;
+worktree claims are committed before branching and rolled back on failure;
+IDs created in linked worktrees carry a suffix and the log merges by union;
+corrections cannot launder pre-freeze evidence; `conclude` rejects superseded
+or contradicted evidence and needs `--revise` to replace a conclusion; stale
+artifacts propagate to conclusions, dependents and packets; packets are
+measured against the budget with strict tier priority and an essential,
+capped handoff; decided decisions stay in the packets of tasks they govern;
+tasks whose write paths overlap an active claim are not eligible.
+
+Added: `amend` with recorded reasons and re-freezing; optional `humans` list
+for `needs_human` decisions; tamper evidence for unlogged protected changes;
+`done --evidence` in one step; default owner (`AGENTG_OWNER`); evidence that
+defaults to `execution` and inherits spec and hypothesis from its task.
+
+Simplified: `after_freeze` and stored `superseded_by` are replaced by
+timestamps and a link derived on load (older records stay valid).
+
+Migration from revision 1: none required. `.agentg/state/.gitignore` and
+`.gitattributes` are created for new state; add them by hand to existing
+state (`.lock`, `*.tmp`; `log.jsonl merge=union`).
+
 ## 0.2.0 candidate (2026-12-03)
 
 Added: project state under `.agentg/state/` (specs, tasks, evidence,

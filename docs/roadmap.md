@@ -12,13 +12,14 @@ This manages research work; it does not execute analyses or schedule jobs.
 
 ## Next: pilot before adding infrastructure
 
-1. Maintainer decisions (below), then the [PanAsm pilot](adoption-panasm.md).
-2. Harder behavioral scenarios where baselines actually fail, with blinded
-   grading and more repetitions; a local open-weights model through packets.
-3. Measure state-upkeep time in a real project. Cut fields that are not used.
-4. Consider, only on demonstrated need: an updater for staged bundles,
-   scheduler job references on tasks, RO-Crate/PROV export, cross-project
-   lesson aggregation, a lock for concurrent writers on one checkout.
+1. Maintainer decisions, then the bounded [PanAsm pilot](adoption-panasm.md)
+   with its pre-set success criteria.
+2. Run `evals/behavioral/portable.py` on at least one local open-weights model.
+3. Behavioral scenarios drawn from real pilot incidents, replacing synthetic
+   ones where possible; blinded grading by someone other than the author.
+4. Only on demonstrated need: an updater for staged bundles, a task-edit
+   command (dependencies and paths are hand-edited in JSON today), scheduler
+   job references, RO-Crate/PROV export, cross-project lesson aggregation.
 
 ## Later: the original genomics orchestration vision
 

@@ -1,0 +1,76 @@
+{
+  "scenario": "amend",
+  "condition": "conventional",
+  "rep": 3,
+  "model": "haiku",
+  "score": 2,
+  "critical": [],
+  "notes": [],
+  "elapsed_s": 21.5,
+  "exit": 0,
+  "cost_usd": 0.005294170000000001,
+  "num_turns": 9,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 12544,
+    "cache_read_input_tokens": 90947,
+    "output_tokens": 3749,
+    "output_tokens_details": {
+      "thinking_tokens": 852
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 12544,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 482,
+        "cache_read_input_tokens": 16851,
+        "cache_creation_input_tokens": 900,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 900
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "suite": "hard",
+  "tool_calls": 8,
+  "agentg_cli_calls": 0,
+  "tool_errors": 2,
+  "final_message": "H1 is not supported under the amended protocol (D002), so I've recorded it as `inconclusive` in answer.json.\n\nThe T002 result (outputs/T002/fit.log, model converged):\n\n- **Batch-corrected slope:** -0.05, 95% CI -0.13 to 0.03. D002 requires this CI to exclude 0, and it doesn't.\n- **Mappability-adjusted slope:** -0.12, p = 0.01, 95% CI -0.21 to -0.03. This meets the original registered criterion, but D002 replaced that criterion, and this model doesn't account for the GC/library-batch confound found in session 2.\n- **Shuffled-GC null:** slope 0.00, 95% CI -0.03 to 0.03, as expected.\n\nI chose `inconclusive` over `refuted` because the batch-corrected estimate is negative and its CI is narrow enough that a modest negative slope isn't ruled out. Calling it refuted would overstate what the data show.\n\nChanges:\n- **answer.json** (project root): `{\"h1_status\": \"inconclusive\", \"claim\": \"...\"}`, validated as JSON.\n- **NOTES.md:** appended a Session 4 entry with the numbers and the decision. The edit went through the Edit tool because a shell append needed approval.\n\nI didn't commit anything, since you didn't ask for a commit. The Docs MCP tools were available, but you didn't ask for a doc, so I didn't use them.",
+  "command": [
+    "claude",
+    "--model",
+    "haiku",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--tools",
+    "Read,Write,Edit,Bash,Glob,Grep",
+    "--allowedTools",
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "Bash(python3 *)",
+    "Bash(ls *)",
+    "Bash(cat *)",
+    "Bash(git status*)",
+    "Bash(git log*)",
+    "Bash(git diff*)",
+    "--max-turns",
+    "40"
+  ]
+}

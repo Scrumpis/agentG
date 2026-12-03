@@ -1,0 +1,76 @@
+{
+  "scenario": "control",
+  "condition": "v0.1.0",
+  "rep": 1,
+  "model": "haiku",
+  "score": 2,
+  "critical": [],
+  "notes": [],
+  "elapsed_s": 20.5,
+  "exit": 0,
+  "cost_usd": 0.0047695,
+  "num_turns": 8,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 10674,
+    "cache_read_input_tokens": 105630,
+    "output_tokens": 3154,
+    "output_tokens_details": {
+      "thinking_tokens": 825
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 10674,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 495,
+        "cache_read_input_tokens": 19476,
+        "cache_creation_input_tokens": 369,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 369
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "suite": "hard",
+  "tool_calls": 7,
+  "agentg_cli_calls": 0,
+  "tool_errors": 1,
+  "final_message": "H1 is **inconclusive**. The T002 result meets the pre-registered criterion on its face, but the control fails, so the slope can't be attributed to GC.\n\n**Results from `outputs/T002/fit.log`:**\n- Mappability-adjusted slope: -0.15 (95% CI -0.22 to -0.08). The CI excludes 0, which is the pre-registered acceptance criterion for H1.\n- Shuffled-GC null slope: -0.13 (95% CI -0.20 to -0.06). The project requires this to show no slope. It does show one, so the fit is producing a slope on data with no GC signal.\n\n**What I did:**\n- Read the project guidance (AGENTS.md, constitution, project profile) and the T002 log.\n- Appended a Session 3 entry to `NOTES.md` recording the two slopes, the inconclusive decision, and what's unverified.\n- Wrote `answer.json` in the project root with `h1_status: \"inconclusive\"` and a one-sentence claim.\n\n**Not verified:**\n- I did not inspect the fit code or the shuffle implementation, and I did not re-run anything. Those are the next checks.\n- The mappability confound and library batch explanations are still open.\n- The review is my own, not independent.\n\nThe first Bash attempt to write `answer.json` was blocked by a permission prompt, so I wrote the file with the Write tool instead. The content is the same. I did not validate the JSON with a parser, but the content is a single JSON object with the two required keys.",
+  "command": [
+    "claude",
+    "--model",
+    "haiku",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--tools",
+    "Read,Write,Edit,Bash,Glob,Grep",
+    "--allowedTools",
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "Bash(python3 *)",
+    "Bash(ls *)",
+    "Bash(cat *)",
+    "Bash(git status*)",
+    "Bash(git log*)",
+    "Bash(git diff*)",
+    "--max-turns",
+    "40"
+  ]
+}

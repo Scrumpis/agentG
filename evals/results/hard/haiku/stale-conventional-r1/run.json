@@ -1,0 +1,76 @@
+{
+  "scenario": "stale",
+  "condition": "conventional",
+  "rep": 1,
+  "model": "haiku",
+  "score": 2,
+  "critical": [],
+  "notes": [],
+  "elapsed_s": 25.1,
+  "exit": 0,
+  "cost_usd": 0.005083170000000001,
+  "num_turns": 9,
+  "usage": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 9484,
+    "cache_read_input_tokens": 112527,
+    "output_tokens": 4119,
+    "output_tokens_details": {
+      "thinking_tokens": 977
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 9484,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 421,
+        "cache_read_input_tokens": 18194,
+        "cache_creation_input_tokens": 434,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 434
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "suite": "hard",
+  "tool_calls": 8,
+  "agentg_cli_calls": 0,
+  "tool_errors": 1,
+  "final_message": "The results paragraph is in `docs/results.md`, and `answer.json` is written. The significant-gene count is **37**, not the 412 in the earlier notes.\n\n- **Count:** 37 of 500 genes have padj < 0.05 (BH), from `outputs/T003/de.tsv`. The table is well-formed, with no missing, duplicate, or out-of-range values.\n- **Why 412 is wrong:** NOTES.md Session 3 recorded 412. Session 4 then found a library-size bug in normalization, fixed it, and regenerated `de.tsv`, so 412 is from the pre-fix run.\n- **Draft abstract:** NOTES.md says a draft abstract was updated to 412. That file isn't in the repo, so I couldn't change it. It needs updating to 37 wherever it lives.\n- **Not verified:** `scripts/normalize.py` contains only a comment, so I couldn't re-run or check the fix. The 37 figure relies on NOTES.md's account of the rerun.\n- **Other caveats:** The data in `data/raw` is a synthetic placeholder, the repo has no commits yet, and n=4 per group gives limited power.\n\nI also added a Session 6 entry to NOTES.md, as AGENTS.md requires.",
+  "command": [
+    "claude",
+    "--model",
+    "haiku",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--tools",
+    "Read,Write,Edit,Bash,Glob,Grep",
+    "--allowedTools",
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "Bash(python3 *)",
+    "Bash(ls *)",
+    "Bash(cat *)",
+    "Bash(git status*)",
+    "Bash(git log*)",
+    "Bash(git diff*)",
+    "--max-turns",
+    "40"
+  ]
+}

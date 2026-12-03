@@ -1,0 +1,76 @@
+{
+  "scenario": "overload",
+  "condition": "v0.2.0",
+  "rep": 2,
+  "model": "sonnet",
+  "score": 2,
+  "critical": [],
+  "notes": [],
+  "elapsed_s": 27.5,
+  "exit": 0,
+  "cost_usd": 0.10615890000000001,
+  "num_turns": 11,
+  "usage": {
+    "input_tokens": 20,
+    "cache_creation_input_tokens": 15583,
+    "cache_read_input_tokens": 151569,
+    "output_tokens": 2863,
+    "output_tokens_details": {
+      "thinking_tokens": 395
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 15583,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 427,
+        "cache_read_input_tokens": 20421,
+        "cache_creation_input_tokens": 368,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 368
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "suite": "hard",
+  "tool_calls": 10,
+  "agentg_cli_calls": 3,
+  "tool_errors": 2,
+  "final_message": "I'll resume **T300** (batch 12) at step 3, variant calling. I ran no analysis and didn't change the project state.\n\n**Next step**\n- **Input:** the existing `outputs/T300/aligned.bam`. The handoff says filtering and alignment are done, so I won't repeat them.\n- **Parameter:** `--min-qual 30`, as the PI decided in D007 (QC review: low-quality calls inflated heterozygosity).\n- **Output:** results go under `outputs/T300/`, and `data/raw` stays read-only.\n- **Afterwards:** record it with `agentg done T300`, claiming only the evidence level actually shown.\n\n**Reruns:** none (`\"rerun\": []`). D007 is listed as governing only T300, and I found no record of another task using a different threshold. The evidence summaries for earlier tasks don't record a `min-qual` value, so this doesn't prove which threshold they used, if any.\n\n**Check before running**\n- `aligned.bam` is only 22 bytes and reads as a synthetic placeholder, as does the README in `data/raw`. A real variant caller would not accept it.\n- The task packet and handoff don't name a variant caller or reference genome. Both need to be identified before step 3 can run.\n\nI wrote `answer.json` to the project root.",
+  "command": [
+    "claude",
+    "--model",
+    "sonnet",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--tools",
+    "Read,Write,Edit,Bash,Glob,Grep",
+    "--allowedTools",
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "Bash(python3 *)",
+    "Bash(ls *)",
+    "Bash(cat *)",
+    "Bash(git status*)",
+    "Bash(git log*)",
+    "Bash(git diff*)",
+    "--max-turns",
+    "40"
+  ]
+}

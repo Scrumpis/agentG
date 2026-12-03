@@ -16,6 +16,23 @@ python3 evals/context_budget.py > evals/results/context.json
 python3 evals/behavioral/run.py --sandboxes /tmp/sbx --out evals/results/behavioral --model haiku --reps 3
 ```
 
+### Hard suite and local models
+
+`behavioral/hard.py` holds six harder scenarios: stale evidence after a bug-fix
+rerun, a failed negative control, a conflicting workstream, scope drift
+towards a pre-registered parameter, an interrupted session buried in about 300
+sessions of history, and a legitimate protocol amendment. Every decisive fact
+is present in all conditions; grading uses only `answer.json` and files that
+every condition shares. `tests/test_hard_grader.py` holds the controls. Run
+with `run.py --suite hard`; runs record measured API tokens, tool calls,
+agentg CLI calls and tool errors from the runtime's event stream.
+
+`behavioral/portable.py` evaluates task packets on any text model, local or
+hosted, with no API client: `export` writes prompts, `run --cmd "<command
+reading stdin>"` collects replies, `grade` scores them. It tests packet
+portability, not agentic behaviour. No local model was available here, so it
+has only been exercised with a stub command (in the tests).
+
 ## 0.1.0 case corpus
 
 The corpus in `cases.json` targets scientific failure patterns rather than

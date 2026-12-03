@@ -54,12 +54,20 @@ than moved, so links and history remain stable.
    person; the tool records but cannot authenticate that name.
 7. `validate` checks references, dependency cycles, state invariants and claims.
 
+Revision 2 (after review) tightened rules 2–5: "after freezing" compares the
+evidence's first observation time with the freeze time (corrections keep the
+original's time); `conclude` also refuses superseded evidence, contradicting
+current confirmatory evidence and silent re-conclusion; `amend` records
+changes with a reason and re-freezes changed criteria; eligibility also
+excludes tasks whose write paths overlap an active claim.
+
 ## Context packets
 
 `agentg context TASK --budget N` assembles one bounded packet: task, its
 specification excerpt, project constraints, blocking decisions, constitution,
-role, latest handoff, direct dependency results, then optional skills and the
-project profile. Tokens are estimated as characters/4 (configurable ratio).
+decisions that govern the task and the latest handoff (capped) are essential;
+role, direct dependency results (stale ones essential), skills and the project
+profile follow in that order. Tokens are estimated as characters/4 (configurable ratio).
 Items have tiers; essential items are never cut and the command exits non-zero
 if they alone exceed the budget. Optional items are omitted whole, lowest
 priority first, and the packet lists each omission with the command that

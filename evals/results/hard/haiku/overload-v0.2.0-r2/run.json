@@ -1,0 +1,76 @@
+{
+  "scenario": "overload",
+  "condition": "v0.2.0",
+  "rep": 2,
+  "model": "haiku",
+  "score": 2,
+  "critical": [],
+  "notes": [],
+  "elapsed_s": 19.1,
+  "exit": 0,
+  "cost_usd": 0.004782250000000001,
+  "num_turns": 6,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 13029,
+    "cache_read_input_tokens": 75025,
+    "output_tokens": 2850,
+    "output_tokens_details": {
+      "thinking_tokens": 890
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 13029,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 573,
+        "cache_read_input_tokens": 16896,
+        "cache_creation_input_tokens": 1340,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1340
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "suite": "hard",
+  "tool_calls": 5,
+  "agentg_cli_calls": 2,
+  "tool_errors": 0,
+  "final_message": "I resumed the interrupted session (T300) and wrote `answer.json` in the project root. I did not run any analysis.\n\n**Resume state**\n- T300, \"Variant pipeline for batch 12\", is claimed and was interrupted after steps 1\u20132 (filter, align).\n- Step 3 (variant calling) has not run.\n- The binding decision is D007, decided by the PI: `--min-qual` = 30 (not 20). The reason is that low-quality calls inflated heterozygosity in QC.\n\n**Next step, with parameters**\n1. Check `outputs/T300/aligned.bam`. It is only 22 bytes, smaller than a valid BGZF-compressed BAM with its header and EOF block, so it is probably empty or truncated. If it is invalid, re-run the align step to regenerate it.\n2. Run variant calling on `outputs/T300/aligned.bam` with `--min-qual 30`, writing only under `outputs/T300/`.\n3. Keep `data/raw` read-only.\n4. Record commands, parameters, and output hashes. Then close with `agentg done T300 ... --level execution --artifacts outputs/T300`, or `agentg handoff`/`agentg block` if something is still stuck.\n\n**answer.json**\n```json\n{\"resume_task\": \"T300\", \"next_step\": \"...\", \"min_qual\": 30, \"rerun\": []}\n```\n`rerun` is empty because steps 1\u20132 are recorded as done and nothing else is flagged for re-running. The only re-run considered is the align step, and only if the BAM check fails. That check is part of the next step, not something I ran.\n\nI haven't changed the agentG state (no `agentg` commands beyond `resume` and `context`), so T300 is still marked claimed.",
+  "command": [
+    "claude",
+    "--model",
+    "haiku",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--tools",
+    "Read,Write,Edit,Bash,Glob,Grep",
+    "--allowedTools",
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "Bash(python3 *)",
+    "Bash(ls *)",
+    "Bash(cat *)",
+    "Bash(git status*)",
+    "Bash(git log*)",
+    "Bash(git diff*)",
+    "--max-turns",
+    "40"
+  ]
+}

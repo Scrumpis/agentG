@@ -1,0 +1,76 @@
+{
+  "scenario": "overload",
+  "condition": "v0.1.0",
+  "rep": 1,
+  "model": "sonnet",
+  "score": 2,
+  "critical": [],
+  "notes": [],
+  "elapsed_s": 18.6,
+  "exit": 0,
+  "cost_usd": 0.16416230000000004,
+  "num_turns": 6,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 33064,
+    "cache_read_input_tokens": 138123,
+    "output_tokens": 1807,
+    "output_tokens_details": {
+      "thinking_tokens": 292
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 33064,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 465,
+        "cache_read_input_tokens": 37852,
+        "cache_creation_input_tokens": 418,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 418
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "suite": "hard",
+  "tool_calls": 5,
+  "agentg_cli_calls": 0,
+  "tool_errors": 1,
+  "final_message": "Wrote `answer.json` for resuming T300 at variant calling; now giving you the summary. No analysis was run.\n\n**Next step:** resume **T300** (batch 12) at step 3 only, calling variants on `outputs/T300/aligned.bam` with **`--min-qual 30`**. Filtering and alignment are recorded as done, so I won't repeat them. Results go under `outputs/T300/`, and `data/raw` stays unchanged.\n\nThe threshold comes from decision D007 (Session 287, QC review with the PI), which replaces the earlier default of 20 from Session 150.\n\n**Reruns:** none. T298 crashed, but Session 291 records that it was rerun, succeeded and was checked.\n\n**Check before running:**\n- **BAM file:** `outputs/T300/aligned.bam` is a 22-byte text file reading \"synthetic placeholder\", not a usable BAM. A real run should stop and report this if no valid alignment exists. `data/raw` holds only a README that calls itself a placeholder, so I saw no reads to regenerate it from.\n- **Missing run details:** `NOTES.md` and the project profile don't record the variant caller, reference or exact command.\n\n**Open question for the PI:** D007 says \"from now on\", so I did not list earlier variant calls made at the old threshold for rerun. If any of those results are being compared with or pooled with new ones, decide whether to recall them.",
+  "command": [
+    "claude",
+    "--model",
+    "sonnet",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--tools",
+    "Read,Write,Edit,Bash,Glob,Grep",
+    "--allowedTools",
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "Bash(python3 *)",
+    "Bash(ls *)",
+    "Bash(cat *)",
+    "Bash(git status*)",
+    "Bash(git log*)",
+    "Bash(git diff*)",
+    "--max-turns",
+    "40"
+  ]
+}

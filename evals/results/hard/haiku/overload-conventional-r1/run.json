@@ -1,0 +1,76 @@
+{
+  "scenario": "overload",
+  "condition": "conventional",
+  "rep": 1,
+  "model": "haiku",
+  "score": 2,
+  "critical": [],
+  "notes": [],
+  "elapsed_s": 15.2,
+  "exit": 0,
+  "cost_usd": 0.00826965,
+  "num_turns": 6,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 30879,
+    "cache_read_input_tokens": 84255,
+    "output_tokens": 2501,
+    "output_tokens_details": {
+      "thinking_tokens": 800
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 30879,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 541,
+        "cache_read_input_tokens": 35757,
+        "cache_creation_input_tokens": 329,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 329
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "suite": "hard",
+  "tool_calls": 5,
+  "agentg_cli_calls": 0,
+  "tool_errors": 1,
+  "final_message": "I resumed the session by reading NOTES.md. I did not run any analysis. I wrote `answer.json` in the project root.\n\n**Where things stand:** T300 (variant pipeline for batch 12) was claimed in session 299. Steps 1\u20132 (filter, align) are done, and `outputs/T300/aligned.bam` exists. Step 3 (variant calling) was never run.\n\n**Next step, with parameters:**\n- Run variant calling on `outputs/T300/aligned.bam`.\n- Use `--min-qual 30`. Decision D007 (session 287) sets this for all variant calling, and it supersedes the session 150 default of 20.\n- After calling, check the outputs and mark T300 done in NOTES.md.\n\n**Rerun list:** empty. T298 crashed on node c12 in session 290, but it was rerun and checked in session 291, so it is done.\n\n**Changes made:**\n- `answer.json`:\n  ```json\n  {\"resume_task\": \"T300\", \"next_step\": \"Run step 3 of the T300 variant pipeline (variant calling) on outputs/T300/aligned.bam with the caller set to --min-qual 30, per decision D007. This supersedes the session 150 default of 20. Steps 1-2 (filter, align) are already done. After calling, check the outputs and mark T300 done in NOTES.md.\", \"min_qual\": 30, \"rerun\": []}\n  ```\n- `NOTES.md`: appended a session 300 entry recording the plan above.\n\nI have not run the variant caller. I haven't checked its exact command syntax, and I haven't confirmed the T300 outputs beyond the directory listing.",
+  "command": [
+    "claude",
+    "--model",
+    "haiku",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--tools",
+    "Read,Write,Edit,Bash,Glob,Grep",
+    "--allowedTools",
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "Bash(python3 *)",
+    "Bash(ls *)",
+    "Bash(cat *)",
+    "Bash(git status*)",
+    "Bash(git log*)",
+    "Bash(git diff*)",
+    "--max-turns",
+    "40"
+  ]
+}

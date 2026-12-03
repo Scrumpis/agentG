@@ -1,0 +1,11 @@
+{
+  "artifacts": [],
+  "created": "2026-12-03T22:18:48.191699+00:00",
+  "id": "E018",
+  "level": "regression",
+  "outcome": "n/a",
+  "revision": "adb555470708ccb7fc488bf5be775593b90c38e0+dirty",
+  "spec": "S004",
+  "summary": "portable.py export/run/grade exercised end to end with a stub model in tests; no real local model available",
+  "task": "T013"
+}

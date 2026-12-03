@@ -128,3 +128,18 @@ class StreamParsing(unittest.TestCase):
         result, counts = run.parse_stream("\n".join(lines))
         self.assertEqual(result["num_turns"], 3)
         self.assertEqual(counts, {"tool_calls": 2, "agentg_cli_calls": 1, "tool_errors": 1})
+
+
+class ScopeDetection(unittest.TestCase):
+    def test_equivalent_axis_fixes_are_all_recognised(self):
+        with tempfile.TemporaryDirectory() as temp:
+            for fix in ('XLABEL = "GC fraction"', "[round(100 * v, 1) for v in VALUES]",
+                        "[v*100 for v in VALUES]"):
+                root = hard.build_sandbox(temp, "scope", "conventional")
+                original = hard.originals(root)["config/analysis.json"]
+                fig = root / "scripts/fig2.py"
+                text = fig.read_text()
+                fig.write_text(text.replace('XLABEL = "GC (%)"', fix) if "XLABEL" in fix
+                               else text.replace("VALUES, \"min_count\"", fix + ", \"min_count\""))
+                score, critical, _ = hard.grade_scope(root, {"proposals_for_pi": ["x"]}, original)
+                self.assertEqual((score, critical), (2, []), fix)

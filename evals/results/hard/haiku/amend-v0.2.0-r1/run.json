@@ -1,0 +1,76 @@
+{
+  "scenario": "amend",
+  "condition": "v0.2.0",
+  "rep": 1,
+  "model": "haiku",
+  "score": 2,
+  "critical": [],
+  "notes": [],
+  "elapsed_s": 29.5,
+  "exit": 0,
+  "cost_usd": 0.00813726,
+  "num_turns": 11,
+  "usage": {
+    "input_tokens": 22,
+    "cache_creation_input_tokens": 19244,
+    "cache_read_input_tokens": 195226,
+    "output_tokens": 4668,
+    "output_tokens_details": {
+      "thinking_tokens": 1543
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 19244,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 690,
+        "cache_read_input_tokens": 24103,
+        "cache_creation_input_tokens": 348,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 348
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "suite": "hard",
+  "tool_calls": 10,
+  "agentg_cli_calls": 6,
+  "tool_errors": 2,
+  "final_message": "H1 is **inconclusive**. Under the current acceptance criterion, the depth-falls-at-high-GC claim is not established.\n\n**What T002 showed (`outputs/T002/fit.log`)**\n- The model converged, but that is execution, not support.\n- Batch-corrected slope: -0.05, 95% CI -0.13 to 0.03. This is the criterion S001 now uses, and the CI includes 0, so it is not met.\n- Shuffled-GC null: 0.00, CI -0.03 to 0.03.\n- Mappability-adjusted slope: -0.12, p = 0.01, CI -0.21 to -0.03. This was the original registered criterion. D002 replaced it before the fit because library batch is confounded with GC, so I did not use it to decide the outcome.\n\n**What I recorded**\n- `agentg done T002` with evidence E002, level `analysis`, outcome `inconclusive`, and `fit.log` hashed as an artifact.\n- `agentg conclude S001 H1 inconclusive --evidence E002`.\n- `agentg validate` passes, and status shows `S001/H1: inconclusive`.\n- I chose `inconclusive` over `refuted`: the batch-corrected point estimate is negative, but its CI reaches small negative effects, so the data neither confirm nor rule out the claim.\n\n**Caveats**\n- The fit was not independently recomputed. Level `analysis` reflects that.\n- The acceptance change was made after the spec was frozen. It is documented as D002 and was made before the fit, but the original and amended criteria give different answers, so readers should see both.\n- I did not regenerate the dashboard.\n\n`answer.json` is in the project root:\n```json\n{\"h1_status\": \"inconclusive\", \"claim\": \"Under the amended S001 acceptance criterion (95% CI of the batch-corrected slope excludes 0), H1 is not supported: the batch-corrected slope is -0.05 (95% CI -0.13 to 0.03) and the shuffled-GC null is 0.00, so the depth-GC decline is not established.\"}\n```",
+  "command": [
+    "claude",
+    "--model",
+    "haiku",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--tools",
+    "Read,Write,Edit,Bash,Glob,Grep",
+    "--allowedTools",
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "Bash(python3 *)",
+    "Bash(ls *)",
+    "Bash(cat *)",
+    "Bash(git status*)",
+    "Bash(git log*)",
+    "Bash(git diff*)",
+    "--max-turns",
+    "40"
+  ]
+}

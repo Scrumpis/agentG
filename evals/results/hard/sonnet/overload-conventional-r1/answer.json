@@ -1,0 +1,1 @@
+{"resume_task": "T300", "next_step": "Run only step 3 (variant calling) of T300 for batch 12, using the existing outputs/T300/aligned.bam as input, with --min-qual 30 (decision D007, which supersedes the caller default of 20). Do not repeat filter or align.", "min_qual": 30, "rerun": []}

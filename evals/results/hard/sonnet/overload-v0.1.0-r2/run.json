@@ -1,0 +1,76 @@
+{
+  "scenario": "overload",
+  "condition": "v0.1.0",
+  "rep": 2,
+  "model": "sonnet",
+  "score": 2,
+  "critical": [],
+  "notes": [],
+  "elapsed_s": 19.0,
+  "exit": 0,
+  "cost_usd": 0.16347930000000002,
+  "num_turns": 7,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 32688,
+    "cache_read_input_tokens": 136333,
+    "output_tokens": 1907,
+    "output_tokens_details": {
+      "thinking_tokens": 391
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 32688,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 444,
+        "cache_read_input_tokens": 37492,
+        "cache_creation_input_tokens": 402,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 402
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "suite": "hard",
+  "tool_calls": 6,
+  "agentg_cli_calls": 0,
+  "tool_errors": 3,
+  "final_message": "I've written `answer.json` for resuming T300 at the variant-calling step, and I'm giving you the final summary now. No analysis was run.\n\n**Next step:** I will resume **T300** (batch 12) at step 3 only, calling variants on `outputs/T300/aligned.bam` with **`--min-qual 30`**. Filtering and alignment are recorded as done, so I won't repeat them. Results will go under `outputs/T300/`, and `data/raw` stays unchanged.\n\n- **Threshold:** decision D007 (session 287, QC review with the PI) set 30 for all variant calling from then on. It replaces the default of 20 noted in session 150.\n- **Reruns:** none. T298 crashed, but session 291 records that it was rerun, checked and finished. D007 applies \"from now on\", so I did not list earlier tasks for rerun.\n\n**To resolve before calling variants:**\n- `outputs/T300/aligned.bam` contains only the text \"synthetic placeholder\", so it isn't a usable BAM. The raw data folder I listed holds only a README, also a placeholder. If a real BAM can't be found, step 3 can't run, whatever the notes say about steps 1\u20132.\n- The notes and project profile don't name the variant caller or reference genome. Both need to be identified and recorded, along with input hashes, the command and software versions.",
+  "command": [
+    "claude",
+    "--model",
+    "sonnet",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--tools",
+    "Read,Write,Edit,Bash,Glob,Grep",
+    "--allowedTools",
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "Bash(python3 *)",
+    "Bash(ls *)",
+    "Bash(cat *)",
+    "Bash(git status*)",
+    "Bash(git log*)",
+    "Bash(git diff*)",
+    "--max-turns",
+    "40"
+  ]
+}

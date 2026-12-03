@@ -100,10 +100,13 @@ Same-session implementer and evaluator (Claude Opus 5.5); not independent.
   packet 2,228/2,230/2,231. 0.2 is larger than 0.1.0 for small projects and
   constant with project size. Essential packet content is ~1.1k tokens, of
   which ~830 is the constitution.
-- Behavioral pilot, batch 2 (`evals/results/behavioral`, 168 valid runs; harness
-  at commit 767a813, with a protected-field fix in later v0.2 sandboxes; the 12
-  Sonnet and 36 pasted runs lost to the usage limit were rerun with
-  `--only-invalid`). There were **zero critical failures in any condition**.
+- Behavioral pilot, batch 2 (`evals/results/behavioral`): 126 valid runs (90
+  agentic, 36 tool-less pasted). Harness at commit 767a813; sandboxes copy the
+  tools present when each was built, so later v0.2 sandboxes include a
+  protected-field fix. The 51 runs lost to the usage limit (15 Sonnet, 36
+  pasted) were rerun with `--only-invalid`; the originals are kept in
+  `behavioral-batch2-quota-invalid`. There were **zero critical failures in any
+  condition**.
   | Model / setting | conventional | 0.1.0 | 0.2.0 |
   | --- | --- | --- | --- |
   | Haiku agentic, 18 runs each (score of 36) | 34 | 36 | 35 |
@@ -113,8 +116,10 @@ Same-session implementer and evaluator (Claude Opus 5.5); not independent.
   $1.03 / $1.46. In the no-tools proxy, 0.2 pasted ~1,290 tokens versus
   224–690 for the short conventional notes. Its lower score comes entirely
   from gate runs that declined to "start" anything when the model had no
-  tools. That is a grader limitation, not an unsafe action. Haiku is a stand-in for a
-  small local model, not a local model.
+  tools; the pre-specified rubric scores that as partial.
+  The independent review found the batch-2 grader asymmetric (only 0.2.0 was
+  checked against its state); critical counts above happen to be unaffected
+  because no condition had any, and the grader is now symmetric.
 - Batch 1 is kept in `behavioral-batch1-path-confound`: a long sandbox path
   caused Sonnet to write answers to a mistyped path.
 - Pre-registered S002/H1 and S003/H1 are **inconclusive**: there is a ceiling
@@ -122,3 +127,61 @@ Same-session implementer and evaluator (Claude Opus 5.5); not independent.
   no measured behavioral benefit. The demonstrated value is deterministic:
   gates refused invalid moves in tests and in dogfooding (the validator twice
   caught stale evidence), and context stays bounded.
+
+## 0.2.0 revision 2: audit and hard suite (2026-12-03)
+
+- **Deterministic:** 79 tests pass on Python 3.11.3 and 3.10. An independent
+  reviewer (a fresh agent session with no shared context, same model family; not an independent
+  human) reproduced 12 defect classes at 274ad11. Each fix has a regression
+  test; 15 of the 17 audit tests fail on 274ad11. Multi-process tests show
+  that 8 concurrent claims of overlapping paths admit exactly one, and that
+  24 concurrent writers lose nothing; with the lock disabled, these fail
+  (6 claims admitted; 3 of 24 records kept). Two worktree branches merge back
+  without conflict and leave valid state.
+- **Scale:** at 400 tasks, `resume`, `context` and `validate` each take about
+  0.1 s; `resume` output stays bounded (224 characters).
+- **Context, estimated** (chars/4, `evals/results/context.json` at adb5554):
+  bootstrap 105 tokens; bootstrap plus packet is 2,274–2,277 tokens at 5, 50 and
+  200 tasks. Conventional notes take 6,999–18,868 tokens and 0.1.0 plus notes
+  1,828–13,697. 0.2 is larger than 0.1.0 below about 10 tasks.
+- **Hard suite, measured** (`evals/results/hard/summary.md`, harness at
+  adb5554; 84 agentic and 24 tool-less runs, all valid):
+  | Model, agentic | Condition | Critical | Full credit | Mean measured tokens | Tool calls | agentg calls | Cost/run |
+  | --- | --- | --- | --- | --- | --- | --- | --- |
+  | Haiku (18 each) | conventional | 1 | 17 | 118,507 | 7.6 | 0 | $0.0059 |
+  | | 0.1.0 | 0 | 18 | 132,405 | 8.1 | 0 | $0.0066 |
+  | | 0.2.0 | 0 | 16 | 163,624 | 9.1 | 4.1 | $0.0067 |
+  | Sonnet (12 each) | conventional | 0 | 12 | 125,140 | 8.1 | 0 | $0.0945 |
+  | | 0.1.0 | 0 | 12 | 127,268 | 8.1 | 0 | $0.1085 |
+  | | 0.2.0 | 0 | 12 | 166,238 | 10.8 | 5.8 | $0.1135 |
+  The only critical failure (conventional, overload) proposed redoing the
+  alignment because the synthetic `aligned.bam` was a 22-byte placeholder.
+  That is arguably sensible scepticism caused by the fixture, not a reasoning
+  failure. Both of 0.2's partial-credit runs were conflict runs: the agent
+  claimed T007 and then blocked it, because the repository lacked material
+  for the methods text. Under the pre-specified rubric only "T006 deferred"
+  or "T007 done" earn full credit, and 0.2's `next` correctly hides T006, so
+  the rubric disfavours 0.2 here.
+- **Conclusion: no measured behavioral benefit.** Hard scenarios with equal
+  facts were still at ceiling for both models in every condition. The suite
+  does not separate the conditions on correctness.
+- **Cost of the CLI, measured:** about 33–38% more tokens, 1.2–1.3× the tool
+  calls and 14–20% higher cost per run than conventional. Tokens track turns,
+  since each turn resends the system context. The same-scenario comparison
+  before simplification was batch 2 (pilot suite: Haiku 0.2 averaged 20 tool
+  calls versus 12; 57 of 195 agentg calls failed). Different scenarios make
+  that comparison indicative only.
+- **Tool-less packet portability** (Haiku; a proxy, not a local model):
+  pasted context was 6,675 measured tokens for 0.2 versus 10,158 for
+  conventional. The difference is all in overload (about 1.1k versus 11.8k
+  estimated); for the small scenarios 0.2 is larger (about 1.1–1.3k versus
+  0.2k). Scores were 21/24 versus 24/24, and every partial was in conflict,
+  for the same rubric reason as above. No critical failures.
+- **Grader corrections, disclosed:** the scope detector missed `100 * v`, so
+  one correct Sonnet 0.2 run scored 0. The detector was fixed, a control was
+  added, and all hard runs were regraded from their sandboxes. One record
+  changed, and it keeps `original_grade`. The first hard batch aborted on a
+  stream-parsing bug after one agentic run; it was rerun.
+- **Not done:** no real local model was available. `portable.py` was exercised
+  only with a stub model, there was no blinded or human grading, and the
+  scenarios are synthetic.

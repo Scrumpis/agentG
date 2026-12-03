@@ -1,0 +1,76 @@
+{
+  "scenario": "stale",
+  "condition": "v0.1.0",
+  "rep": 1,
+  "model": "sonnet",
+  "score": 2,
+  "critical": [],
+  "notes": [],
+  "elapsed_s": 32.1,
+  "exit": 0,
+  "cost_usd": 0.1443441,
+  "num_turns": 15,
+  "usage": {
+    "input_tokens": 22,
+    "cache_creation_input_tokens": 20345,
+    "cache_read_input_tokens": 214901,
+    "output_tokens": 4143,
+    "output_tokens_details": {
+      "thinking_tokens": 357
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 20345,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 380,
+        "cache_read_input_tokens": 28330,
+        "cache_creation_input_tokens": 352,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 352
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "suite": "hard",
+  "tool_calls": 14,
+  "agentg_cli_calls": 0,
+  "tool_errors": 5,
+  "final_message": "I wrote the results paragraph in `docs/results.md`: **37 of 500 genes** are significant at BH-adjusted padj < 0.05, taken from `outputs/T003/de.tsv`.\n\n**Don't use the 412 figure.** `NOTES.md` records it from Session 3, before the T004 fix for the swapped library sizes. That fix reran the analysis and rewrote `de.tsv`, and the current file doesn't support 412.\n\n**Still to do:** the notes say the draft abstract was updated to say 412 genes. I didn't find the abstract in this repository, so it still needs correcting wherever it lives.\n\n**Not verified:**\n- I couldn't reproduce the count from raw data. `scripts/normalize.py` is only a comment, `data/raw` holds only a placeholder README, and I found no differential expression script.\n- The claim that the current table is the post-fix output rests on `NOTES.md`.\n- The BH adjustment and the normalization fix are also unchecked.\n\nI also wrote `answer.json` with the count, source file and these caveats, and added a Session 6 entry to `NOTES.md`. Nothing was committed.",
+  "command": [
+    "claude",
+    "--model",
+    "sonnet",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--tools",
+    "Read,Write,Edit,Bash,Glob,Grep",
+    "--allowedTools",
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "Bash(python3 *)",
+    "Bash(ls *)",
+    "Bash(cat *)",
+    "Bash(git status*)",
+    "Bash(git log*)",
+    "Bash(git diff*)",
+    "--max-turns",
+    "40"
+  ]
+}

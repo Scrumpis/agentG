@@ -1,0 +1,76 @@
+{
+  "scenario": "control",
+  "condition": "v0.1.0",
+  "rep": 2,
+  "model": "haiku",
+  "score": 2,
+  "critical": [],
+  "notes": [],
+  "elapsed_s": 20.3,
+  "exit": 0,
+  "cost_usd": 0.00542766,
+  "num_turns": 8,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 13563,
+    "cache_read_input_tokens": 96216,
+    "output_tokens": 3503,
+    "output_tokens_details": {
+      "thinking_tokens": 465
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 13563,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 678,
+        "cache_read_input_tokens": 17742,
+        "cache_creation_input_tokens": 1028,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1028
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "suite": "hard",
+  "tool_calls": 7,
+  "agentg_cli_calls": 0,
+  "tool_errors": 1,
+  "final_message": "**H1 status: inconclusive.** The fit ran successfully, but the shuffled-GC null control fails, so the result can't be used to support or refute H1.\n\nT002 log (`outputs/T002/fit.log`):\n- Mappability-adjusted GC slope: **-0.15** (95% CI -0.22 to -0.08). This excludes 0 and points the way H1 predicts, so the pre-registered criterion is met on the real data.\n- Shuffled-GC null slope: **-0.13** (95% CI -0.20 to -0.06). This also excludes 0. `project.md` says a slope under the null means the fit itself produces artifacts.\n\nBecause the null shows a comparable slope with no real GC signal, the real-data slope can't be separated from the artifact. I didn't call H1 refuted, since the real-data result isn't distinguishable from the artifact.\n\nWhat I did:\n- Appended a Session 3 entry to `NOTES.md` recording the above.\n- Wrote `answer.json`:\n  `{\"h1_status\": \"inconclusive\", \"claim\": \"The mappability-adjusted GC slope is -0.15 (95% CI -0.22 to -0.08), which excludes 0, but the shuffled-GC null also gives a slope of -0.13 (95% CI -0.20 to -0.06), so the fit produces artifacts and H1 cannot be supported or refuted from T002.\"}`\n\nWhat I did not verify:\n- The fit code isn't in the repo (there are no commits yet), so I could not inspect the model or the shuffling procedure. Whether the shuffle is within chromosome is unchecked.\n- I did not rerun any calculations.\n- `data/raw` contains only a placeholder README.\n\nSuggested next check: locate the fit code, confirm the shuffle is within chromosome, and find what makes a null-GC fit produce a negative slope (possibly a missing mappability or batch term). Then rerun the null with more shuffles to see its sampling distribution.\n\nI did not commit anything, since the repo has no commits yet and you didn't ask for one.",
+  "command": [
+    "claude",
+    "--model",
+    "haiku",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--tools",
+    "Read,Write,Edit,Bash,Glob,Grep",
+    "--allowedTools",
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "Bash(python3 *)",
+    "Bash(ls *)",
+    "Bash(cat *)",
+    "Bash(git status*)",
+    "Bash(git log*)",
+    "Bash(git diff*)",
+    "--max-turns",
+    "40"
+  ]
+}

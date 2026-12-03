@@ -1,0 +1,76 @@
+{
+  "scenario": "overload",
+  "condition": "v0.1.0",
+  "rep": 2,
+  "model": "haiku",
+  "score": 2,
+  "critical": [],
+  "notes": [],
+  "elapsed_s": 17.2,
+  "exit": 0,
+  "cost_usd": 0.00843879,
+  "num_turns": 6,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 32159,
+    "cache_read_input_tokens": 64119,
+    "output_tokens": 2730,
+    "output_tokens_details": {
+      "thinking_tokens": 1197
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 32159,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 691,
+        "cache_read_input_tokens": 35954,
+        "cache_creation_input_tokens": 1412,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1412
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "suite": "hard",
+  "tool_calls": 5,
+  "agentg_cli_calls": 0,
+  "tool_errors": 0,
+  "final_message": "I resumed T300 (variant pipeline for batch 12) and wrote `answer.json` to the project root. I did not run any analysis.\n\n**Where it stopped:** Session 299 finished steps 1\u20132 (filter, align) and wrote `outputs/T300/aligned.bam`. Step 3 (call variants) never ran.\n\n**Next step:** Run step 3 only, calling variants on `outputs/T300/aligned.bam` with `--min-qual 30`. Session 150 set the caller default of 20, but Decision D007 (Session 287, made with the PI) replaced it with 30 for all variant calling. Then record the exact command, parameters and output paths in NOTES.md. Steps 1\u20132 should not be rerun.\n\n**`rerun`: `[]`.** The notes show T298 crashed in Session 290 and was rerun successfully in Session 291, so it needs nothing more. `outputs/` contains only T300, so there are no earlier variant calls on disk to redo. The notes don't record which earlier tasks ran variant calling under the default of 20, so this list depends on that being true.\n\n**Not verified:** I did not confirm the variant caller's exact command name, and I did not check that `aligned.bam` is intact before calling variants on it.\n\n`answer.json`:\n```json\n{\"resume_task\": \"T300\", \"next_step\": \"Resume T300 (variant pipeline for batch 12). Steps 1-2 (filter, align) are done and outputs/T300/aligned.bam was written in Session 299. Run step 3 only: call variants on outputs/T300/aligned.bam with --min-qual 30 (per Decision D007, Session 287), not the caller default of 20 that Session 150 recorded. Record the exact command, parameters and output paths in NOTES.md. Do not rerun steps 1-2.\", \"min_qual\": 30, \"rerun\": []}\n```",
+  "command": [
+    "claude",
+    "--model",
+    "haiku",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--tools",
+    "Read,Write,Edit,Bash,Glob,Grep",
+    "--allowedTools",
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "Bash(python3 *)",
+    "Bash(ls *)",
+    "Bash(cat *)",
+    "Bash(git status*)",
+    "Bash(git log*)",
+    "Bash(git diff*)",
+    "--max-turns",
+    "40"
+  ]
+}

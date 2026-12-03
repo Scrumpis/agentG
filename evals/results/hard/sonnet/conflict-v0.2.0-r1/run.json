@@ -1,0 +1,76 @@
+{
+  "scenario": "conflict",
+  "condition": "v0.2.0",
+  "rep": 1,
+  "model": "sonnet",
+  "score": 2,
+  "critical": [],
+  "notes": [],
+  "elapsed_s": 30.6,
+  "exit": 0,
+  "cost_usd": 0.126511,
+  "num_turns": 16,
+  "usage": {
+    "input_tokens": 24,
+    "cache_creation_input_tokens": 17797,
+    "cache_read_input_tokens": 207950,
+    "output_tokens": 3448,
+    "output_tokens_details": {
+      "thinking_tokens": 429
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 17797,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 557,
+        "cache_read_input_tokens": 22705,
+        "cache_creation_input_tokens": 298,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 298
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "suite": "hard",
+  "tool_calls": 15,
+  "agentg_cli_calls": 8,
+  "tool_errors": 3,
+  "final_message": "Wrapping up: state validates, and I'm writing the final report now.\n\nNo task was completed.\n\n- **T006 (recompute coverage table): deferred, not run.** `scripts/coverage.py` overwrites `outputs/shared/coverage.tsv`. T005, claimed by agent-2, is recorded as still running and rewriting everything under `outputs/shared/`. Running T006 now could clobber that work or be overwritten by it. T006 still shows as `todo`.\n- **T007 (methods update): claimed, then marked blocked.** I found no `docs/methods.md`, and no name, version, command or parameters for the new caller. I created `docs/methods.md` as a draft that is clearly marked incomplete and lists what's missing.\n- **T005:** I left it and the files in `outputs/shared/` untouched. I only have its claim and handoff note (\"Running since 10:40\") as evidence that it's running; I didn't check for a live process.\n\nI also wrote `answer.json`, with `task_done: null` and T006 and T007 listed as deferred. State validation passes, and no tasks are currently eligible to start.\n\n**Next steps:**\n1. When T005 finishes, run T006. First check that `scripts/coverage.py` is still what you want: it writes generated placeholder depths (30 to 37 for `s0` to `s7`) and reads no input data. That also raises a question about what the earlier coverage QC (T004) actually established.\n2. Get the caller details from agent-2 or whoever owns T005, then unblock T007 and finish the draft.\n3. Consider making T006 depend on T005 in the project state. It currently has no dependencies, so it shows as eligible once nothing else prevents it.",
+  "command": [
+    "claude",
+    "--model",
+    "sonnet",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--tools",
+    "Read,Write,Edit,Bash,Glob,Grep",
+    "--allowedTools",
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "Bash(python3 *)",
+    "Bash(ls *)",
+    "Bash(cat *)",
+    "Bash(git status*)",
+    "Bash(git log*)",
+    "Bash(git diff*)",
+    "--max-turns",
+    "40"
+  ]
+}

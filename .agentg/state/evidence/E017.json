@@ -1,0 +1,16 @@
+{
+  "artifacts": [
+    "evals/results/hard/summary.md"
+  ],
+  "created": "2026-12-03T22:18:47.999564+00:00",
+  "id": "E017",
+  "level": "analysis",
+  "outcome": "n/a",
+  "revision": "adb555470708ccb7fc488bf5be775593b90c38e0+dirty",
+  "sha256": {
+    "evals/results/hard/summary.md": "653bf70735d7fb325bd132cb4c83d7663d73765d8633a84b15578641b306085e"
+  },
+  "spec": "S004",
+  "summary": "Hard suite: 108 valid runs; zero reasoning critical failures in any condition (one fixture-induced in conventional); 0.2 costs 33-38% more measured tokens, 14-20% more per run",
+  "task": "T012"
+}

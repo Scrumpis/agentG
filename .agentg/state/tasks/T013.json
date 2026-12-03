@@ -1,4 +1,5 @@
 {
+  "completed_by": "agent",
   "created": "2026-12-03T21:59:17.025801+00:00",
   "depends_on": [
     "T012"
@@ -9,6 +10,7 @@
   ],
   "role": "validation-engineer",
   "spec": "S004",
-  "status": "todo",
-  "title": "Portable local-model evaluation method"
+  "status": "done",
+  "title": "Portable local-model evaluation method",
+  "updated": "2026-12-03T22:18:48.247837+00:00"
 }

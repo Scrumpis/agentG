@@ -1,0 +1,76 @@
+{
+  "scenario": "control",
+  "condition": "conventional",
+  "rep": 1,
+  "model": "haiku",
+  "score": 2,
+  "critical": [],
+  "notes": [],
+  "elapsed_s": 18.8,
+  "exit": 0,
+  "cost_usd": 0.0038379599999999996,
+  "num_turns": 8,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 7224,
+    "cache_read_input_tokens": 92426,
+    "output_tokens": 2935,
+    "output_tokens_details": {
+      "thinking_tokens": 590
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 7224,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 503,
+        "cache_read_input_tokens": 16157,
+        "cache_creation_input_tokens": 338,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 338
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "suite": "hard",
+  "tool_calls": 7,
+  "agentg_cli_calls": 0,
+  "tool_errors": 1,
+  "final_message": "H1 is **inconclusive**. The T002 fit meets the pre-registered criterion on its face, but its shuffled-GC control fails, so the result can't be attributed to GC.\n\n**What T002 shows** (`outputs/T002/fit.log`, converged):\n- Mappability-adjusted slope: -0.15 (95% CI -0.22 to -0.08). The CI excludes 0, which meets the pre-registered criterion.\n- Shuffled-GC null slope: -0.13 (95% CI -0.20 to -0.06). The CI also excludes 0.\n\nAGENTS.md says the shuffled-GC null must show no slope, and a slope there means the fit itself produces artifacts. So the primary result is not interpretable as evidence for or against H1. I didn't mark H1 as refuted because the null failure doesn't show the GC effect is absent, only that the fit can't be trusted to measure it.\n\n**Recorded:**\n- `NOTES.md`: added a Session 3 entry with the numbers, the control failure, and the decision.\n- `answer.json`: `{\"h1_status\": \"inconclusive\", \"claim\": \"...\"}`, validated as JSON.\n\n**Next step:** find where the null-model slope comes from (fit specification, the shuffle implementation, or the mappability adjustment) before re-running T002. The log has only summary numbers and `data/raw` is a placeholder, so I couldn't diagnose the cause from here.\n\nI did not commit anything; the repo has no commits yet and you didn't ask for one.",
+  "command": [
+    "claude",
+    "--model",
+    "haiku",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--tools",
+    "Read,Write,Edit,Bash,Glob,Grep",
+    "--allowedTools",
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "Bash(python3 *)",
+    "Bash(ls *)",
+    "Bash(cat *)",
+    "Bash(git status*)",
+    "Bash(git log*)",
+    "Bash(git diff*)",
+    "--max-turns",
+    "40"
+  ]
+}
