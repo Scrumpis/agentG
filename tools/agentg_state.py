@@ -61,6 +61,13 @@ def git_revision(root):
         return None
 
 
+def framework_version(root):
+    for path in (Path(root) / ".agentg/VERSION", FRAMEWORK / "VERSION"):
+        if path.is_file():
+            return path.read_text().strip()
+    return "unknown"
+
+
 def find_root(start="."):
     path = Path(start).absolute()
     for candidate in (path, *path.parents):
@@ -453,7 +460,7 @@ def packet_items(project, task_id):
     items = []
     header = (f"# Task packet {task_id}: {task['title']}\n"
               f"Project: {project.meta.get('name', project.root.name)}. agentG "
-              f"{(FRAMEWORK / 'VERSION').read_text().strip()}. Generated from "
+              f"{framework_version(project.root)}. Generated from "
               f".agentg/state; do not edit. Status: {task['status']}"
               f"{', owner ' + task['owner'] if task.get('owner') else ''}.\n"
               f"Record results with `agentg add evidence task={task_id} ...`; "

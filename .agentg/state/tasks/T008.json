@@ -5,12 +5,14 @@
     "T004"
   ],
   "id": "T008",
+  "owner": "claude-opus-5.5",
   "paths": [
     "evals/behavioral"
   ],
   "role": "validation-engineer",
   "spec": "S002",
-  "status": "todo",
+  "status": "claimed",
   "tests_hypothesis": "H1",
-  "title": "Behavioral pilot across three conditions"
+  "title": "Behavioral pilot across three conditions",
+  "updated": "2026-12-03T17:26:11+00:00"
 }

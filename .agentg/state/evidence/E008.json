@@ -1,0 +1,15 @@
+{
+  "artifacts": [
+    "evals/results/context.json"
+  ],
+  "created": "2026-12-03T17:26:10+00:00",
+  "id": "E008",
+  "level": "execution",
+  "outcome": "n/a",
+  "revision": "8ed6e5563817947466c281076887721948647cb3+dirty",
+  "sha256": {
+    "evals/results/context.json": "132357aa5824762e772e6add349206c95a00cc992f6439811e7c37b486dbd8da"
+  },
+  "summary": "Per-task context at 5/50/200 tasks: conventional 6121/8840/17990, v0.1.0+notes 1828/4547/13697, v0.2 bootstrap+packet 2228/2230/2231 est. tokens; packet fits 2000 by omitting skill; essentials ~1.1k",
+  "task": "T007"
+}

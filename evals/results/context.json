@@ -1,0 +1,85 @@
+{
+  "method": "chars/4 token estimate; synthetic linear-dependency projects; no model executed",
+  "commit": "8ed6e5563817947466c281076887721948647cb3",
+  "bootstrap_tokens": 105,
+  "v0.1.0_default_instruction_tokens": 1585,
+  "all_guidance_tokens": 5878,
+  "per_task_context": [
+    {
+      "tasks": 5,
+      "conventional": 6121,
+      "v0.1.0": 1828,
+      "v0.2.0": 2228,
+      "v0.2.0_packet_items": {
+        "task": 108,
+        "constraints": 29,
+        "spec": 128,
+        "constitution": 831,
+        "role:validation-engineer": 386,
+        "dependency:T004": 31,
+        "skill:independent-validation": 611
+      }
+    },
+    {
+      "tasks": 50,
+      "conventional": 8840,
+      "v0.1.0": 4547,
+      "v0.2.0": 2230,
+      "v0.2.0_packet_items": {
+        "task": 109,
+        "constraints": 29,
+        "spec": 128,
+        "constitution": 831,
+        "role:validation-engineer": 386,
+        "dependency:T049": 32,
+        "skill:independent-validation": 611
+      }
+    },
+    {
+      "tasks": 200,
+      "conventional": 17990,
+      "v0.1.0": 13697,
+      "v0.2.0": 2231,
+      "v0.2.0_packet_items": {
+        "task": 110,
+        "constraints": 29,
+        "spec": 128,
+        "constitution": 831,
+        "role:validation-engineer": 386,
+        "dependency:T199": 32,
+        "skill:independent-validation": 611
+      }
+    }
+  ],
+  "budget_sweep_50_tasks": {
+    "1200": {
+      "tokens": 1180,
+      "omitted": [
+        "dependency:T049",
+        "role:validation-engineer",
+        "skill:independent-validation"
+      ]
+    },
+    "1500": {
+      "tokens": 1199,
+      "omitted": [
+        "role:validation-engineer",
+        "skill:independent-validation"
+      ]
+    },
+    "2000": {
+      "tokens": 1556,
+      "omitted": [
+        "skill:independent-validation"
+      ]
+    },
+    "3000": {
+      "tokens": 2125,
+      "omitted": []
+    },
+    "4000": {
+      "tokens": 2125,
+      "omitted": []
+    }
+  }
+}
