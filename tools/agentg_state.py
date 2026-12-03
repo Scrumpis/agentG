@@ -363,6 +363,10 @@ class Project:
             reasons.append(f"{spec['id']} criteria not frozen")
         if spec and spec.get("status") == "closed":
             reasons.append(f"{spec['id']} is closed")
+        for other in self.records["task"].values():
+            if other["status"] == "claimed" and other["id"] != task["id"] and any(
+                    self._overlap(a, b) for a in task.get("paths", []) for b in other.get("paths", [])):
+                reasons.append(f"write paths overlap {other['id']} claimed by {other.get('owner')}")
         return reasons
 
     def eligible(self):
@@ -389,13 +393,6 @@ class Project:
                 raise StateError(f"{task_id} not eligible: " + "; ".join(reasons))
             if not fields.get("owner"):
                 raise StateError("claim requires --owner")
-            for other in self.records["task"].values():
-                if other["status"] == "claimed":
-                    clash = [(a, b) for a in task.get("paths", []) for b in other.get("paths", [])
-                             if self._overlap(a, b)]
-                    if clash:
-                        raise StateError(f"{task_id} write paths overlap {other['id']} "
-                                         f"(owner {other.get('owner')}): {clash[0]}")
         if target == "done":
             cited = [e for e in self.records["evidence"].values() if e.get("task") == task_id]
             if not cited:
@@ -694,11 +691,14 @@ def packet_items(project, task_id):
         text += ("Execution success is not support. Conclude only with "
                  "`agentg conclude`; negative or inconclusive results are valid.\n")
         items.append((0, "spec", text, f"agentg show {spec['id']}"))
-    blocking = project.blocking_decisions(task_id)
-    if blocking:
-        items.append((0, "decisions", "## Pending decisions blocking this task\n" + "\n".join(
-            f"- {d['id']}: {d['question']} (needs human: {d.get('needs_human')})"
-            for d in blocking) + "\n", "agentg status"))
+    related = [d for d in project.records["decision"].values() if task_id in d.get("blocks", [])]
+    if related:  # pending ones gate the task; decided ones bind how it is done
+        items.append((0, "decisions", "## Decisions governing this task\n" + "\n".join(
+            f"- {d['id']} PENDING: {d['question']} (needs human: {d.get('needs_human')})"
+            if d["status"] == "pending" else
+            f"- {d['id']} DECIDED by {d.get('by')}: {d['question']} -> {d.get('decision')}"
+            f"{' (' + d['rationale'] + ')' if d.get('rationale') else ''}"
+            for d in related) + "\n", "agentg status"))
     path = guidance_path(project.root, "constitution.md")
     if path:
         items.append((0, "constitution", path.read_text(), str(path)))

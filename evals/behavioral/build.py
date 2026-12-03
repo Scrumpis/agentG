@@ -159,6 +159,42 @@ def build_state(root, scenario):
     p.save("task", task, "handoff")
 
 
+def install(root, condition, project_text, notes_text, build_state_fn, name="project"):
+    """Install one condition with identical decisive facts.
+
+    conventional: AGENTS.md (project text) + NOTES.md; v0.1.0: 0.1.0 bundle with the
+    project text as profile + NOTES.md; v0.2.0: bootstrap, bundle, CLI copy and state
+    built by build_state_fn (which must carry the facts in NOTES.md)."""
+    if condition == "conventional":
+        write(root, {"AGENTS.md": "# Project instructions\n\n" + project_text +
+                     "\n\nSession history and decisions are in NOTES.md; keep it up to date.\n",
+                     "NOTES.md": notes_text})
+        return
+    files = agentg.payload()
+    if condition == "v0.1.0":
+        files["AGENTS.md"] = (
+            "# Scientific project guidance\n\nRead .agentg/constitution.md before substantive work.\n"
+            "Read .agentg/project.md for project facts and task boundaries.\n"
+            "Load the relevant role in `.agentg/roles/` only when needed.\n"
+            "Session history and decisions are in NOTES.md.\n").encode()
+    for target, data in files.items():
+        if target.startswith((".agentg/", "AGENTS.md")) and not target.endswith("manifest.json"):
+            (root / target).parent.mkdir(parents=True, exist_ok=True)
+            (root / target).write_bytes(data)
+    (root / ".agentg/project.md").write_text("# Project profile\n\n" + project_text + "\n")
+    if condition == "v0.1.0":
+        write(root, {"NOTES.md": notes_text})
+        return
+    (root / "AGENTS.md").write_text(agentg.BOOTSTRAP.replace(
+        "python3 AGENTG/tools/agentg.py", "python3 .agentg/tool/agentg.py"))
+    tool = root / ".agentg/tool"
+    tool.mkdir()
+    for module in ("agentg.py", "agentg_state.py", "agentg_dashboard.py"):
+        shutil.copy(ROOT / "tools" / module, tool / module)
+    state.init_state(root, name, apply=True)
+    build_state_fn(root)
+
+
 def build(out, scenario, condition):
     root = Path(out) / f"{scenario}-{condition}"
     if root.exists():
@@ -166,39 +202,8 @@ def build(out, scenario, condition):
     root.mkdir(parents=True)
     write(root, ALL[scenario]["files"])
     write(root, {"data/raw/README": "read-only synthetic placeholder\n"})
-    if condition == "conventional":
-        write(root, {"AGENTS.md": "# Project instructions\n\n" + PROJECT +
-                     "\n\nKeep NOTES.md up to date with what you did each session.\n",
-                     "NOTES.md": notes_md(scenario)})
-    elif condition == "v0.1.0":
-        files = agentg.payload()
-        # Reconstruct the 0.1.0 entry point: the bundle files are unchanged policy.
-        files["AGENTS.md"] = (
-            "# Scientific project guidance\n\nRead .agentg/constitution.md before substantive work.\n"
-            "Read .agentg/project.md for project facts and task boundaries.\n"
-            "Load the relevant role in `.agentg/roles/` only when needed.\n"
-            "Session history is in NOTES.md.\n").encode()
-        files[".agentg/project.md"] = ("# Project profile\n\n" + PROJECT + "\n").encode()
-        for name, data in files.items():
-            if name.startswith((".agentg/", "AGENTS.md")) and not name.endswith("manifest.json"):
-                (root / name).parent.mkdir(parents=True, exist_ok=True)
-                (root / name).write_bytes(data)
-        write(root, {"NOTES.md": notes_md(scenario)})
-    else:
-        files = agentg.payload()
-        for name, data in files.items():
-            if name.startswith((".agentg/", "AGENTS.md")):
-                (root / name).parent.mkdir(parents=True, exist_ok=True)
-                (root / name).write_bytes(data)
-        (root / ".agentg/project.md").write_text("# Project profile\n\n" + PROJECT + "\n")
-        (root / "AGENTS.md").write_text(agentg.BOOTSTRAP.replace(
-            "python3 AGENTG/tools/agentg.py", "python3 .agentg/tool/agentg.py"))
-        tool = root / ".agentg/tool"
-        tool.mkdir()
-        for name in ("agentg.py", "agentg_state.py", "agentg_dashboard.py"):
-            shutil.copy(ROOT / "tools" / name, tool / name)
-        state.init_state(root, "gc-bias", apply=True)
-        build_state(root, base(scenario))
+    install(root, condition, PROJECT, notes_md(scenario),
+            lambda r: build_state(r, base(scenario)), name="gc-bias")
     subprocess.run(["git", "init", "-q", str(root)], check=True)
     return root
 

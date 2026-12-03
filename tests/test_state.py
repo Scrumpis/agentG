@@ -229,6 +229,13 @@ class StateTests(unittest.TestCase):
         with self.assertRaisesRegex(state.StateError, "never truncated"):
             state.build_packet(self.p, "T001", budget=900)
 
+    def test_decided_decisions_remain_binding_context(self):
+        self.chain()
+        self.p.add("decision", dict(question="min_qual for calling?", options="20,30", blocks="T002"))
+        self.p.decide("D001", "30", "PI", "after QC review")
+        text, _ = state.build_packet(self.p, "T002")
+        self.assertIn("D001 DECIDED by PI: min_qual for calling? -> 30 (after QC review)", text)
+
     def test_packet_excludes_unrelated_and_archived_material(self):
         self.chain()
         self.p.add("spec", dict(kind="engineering", title="Old pipeline refactor",

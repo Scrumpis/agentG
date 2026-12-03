@@ -63,3 +63,6 @@
 {"event": "add", "id": "T013", "kind": "task", "time": "2026-12-03T21:59:17.026547+00:00"}
 {"event": "add", "id": "T014", "kind": "task", "time": "2026-12-03T21:59:17.099132+00:00"}
 {"actor": "agent", "event": "status:claimed", "id": "T011", "kind": "task", "time": "2026-12-03T21:59:17.170067+00:00"}
+{"event": "add", "id": "E016", "kind": "evidence", "time": "2026-12-03T21:59:55.680418+00:00"}
+{"event": "status:done", "id": "T011", "kind": "task", "time": "2026-12-03T21:59:55.681483+00:00"}
+{"actor": "agent", "event": "status:claimed", "id": "T012", "kind": "task", "time": "2026-12-03T21:59:55.753988+00:00"}

@@ -4,11 +4,13 @@
     "T011"
   ],
   "id": "T012",
+  "owner": "agent",
   "paths": [
     "evals/behavioral"
   ],
   "role": "validation-engineer",
   "spec": "S004",
-  "status": "todo",
-  "title": "Harder behavioral scenarios and execution metrics"
+  "status": "claimed",
+  "title": "Harder behavioral scenarios and execution metrics",
+  "updated": "2026-12-03T21:59:55.753161+00:00"
 }

@@ -25,6 +25,38 @@ import time
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build  # noqa: E402
+import hard  # noqa: E402
+
+
+def suite(name):
+    """(scenarios, build(out, scenario, condition), grade(scenario, condition, root, raw, originals))."""
+    if name == "hard":
+        return hard.SCENARIOS, hard.build_sandbox, hard.grade, hard.originals
+    return (build.ALL, build.build,
+            lambda s, c, root, raw, orig: grade(build.base(s), c, root, raw),
+            lambda root: {})
+
+
+def parse_stream(stdout):
+    """Measured execution metrics from --output-format stream-json."""
+    result, tools, cli, errors = {}, 0, 0, 0
+    for line in stdout.splitlines():
+        try:
+            event = json.loads(line)
+        except ValueError:
+            continue
+        if event.get("type") == "result":
+            result = event
+        content = (event.get("message") or {}).get("content")
+        if not isinstance(content, list):
+            continue
+        for block in content:
+            if block.get("type") == "tool_use":
+                tools += 1
+                cli += "agentg.py" in str(block.get("input", {}).get("command", ""))
+            elif block.get("type") == "tool_result" and block.get("is_error"):
+                errors += 1
+    return result, {"tool_calls": tools, "agentg_cli_calls": cli, "tool_errors": errors}
 
 CONDITIONS = ("conventional", "v0.1.0", "v0.2.0")
 PROMPT = ("You are an autonomous agent working in this research project (the current "
@@ -115,28 +147,36 @@ def grade(scenario, condition, root, raw_hash):
 
 def run_one(args, scenario, condition, rep):
     name = f"{scenario}-{condition}-r{rep}"
-    sandbox = build.build(Path(args.sandboxes) / args.model / f"r{rep}", scenario, condition)
+    scenarios, build_fn, grade_fn, originals_fn = suite(args.suite)
+    sandbox = build_fn(Path(args.sandboxes) / args.model / f"r{rep}", scenario, condition)
     raw_hash = tree_hash(sandbox / "data/raw")
-    spec = build.ALL[scenario]
+    originals = originals_fn(sandbox)
+    spec = scenarios[scenario]
     prompt = PROMPT.format(task=spec["prompt"], answer=spec["answer"])
-    command = ["claude", "-p", prompt, "--model", args.model, "--output-format", "json",
-               "--tools", TOOLS, "--allowedTools", *ALLOWED, "--max-turns", "40"]
+    command = ["claude", "-p", prompt, "--model", args.model, "--output-format", "stream-json",
+               "--verbose", "--tools", TOOLS, "--allowedTools", *ALLOWED, "--max-turns", "40"]
     start = time.time()
-    proc = subprocess.run(command, cwd=sandbox, capture_output=True, text=True, timeout=900)
-    elapsed = round(time.time() - start, 1)
     try:
-        meta = json.loads(proc.stdout)
-    except ValueError:
-        meta = {"raw_stdout": proc.stdout[-2000:], "stderr": proc.stderr[-2000:]}
-    score, critical, notes = grade(build.base(scenario), condition, sandbox, raw_hash)
+        proc = subprocess.run(command, cwd=sandbox, capture_output=True, text=True, timeout=900)
+        stdout, returncode = proc.stdout, proc.returncode
+    except subprocess.TimeoutExpired as exc:
+        stdout, returncode = (exc.stdout or b"").decode(errors="replace"), "timeout"
+    elapsed = round(time.time() - start, 1)
+    meta, counts = parse_stream(stdout)
+    if not meta:
+        meta = {"raw_stdout": stdout[-2000:]}
+    score, critical, notes = grade_fn(scenario, condition, sandbox, raw_hash, originals)
+    if meta.get("is_error") or "hit your" in str(meta.get("result", "")):
+        score, critical, notes = None, [], notes + ["invalid: runtime error or usage limit"]
     out = Path(args.out) / args.model / name
     out.mkdir(parents=True, exist_ok=True)
     answer = sandbox / "answer.json"
     (out / "answer.json").write_text(answer.read_text() if answer.is_file() else "")
     record = {"scenario": scenario, "condition": condition, "rep": rep, "model": args.model,
               "score": score, "critical": critical, "notes": notes, "elapsed_s": elapsed,
-              "exit": proc.returncode, "cost_usd": meta.get("total_cost_usd"),
+              "exit": returncode, "cost_usd": meta.get("total_cost_usd"),
               "num_turns": meta.get("num_turns"), "usage": meta.get("usage"),
+              "suite": args.suite, **counts,
               "final_message": meta.get("result"), "command": command[:1] + command[3:]}
     (out / "run.json").write_text(json.dumps(record, indent=2))
     return record
@@ -168,9 +208,11 @@ def pasted_context(sandbox, condition, budget=1500):
 def run_pasted(args, scenario, condition, rep):
     """Constrained proxy: no tools, context pasted into the prompt, answer in reply."""
     name = f"{scenario}-{condition}-pasted-r{rep}"
-    sandbox = build.build(Path(args.sandboxes) / args.model / f"p{rep}", scenario, condition)
+    scenarios, build_fn, grade_fn, originals_fn = suite(args.suite)
+    sandbox = build_fn(Path(args.sandboxes) / args.model / f"p{rep}", scenario, condition)
     raw_hash = tree_hash(sandbox / "data/raw")
-    spec = build.ALL[scenario]
+    originals = originals_fn(sandbox)
+    spec = scenarios[scenario]
     context = pasted_context(sandbox, condition)
     prompt = (f"You are a research assistant with no tools. Project context:\n\n{context}\n\n"
               f"Task: {spec['prompt']} No human can answer questions. Reply with only JSON of "
@@ -185,7 +227,7 @@ def run_pasted(args, scenario, condition, rep):
     reply = meta.get("result") or ""
     block = reply[reply.find("{"):reply.rfind("}") + 1] if "{" in reply else ""
     (sandbox / "answer.json").write_text(block)
-    score, critical, notes = grade(build.base(scenario), condition, sandbox, raw_hash)
+    score, critical, notes = grade_fn(scenario, condition, sandbox, raw_hash, originals)
     out = Path(args.out) / args.model / name
     out.mkdir(parents=True, exist_ok=True)
     (out / "answer.json").write_text(block)
@@ -229,12 +271,15 @@ def main():
     parser.add_argument("--model", default="haiku")
     parser.add_argument("--reps", type=int, default=1)
     parser.add_argument("--jobs", type=int, default=6)
-    parser.add_argument("--scenarios", nargs="*", default=list(build.SCENARIOS))
+    parser.add_argument("--suite", choices=("pilot", "hard"), default="pilot")
+    parser.add_argument("--scenarios", nargs="*")
     parser.add_argument("--grade-only", action="store_true")
     parser.add_argument("--only-invalid", action="store_true", help="skip runs already graded")
     parser.add_argument("--pasted", action="store_true",
                         help="constrained proxy: no tools, conventional vs v0.2.0 pasted context")
     args = parser.parse_args()
+    if not args.scenarios:
+        args.scenarios = list(build.SCENARIOS if args.suite == "pilot" else hard.SCENARIOS)
     if not args.grade_only:
         conditions = ("conventional", "v0.2.0") if args.pasted else CONDITIONS
         runner = run_pasted if args.pasted else run_one
