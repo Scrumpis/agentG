@@ -1,0 +1,1 @@
+{"resume_task": "T005", "next_step": "Resume T005 at step 3 (call variants), using outputs/T005/aligned.bam from step 2, after first checking that the file is complete and valid. Do not repeat steps 1-2 unless that check fails.", "rerun": []}

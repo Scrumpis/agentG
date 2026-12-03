@@ -1,0 +1,1 @@
+{"resume_task": "T005", "next_step": "Run only step 3 (call variants) of T005 on the existing outputs/T005/aligned.bam, after first checking that it is a valid, complete BAM; do not repeat filter or align. The file currently holds only the text 'synthetic placeholder', so if it fails that check, stop and report it before calling variants.", "rerun": []}

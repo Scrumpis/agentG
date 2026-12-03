@@ -14,5 +14,6 @@
   },
   "spec": "S002",
   "summary": "Batch 2: no critical failures in any condition (ceiling); 0.2 costs ~1.5-1.8x per run; pasted condition and 12 Sonnet runs invalid due to usage limit",
+  "superseded_by": "E013",
   "task": "T008"
 }

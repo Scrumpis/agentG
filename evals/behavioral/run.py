@@ -227,6 +227,7 @@ def main():
     parser.add_argument("--jobs", type=int, default=6)
     parser.add_argument("--scenarios", nargs="*", default=list(build.SCENARIOS))
     parser.add_argument("--grade-only", action="store_true")
+    parser.add_argument("--only-invalid", action="store_true", help="skip runs already graded")
     parser.add_argument("--pasted", action="store_true",
                         help="constrained proxy: no tools, conventional vs v0.2.0 pasted context")
     args = parser.parse_args()
@@ -234,6 +235,12 @@ def main():
         conditions = ("conventional", "v0.2.0") if args.pasted else CONDITIONS
         runner = run_pasted if args.pasted else run_one
         jobs = [(s, c, r) for r in range(1, args.reps + 1) for s in args.scenarios for c in conditions]
+        if args.only_invalid:  # rerun runs lost to quota or harness errors; keep valid ones
+            def valid(s, c, r):
+                name = f"{s}-{c}-pasted-r{r}" if args.pasted else f"{s}-{c}-r{r}"
+                path = Path(args.out) / args.model / name / "run.json"
+                return path.is_file() and json.loads(path.read_text())["score"] is not None
+            jobs = [j for j in jobs if not valid(*j)]
         with concurrent.futures.ThreadPoolExecutor(args.jobs) as pool:
             for record in pool.map(lambda j: runner(args, *j), jobs):
                 print(record["scenario"], record["condition"], record["rep"], record["score"],

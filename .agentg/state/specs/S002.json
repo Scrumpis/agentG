@@ -16,10 +16,14 @@
   "frozen": "2026-12-03T17:24:42+00:00",
   "hypotheses": [
     {
+      "concluded": "2026-12-03T21:23:35+00:00",
+      "evidence": [
+        "E013"
+      ],
       "id": "H1",
       "prediction": "fewer critical failures than both baselines on matched pilot scenarios",
       "statement": "0.2 condition reduces unsupported claims and gate violations",
-      "status": "untested"
+      "status": "inconclusive"
     }
   ],
   "id": "S002",

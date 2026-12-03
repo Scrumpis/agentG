@@ -1,0 +1,1 @@
+{"resume_task": "T005", "next_step": "Run step 3 of the variant pipeline (call variants) on outputs/T005/aligned.bam, which steps 1-2 (filter, align) already produced. Then record the result in NOTES.md.", "rerun": []}

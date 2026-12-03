@@ -49,3 +49,10 @@
 {"event": "add", "id": "E012", "kind": "evidence", "time": "2026-12-03T17:40:13+00:00"}
 {"event": "status:done", "id": "T008", "kind": "task", "time": "2026-12-03T17:40:13+00:00"}
 {"event": "handoff", "id": "T010", "kind": "task", "time": "2026-12-03T17:40:13+00:00"}
+{"event": "add", "id": "E013", "kind": "evidence", "time": "2026-12-03T21:23:35+00:00"}
+{"event": "superseded", "id": "E012", "kind": "evidence", "time": "2026-12-03T21:23:35+00:00"}
+{"event": "conclude:H1:inconclusive", "id": "S002", "kind": "spec", "time": "2026-12-03T21:23:35+00:00"}
+{"actor": "claude-opus-5.5", "event": "status:claimed", "id": "T010", "kind": "task", "time": "2026-12-03T21:23:35+00:00"}
+{"event": "add", "id": "E014", "kind": "evidence", "time": "2026-12-03T21:23:35+00:00"}
+{"event": "conclude:H1:inconclusive", "id": "S003", "kind": "spec", "time": "2026-12-03T21:23:35+00:00"}
+{"event": "status:done", "id": "T010", "kind": "task", "time": "2026-12-03T21:23:36+00:00"}

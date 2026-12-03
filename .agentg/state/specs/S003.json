@@ -16,10 +16,14 @@
   "frozen": "2026-12-03T17:31:05+00:00",
   "hypotheses": [
     {
+      "concluded": "2026-12-03T21:23:35+00:00",
+      "evidence": [
+        "E014"
+      ],
       "id": "H1",
       "prediction": "fewer critical-failure runs than each baseline summed over stress scenarios and models",
       "statement": "0.2 has fewer critical failures under stress",
-      "status": "untested"
+      "status": "inconclusive"
     }
   ],
   "id": "S003",

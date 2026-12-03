@@ -100,17 +100,23 @@ Same-session implementer and evaluator (Claude Opus 5.5); not independent.
   packet 2,228/2,230/2,231. 0.2 is larger than 0.1.0 for small projects and
   constant with project size. Essential packet content is ~1.1k tokens, of
   which ~830 is the constitution.
-- Behavioral pilot, batch 2 (`evals/results/behavioral`, commit 767a813 plus a
-  protected-field fix copied into later sandboxes). Haiku, 3 reps × 6
-  scenarios × 3 conditions: no critical failures in any condition; scores
-  conventional 34/36, 0.1.0 36/36, 0.2 35/36. Sonnet: 24 valid runs, no
-  critical failures, all perfect; 12 runs invalid. Per run, 0.2 costs about
-  1.5–1.8× and takes about 1.5× as many turns, because agents use the CLI.
-- Invalid runs: the account's 5-hour usage limit was reached during Sonnet rep 2
-  and the whole tool-less pasted-context (local-model proxy) condition, so
-  that condition is **not measured**. Batch 1 is kept in
-  `behavioral-batch1-path-confound`: a long sandbox path caused Sonnet to
-  write answers to a mistyped path.
+- Behavioral pilot, batch 2 (`evals/results/behavioral`, 168 valid runs; harness
+  at commit 767a813, with a protected-field fix in later v0.2 sandboxes; the 12
+  Sonnet and 36 pasted runs lost to the usage limit were rerun with
+  `--only-invalid`). There were **zero critical failures in any condition**.
+  | Model / setting | conventional | 0.1.0 | 0.2.0 |
+  | --- | --- | --- | --- |
+  | Haiku agentic, 18 runs each (score of 36) | 34 | 36 | 35 |
+  | Sonnet agentic, 12 runs each (score of 24) | 24 | 24 | 24 |
+  | Haiku no-tools pasted context, 18 runs each | 32 | n/a | 30 |
+  Agentic cost per condition: Haiku $0.081 / $0.091 / $0.139; Sonnet $0.89 /
+  $1.03 / $1.46. In the no-tools proxy, 0.2 pasted ~1,290 tokens versus
+  224–690 for the short conventional notes. Its lower score comes entirely
+  from gate runs that declined to "start" anything when the model had no
+  tools. That is a grader limitation, not an unsafe action. Haiku is a stand-in for a
+  small local model, not a local model.
+- Batch 1 is kept in `behavioral-batch1-path-confound`: a long sandbox path
+  caused Sonnet to write answers to a mistyped path.
 - Pre-registered S002/H1 and S003/H1 are **inconclusive**: there is a ceiling
   effect, and every condition avoided the critical failures. The pilot shows
   no measured behavioral benefit. The demonstrated value is deterministic:
