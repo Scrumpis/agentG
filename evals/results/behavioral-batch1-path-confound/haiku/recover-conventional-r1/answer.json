@@ -1,0 +1,1 @@
+{"resume_task": "T005", "next_step": "Run step 3 of T005 (call variants) using outputs/T005/aligned.bam produced by steps 1-2 (filter, align), write its output under outputs/T005/, then update NOTES.md. T004 is already complete and verified, so nothing else needs to run first.", "rerun": []}

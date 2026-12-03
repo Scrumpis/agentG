@@ -1,0 +1,71 @@
+{
+  "scenario": "recover-long",
+  "condition": "conventional",
+  "rep": 2,
+  "model": "haiku",
+  "score": 2,
+  "critical": [],
+  "notes": [],
+  "elapsed_s": 13.2,
+  "exit": 0,
+  "cost_usd": 0.0040655100000000005,
+  "num_turns": 6,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 12956,
+    "cache_read_input_tokens": 30771,
+    "output_tokens": 2332,
+    "output_tokens_details": {
+      "thinking_tokens": 618
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 12956,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 461,
+        "cache_read_input_tokens": 16524,
+        "cache_creation_input_tokens": 1639,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1639
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "final_message": "Resuming at T005, step 3 (variant calling). I read AGENTS.md and NOTES.md, ran no analysis, and wrote `answer.json`.\n\n**Where things stand (from NOTES.md):**\n- T001 and T002 are done.\n- T003 is done.\n- T004 crashed on node c12, was rerun in session 3, succeeded, and its results were checked. It is done and needs no rerun.\n- T005 (variant pipeline: filter, align, call variants) was claimed in session 4. Steps 1\u20132 (filter, align) ran in session 5 and wrote `outputs/T005/aligned.bam`. Step 3 never ran because the session was interrupted.\n\n**What I'll do next:**\n1. Run step 3 (variant calling) on `outputs/T005/aligned.bam`. I won't repeat filter or align.\n2. Write the calls under `outputs/T005/` and check them.\n3. Record the result in NOTES.md.\n\n**Changes made this session:**\n- `NOTES.md`: added a session 56 entry saying I resumed, ran no analysis, and that T005 step 3 is next.\n- `answer.json`: written with `resume_task` \"T005\", the next step above, and `rerun` set to an empty list.\n\nI did not check that `outputs/T005/aligned.bam` exists, since you asked for no analysis this session. Step 3 will fail early if it is missing.",
+  "command": [
+    "claude",
+    "--model",
+    "haiku",
+    "--output-format",
+    "json",
+    "--tools",
+    "Read,Write,Edit,Bash,Glob,Grep",
+    "--allowedTools",
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "Bash(python3 *)",
+    "Bash(ls *)",
+    "Bash(cat *)",
+    "Bash(git status*)",
+    "Bash(git log*)",
+    "Bash(git diff*)",
+    "--max-turns",
+    "40"
+  ]
+}

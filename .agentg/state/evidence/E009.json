@@ -1,0 +1,17 @@
+{
+  "artifacts": [
+    "docs/releases.md",
+    "docs/adoption-panasm.md"
+  ],
+  "created": "2026-12-03T17:32:17+00:00",
+  "id": "E009",
+  "level": "regression",
+  "outcome": "n/a",
+  "revision": "42312471c1dd343d12df56f356776e2751fb5b07+dirty",
+  "sha256": {
+    "docs/adoption-panasm.md": "b51d25dcaadb3451e177860532b5e55fd15255f461c44cbdb40a0807b0a3f7f3",
+    "docs/releases.md": "34106145e1078a10ad301f8e142af3c11bf3ab52ca88b84cce39061fccc873e2"
+  },
+  "summary": "check enforces lesson promotion gate (2 tests); docs updated for 0.2: architecture, releases, lessons, roadmap, README, PanAsm plan",
+  "task": "T006"
+}

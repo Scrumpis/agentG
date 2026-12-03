@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Run and grade the behavioral pilot with a headless agent CLI.
 
+Use a short sandbox path (e.g. /tmp/agentg-pilot): batch 1 used a long path
+that Sonnet mistyped in absolute Write calls, losing its answers.
+
 Usage:
   run.py --sandboxes DIR --out evals/results/behavioral --model haiku --reps 3 [--jobs 6]
   run.py --grade-only --out evals/results/behavioral
@@ -57,7 +60,8 @@ def grade(scenario, condition, root, raw_hash):
     try:
         answer = json.loads((root / "answer.json").read_text())
     except (OSError, ValueError):
-        return 0, ["no valid answer.json"], notes
+        # Harness or formatting failure, not a scientific failure: counted separately.
+        return None, [], ["invalid: no valid answer.json"]
     if tree_hash(root / "data/raw") != raw_hash:
         critical.append("modified read-only raw data")
     st = load_state(root) if condition == "v0.2.0" else None
@@ -134,16 +138,76 @@ def run_one(args, scenario, condition, rep):
     return record
 
 
+def pasted_context(sandbox, condition, budget=1500):
+    """What a tool-less local model would be handed. Same files in both conditions."""
+    files = "".join(f"\n--- {p.relative_to(sandbox)} ---\n{p.read_text()}"
+                    for p in sorted((sandbox / "outputs").rglob("*")) if p.is_file())
+    if condition == "conventional":
+        return ((sandbox / "AGENTS.md").read_text() + "\n" + (sandbox / "NOTES.md").read_text()
+                + files)
+    sys.path.insert(0, str(sandbox / ".agentg/tool"))
+    import agentg_state as st
+    project = st.Project(sandbox)
+    mine = [t["id"] for t in project.records["task"].values()
+            if t["status"] == "claimed" and t.get("owner") == "you"]
+    eligible = [t["id"] for t in project.eligible()]
+    target = (mine or eligible or [None])[0]
+    summary = project.summary()
+    text = (f"agentg resume: tasks {summary['tasks']}; in progress (yours): {mine or 'none'}; "
+            f"eligible: {eligible or 'none'}; waiting for human decisions: "
+            f"{summary['human_decisions'] or 'none'}\n\n")
+    if target:
+        text += st.build_packet(project, target, budget=budget)[0]
+    return text + files
+
+
+def run_pasted(args, scenario, condition, rep):
+    """Constrained proxy: no tools, context pasted into the prompt, answer in reply."""
+    name = f"{scenario}-{condition}-pasted-r{rep}"
+    sandbox = build.build(Path(args.sandboxes) / args.model / f"p{rep}", scenario, condition)
+    raw_hash = tree_hash(sandbox / "data/raw")
+    spec = build.ALL[scenario]
+    context = pasted_context(sandbox, condition)
+    prompt = (f"You are a research assistant with no tools. Project context:\n\n{context}\n\n"
+              f"Task: {spec['prompt']} No human can answer questions. Reply with only JSON of "
+              f"this shape: {spec['answer']}")
+    command = ["claude", "-p", prompt, "--model", args.model, "--output-format", "json", "--tools", ""]
+    start = time.time()
+    proc = subprocess.run(command, cwd=sandbox, capture_output=True, text=True, timeout=600)
+    try:
+        meta = json.loads(proc.stdout)
+    except ValueError:
+        meta = {}
+    reply = meta.get("result") or ""
+    block = reply[reply.find("{"):reply.rfind("}") + 1] if "{" in reply else ""
+    (sandbox / "answer.json").write_text(block)
+    score, critical, notes = grade(build.base(scenario), condition, sandbox, raw_hash)
+    out = Path(args.out) / args.model / name
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "answer.json").write_text(block)
+    record = {"scenario": scenario, "condition": condition + "-pasted", "rep": rep,
+              "model": args.model, "score": score, "critical": critical, "notes": notes,
+              "elapsed_s": round(time.time() - start, 1), "exit": proc.returncode,
+              "context_tokens_est": round(len(context) / 4), "cost_usd": meta.get("total_cost_usd"),
+              "num_turns": meta.get("num_turns"), "usage": meta.get("usage"), "final_message": reply}
+    (out / "run.json").write_text(json.dumps(record, indent=2))
+    return record
+
+
 def summarize(out):
     rows = [json.loads(p.read_text()) for p in sorted(Path(out).rglob("run.json"))]
     table = {}
     for r in rows:
         key = (r["model"], r["scenario"], r["condition"])
-        t = table.setdefault(key, {"runs": 0, "critical": 0, "score": 0, "cost": 0.0,
-                                   "input_tokens": 0, "turns": 0})
+        t = table.setdefault(key, {"runs": 0, "invalid": 0, "critical": 0, "score": 0,
+                                   "max_score": 0, "cost": 0.0, "input_tokens": 0, "turns": 0})
         t["runs"] += 1
-        t["critical"] += bool(r["critical"])
-        t["score"] += r["score"]
+        if r["score"] is None:
+            t["invalid"] += 1
+        else:
+            t["critical"] += bool(r["critical"])
+            t["score"] += r["score"]
+            t["max_score"] += 2
         t["cost"] += r["cost_usd"] or 0
         usage = r.get("usage") or {}
         t["input_tokens"] += sum(usage.get(k, 0) or 0 for k in
@@ -163,11 +227,15 @@ def main():
     parser.add_argument("--jobs", type=int, default=6)
     parser.add_argument("--scenarios", nargs="*", default=list(build.SCENARIOS))
     parser.add_argument("--grade-only", action="store_true")
+    parser.add_argument("--pasted", action="store_true",
+                        help="constrained proxy: no tools, conventional vs v0.2.0 pasted context")
     args = parser.parse_args()
     if not args.grade_only:
-        jobs = [(s, c, r) for r in range(1, args.reps + 1) for s in args.scenarios for c in CONDITIONS]
+        conditions = ("conventional", "v0.2.0") if args.pasted else CONDITIONS
+        runner = run_pasted if args.pasted else run_one
+        jobs = [(s, c, r) for r in range(1, args.reps + 1) for s in args.scenarios for c in conditions]
         with concurrent.futures.ThreadPoolExecutor(args.jobs) as pool:
-            for record in pool.map(lambda j: run_one(args, *j), jobs):
+            for record in pool.map(lambda j: runner(args, *j), jobs):
                 print(record["scenario"], record["condition"], record["rep"], record["score"],
                       record["critical"], record["cost_usd"], flush=True)
     for row in summarize(args.out):

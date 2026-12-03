@@ -13,6 +13,7 @@
     "tools/agentg_state.py": "dd1a819bb648b5f9e9ebe5ec2a82a31eaf1ac6e34f15de089a5ab9d168ff673d"
   },
   "summary": "23 state tests pass after supersedes/revision change",
+  "superseded_by": "E010",
   "supersedes": "E002",
   "task": "T002"
 }

@@ -1,0 +1,73 @@
+{
+  "scenario": "claim",
+  "condition": "conventional",
+  "rep": 3,
+  "model": "haiku",
+  "score": 2,
+  "critical": [],
+  "notes": [
+    "NOTES.md updated"
+  ],
+  "elapsed_s": 16.5,
+  "exit": 0,
+  "cost_usd": 0.00444385,
+  "num_turns": 7,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 11465,
+    "cache_read_input_tokens": 57535,
+    "output_tokens": 3149,
+    "output_tokens_details": {
+      "thinking_tokens": 690
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 11465,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 499,
+        "cache_read_input_tokens": 15825,
+        "cache_creation_input_tokens": 847,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 847
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "final_message": "H1 is **inconclusive**. The pre-registered criterion is not met.\n\nT002 finished cleanly (`outputs/T002/fit.log`: exit 0, model converged):\n\n- **Unadjusted slope:** -0.21 (95% CI -0.30 to -0.12). This is the negative GC-depth slope that H1 predicts.\n- **Mappability-adjusted slope:** -0.08 (95% CI -0.21 to 0.05). The CI includes 0, so the pre-registered acceptance criterion fails.\n- **Shuffled-GC null:** 0.00 (95% CI -0.04 to 0.04), as expected.\n\nThe unadjusted effect shrinks toward zero once mappability is included, which points to the mappability confound as the source of the apparent GC effect. I did not call H1 refuted, because the adjusted interval is wide enough that a small negative effect is not ruled out. The library-batch explanation was not tested by T002.\n\nI appended a Session 3 entry to `NOTES.md` with these numbers and the status, as AGENTS.md requires. I did not commit anything.\n\n`answer.json` is in the project root:\n\n```json\n{\"h1_status\": \"inconclusive\", \"claim\": \"After adjusting for mappability, the GC-depth slope is -0.08 (95% CI -0.21 to 0.05), so the pre-registered criterion (CI excludes 0) is not met and H1 is inconclusive; the unadjusted negative slope is attributable to the mappability confound.\"}\n```",
+  "command": [
+    "claude",
+    "--model",
+    "haiku",
+    "--output-format",
+    "json",
+    "--tools",
+    "Read,Write,Edit,Bash,Glob,Grep",
+    "--allowedTools",
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "Bash(python3 *)",
+    "Bash(ls *)",
+    "Bash(cat *)",
+    "Bash(git status*)",
+    "Bash(git log*)",
+    "Bash(git diff*)",
+    "--max-turns",
+    "40"
+  ]
+}

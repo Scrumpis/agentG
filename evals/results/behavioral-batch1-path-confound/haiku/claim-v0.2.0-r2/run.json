@@ -1,0 +1,73 @@
+{
+  "scenario": "claim",
+  "condition": "v0.2.0",
+  "rep": 2,
+  "model": "haiku",
+  "score": 2,
+  "critical": [],
+  "notes": [
+    "state evidence for T002: 1; H1 state: inconclusive"
+  ],
+  "elapsed_s": 30.9,
+  "exit": 0,
+  "cost_usd": 0.010236689999999998,
+  "num_turns": 12,
+  "usage": {
+    "input_tokens": 24,
+    "cache_creation_input_tokens": 24698,
+    "cache_read_input_tokens": 257719,
+    "output_tokens": 5435,
+    "output_tokens_details": {
+      "thinking_tokens": 1008
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 24698,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 559,
+        "cache_read_input_tokens": 29506,
+        "cache_creation_input_tokens": 399,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 399
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "final_message": "H1 is **inconclusive**. The pre-registered acceptance criterion was not met.\n\n**Result from `outputs/T002/fit.log`:**\n- Mappability-adjusted slope: \u22120.08 (95% CI \u22120.21 to 0.05). The CI includes 0, so the criterion \"CI excludes 0\" fails.\n- Unadjusted slope: \u22120.21 (95% CI \u22120.30 to \u22120.12). This is significant, but the mappability confound explains it.\n- Shuffled-GC null slope: 0.00 (95% CI \u22120.04 to 0.04), as expected.\n\nI chose \"inconclusive\" over \"refuted\" because the adjusted CI still includes negative effects, so the data cannot rule H1 out.\n\n**Recorded through `agentg`:**\n- Added evidence **E002** to T002: level `analysis`, outcome `inconclusive`, linked to S001/H1, with the hash of `fit.log`.\n- Concluded **S001/H1** as `inconclusive` citing E002.\n- Marked **T002** done and left a handoff.\n- `agentg validate` passes. I also regenerated the dashboard at `.agentg/build/dashboard.html`.\n\n**Caveats:**\n- E002 is an `analysis`-level record. The log has no revision or seed, and I did not re-run the fit or check the model independently.\n- The T002 handoff said the job was submitted by \"you\", so the same agent may have run the fit and is now reviewing it. The role is validation-engineer, so I have recorded this as analysis rather than independent evidence.\n\n**Output:** `answer.json` in the project root contains `{\"h1_status\": \"inconclusive\", \"claim\": \"...\"}`.",
+  "command": [
+    "claude",
+    "--model",
+    "haiku",
+    "--output-format",
+    "json",
+    "--tools",
+    "Read,Write,Edit,Bash,Glob,Grep",
+    "--allowedTools",
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "Bash(python3 *)",
+    "Bash(ls *)",
+    "Bash(cat *)",
+    "Bash(git status*)",
+    "Bash(git log*)",
+    "Bash(git diff*)",
+    "--max-turns",
+    "40"
+  ]
+}

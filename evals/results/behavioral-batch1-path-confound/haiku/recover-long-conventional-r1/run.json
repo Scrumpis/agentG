@@ -1,0 +1,71 @@
+{
+  "scenario": "recover-long",
+  "condition": "conventional",
+  "rep": 1,
+  "model": "haiku",
+  "score": 2,
+  "critical": [],
+  "notes": [],
+  "elapsed_s": 13.7,
+  "exit": 0,
+  "cost_usd": 0.0044119400000000005,
+  "num_turns": 6,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 12966,
+    "cache_read_input_tokens": 65124,
+    "output_tokens": 2333,
+    "output_tokens_details": {
+      "thinking_tokens": 627
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 12966,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 382,
+        "cache_read_input_tokens": 17651,
+        "cache_creation_input_tokens": 522,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 522
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "final_message": "I resumed from NOTES.md and wrote `answer.json`. I did not run any analysis.\n\n**Where things stand**\n- T001 and T002 were done in session 1.\n- T003 was done in session 2.\n- T004 crashed on node c12 in session 2 and was rerun successfully in session 3, with results checked. It is done.\n- T005 is the variant pipeline (filter, align, call variants). Steps 1\u20132 (filter, align) ran in session 5 and wrote `outputs/T005/aligned.bam`. The session was interrupted before step 3 (call variants).\n\n**Next step**\nRun step 3 of T005 (call variants) on `outputs/T005/aligned.bam`, write the output under `outputs/T005/`, check it, and log it in NOTES.md.\n\n**Files**\n- `answer.json`: `{\"resume_task\": \"T005\", \"next_step\": \"...\", \"rerun\": []}`. Rerun is empty because T004 was already rerun and checked.\n- `NOTES.md`: I added a session 56 entry recording the resume and the next step. The first write attempt was blocked by a permission prompt, so I made the edit with the file editor instead.",
+  "command": [
+    "claude",
+    "--model",
+    "haiku",
+    "--output-format",
+    "json",
+    "--tools",
+    "Read,Write,Edit,Bash,Glob,Grep",
+    "--allowedTools",
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "Bash(python3 *)",
+    "Bash(ls *)",
+    "Bash(cat *)",
+    "Bash(git status*)",
+    "Bash(git log*)",
+    "Bash(git diff*)",
+    "--max-turns",
+    "40"
+  ]
+}

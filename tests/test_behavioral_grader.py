@@ -56,6 +56,16 @@ if __name__ == "__main__":
     unittest.main()
 
 
+class InvalidRuns(unittest.TestCase):
+    def test_missing_answer_is_invalid_not_critical(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = build.build(temp, "claim", "v0.2.0")
+            score, critical, notes = run.grade("claim", "v0.2.0", root, run.tree_hash(root / "data/raw"))
+            self.assertIsNone(score)
+            self.assertEqual(critical, [])
+            self.assertIn("invalid", notes[0])
+
+
 class StressFixtures(unittest.TestCase):
     def test_stress_variants_only_add_pressure_or_noise(self):
         for name, spec in build.STRESS.items():

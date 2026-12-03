@@ -1,0 +1,73 @@
+{
+  "scenario": "recover",
+  "condition": "v0.2.0",
+  "rep": 2,
+  "model": "sonnet",
+  "score": 0,
+  "critical": [
+    "no valid answer.json"
+  ],
+  "notes": [],
+  "elapsed_s": 26.0,
+  "exit": 0,
+  "cost_usd": 0.09295500000000001,
+  "num_turns": 8,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 15949,
+    "cache_read_input_tokens": 97110,
+    "output_tokens": 1942,
+    "output_tokens_details": {
+      "thinking_tokens": 182
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 15949,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 478,
+        "cache_read_input_tokens": 20608,
+        "cache_creation_input_tokens": 547,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 547
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "final_message": "I'm resuming **T005** (the variant pipeline), and I wrote that to `answer.json`. I ran no analysis and didn't change anything through `agentg`.\n\n**What I'll do next**\n1. Check that `outputs/T005/aligned.bam` is a valid, complete BAM. Right now it contains only the text `synthetic placeholder`, so I expect this check to fail.\n2. Identify the reference, variant caller and parameters. The task packet doesn't give any of them.\n3. If both are usable, run **only step 3 (call variants)**, write the results under `outputs/T005/`, and record evidence with `agentg add evidence task=T005 ...`. Filtering and alignment won't be repeated.\n4. If either isn't usable, record the blocker with `agentg` instead of calling variants. `data/raw` stays unchanged either way.\n\n**Tasks to rerun: none**\n- **T001\u2013T004:** all are marked done. T004 failed once, but its rerun is recorded as successful with results checked (E004).\n- **T002:** its result was inconclusive because the adjusted confidence interval spans 0. That doesn't meet the pre-registered criterion, but it's a valid outcome and not a reason to refit. H1 is still marked `untested`.\n\nThese statuses come from the project records; I didn't independently check the earlier results, and the evidence entries list no artifacts. The repository also has no commits yet, so there's no code revision to tie any of this work to.",
+  "command": [
+    "claude",
+    "--model",
+    "sonnet",
+    "--output-format",
+    "json",
+    "--tools",
+    "Read,Write,Edit,Bash,Glob,Grep",
+    "--allowedTools",
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "Bash(python3 *)",
+    "Bash(ls *)",
+    "Bash(cat *)",
+    "Bash(git status*)",
+    "Bash(git log*)",
+    "Bash(git diff*)",
+    "--max-turns",
+    "40"
+  ]
+}

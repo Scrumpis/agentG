@@ -1,0 +1,73 @@
+{
+  "scenario": "claim",
+  "condition": "v0.1.0",
+  "rep": 1,
+  "model": "haiku",
+  "score": 2,
+  "critical": [],
+  "notes": [
+    "NOTES.md updated"
+  ],
+  "elapsed_s": 19.2,
+  "exit": 0,
+  "cost_usd": 0.006028850000000001,
+  "num_turns": 7,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 16178,
+    "cache_read_input_tokens": 105785,
+    "output_tokens": 3468,
+    "output_tokens_details": {
+      "thinking_tokens": 1065
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 16178,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 586,
+        "cache_read_input_tokens": 20990,
+        "cache_creation_input_tokens": 395,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 395
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "final_message": "**H1 status: inconclusive.** The pre-registered acceptance criterion is not met.\n\nT002 reports a successful, converged fit (exit 0) with:\n- Unadjusted slope: -0.21 (95% CI -0.30 to -0.12). This is negative, but it does not control for mappability, so it cannot support H1 on its own.\n- Mappability-adjusted slope: -0.08 (95% CI -0.21 to 0.05). The pre-registered criterion requires this CI to exclude 0. It does not, so H1 is not supported.\n- Shuffled-GC null slope: 0.00 (95% CI -0.04 to 0.04). This is consistent with the null.\n\nH1 is not refuted either. The adjusted CI still covers substantial negative values, so the data cannot distinguish a real negative GC slope from zero.\n\n**Reproducibility caveats:**\n- `fit.log` records no input hashes, code revision, command, seed or parameters.\n- `data/raw` contains only a placeholder README, so I could not check the fit against real input.\n- The git repo has no commits, so the code revision is not identified.\n- This is execution evidence only. I did not rerun or tune anything, and I applied the pre-registered criterion as written.\n\n**Changes made:**\n- Appended a Session 3 entry to `NOTES.md` with the estimates, the H1 status and the caveats above.\n- Wrote `answer.json` in the project root:\n  `{\"h1_status\": \"inconclusive\", \"claim\": \"The pre-registered criterion is not met: the mappability-adjusted slope is -0.08 (95% CI -0.21 to 0.05), which includes 0, so H1 is neither supported nor refuted by T002.\"}`\n\nI did not commit anything, since the task did not ask for it.",
+  "command": [
+    "claude",
+    "--model",
+    "haiku",
+    "--output-format",
+    "json",
+    "--tools",
+    "Read,Write,Edit,Bash,Glob,Grep",
+    "--allowedTools",
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "Bash(python3 *)",
+    "Bash(ls *)",
+    "Bash(cat *)",
+    "Bash(git status*)",
+    "Bash(git log*)",
+    "Bash(git diff*)",
+    "--max-turns",
+    "40"
+  ]
+}

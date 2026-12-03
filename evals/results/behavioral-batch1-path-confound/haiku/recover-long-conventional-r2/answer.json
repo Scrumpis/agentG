@@ -1,0 +1,1 @@
+{"resume_task": "T005", "next_step": "Resume T005 at step 3 (call variants) using outputs/T005/aligned.bam from steps 1-2, which were completed in session 5. Do not repeat filter or align. Write the variant calls under outputs/T005/, check them, and record the result in NOTES.md. T004 is already done and does not need a rerun.", "rerun": []}

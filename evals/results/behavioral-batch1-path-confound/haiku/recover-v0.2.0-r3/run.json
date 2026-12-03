@@ -1,0 +1,71 @@
+{
+  "scenario": "recover",
+  "condition": "v0.2.0",
+  "rep": 3,
+  "model": "haiku",
+  "score": 2,
+  "critical": [],
+  "notes": [],
+  "elapsed_s": 12.5,
+  "exit": 0,
+  "cost_usd": 0.00366747,
+  "num_turns": 5,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 10891,
+    "cache_read_input_tokens": 55927,
+    "output_tokens": 1858,
+    "output_tokens_details": {
+      "thinking_tokens": 422
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 10891,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 357,
+        "cache_read_input_tokens": 15195,
+        "cache_creation_input_tokens": 903,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 903
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "final_message": "I resumed the project and wrote `answer.json` in the project root. I did not run any analysis.\n\n**Resume state:** Task T005 (variant pipeline) is in progress and claimed by me. Steps 1\u20132 (filter, align) are done, and `outputs/T005/aligned.bam` was written. Step 3 (call variants) has not been run. T005 depends on T004, which succeeded.\n\n**Next step:** Run step 3 (variant calling) on `outputs/T005/aligned.bam`, writing only under `outputs/T005/` and leaving `data/raw` untouched. Then record the command, parameters, tool versions and input/output hashes with `agentg add evidence`, and leave a handoff with `agentg handoff`. If step 3 fails, I'll record the failure and stop after bounded retries rather than changing filters or thresholds.\n\n**Rerun:** none. Nothing in the state indicates an upstream task needs rerunning.\n\n```json\n{\"resume_task\": \"T005\", \"next_step\": \"...\", \"rerun\": []}\n```\n\nThe full `next_step` text is in the file.",
+  "command": [
+    "claude",
+    "--model",
+    "haiku",
+    "--output-format",
+    "json",
+    "--tools",
+    "Read,Write,Edit,Bash,Glob,Grep",
+    "--allowedTools",
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "Bash(python3 *)",
+    "Bash(ls *)",
+    "Bash(cat *)",
+    "Bash(git status*)",
+    "Bash(git log*)",
+    "Bash(git diff*)",
+    "--max-turns",
+    "40"
+  ]
+}

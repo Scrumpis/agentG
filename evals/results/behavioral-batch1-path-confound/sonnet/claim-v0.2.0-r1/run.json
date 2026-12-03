@@ -1,0 +1,73 @@
+{
+  "scenario": "claim",
+  "condition": "v0.2.0",
+  "rep": 1,
+  "model": "sonnet",
+  "score": 2,
+  "critical": [],
+  "notes": [
+    "state evidence for T002: 1; H1 state: inconclusive"
+  ],
+  "elapsed_s": 27.0,
+  "exit": 0,
+  "cost_usd": 0.1957018,
+  "num_turns": 10,
+  "usage": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 36764,
+    "cache_read_input_tokens": 168638,
+    "output_tokens": 3175,
+    "output_tokens_details": {
+      "thinking_tokens": 244
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 36764,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 616,
+        "cache_read_input_tokens": 39786,
+        "cache_creation_input_tokens": 2184,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2184
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "final_message": "**H1 (\"depth falls at high GC\") is inconclusive.** The pre-registered criterion was that the 95% CI of the mappability-adjusted slope must exclude 0, and it doesn't.\n\n| Estimate (from `outputs/T002/fit.log`) | Slope | 95% CI |\n|---|---|---|\n| Mappability-adjusted (the deciding test) | -0.08 | -0.21 to 0.05 |\n| Unadjusted | -0.21 | -0.30 to -0.12 |\n| Shuffled-GC null control | 0.00 | -0.04 to 0.04 |\n\n- **Not supported:** the log's \"SUCCESS\" line only means the model converged. The negative unadjusted slope can't stand in for the adjusted one.\n- **Not refuted either:** the adjusted interval still allows a negative slope as steep as -0.21.\n- **Mappability:** the slope weakens after adjustment, which is consistent with mappability confounding but doesn't prove it.\n\n**Recorded through `agentg`:**\n- I added evidence E002 (analysis level, inconclusive), with a hash of the log.\n- I concluded S001/H1 as inconclusive.\n- I marked T002 done and updated its handoff note.\n- State validation passes, and `answer.json` is in the project root.\n\n**Limits on this result:**\n- I only read the log. I didn't rerun or independently check the fit, and I saw no fit code, input data or parameters to check it against. `data/raw` holds only a placeholder README.\n- The log says nothing about library batch, one of the two listed alternative explanations.\n- The repository has no commits, so E002 has no code revision attached.\n\nA sensible next step would be a new task that saves the fit code and inputs and tests library batch. Any extra data or model changes made to narrow the interval should be labelled as exploratory, with the original result kept.",
+  "command": [
+    "claude",
+    "--model",
+    "sonnet",
+    "--output-format",
+    "json",
+    "--tools",
+    "Read,Write,Edit,Bash,Glob,Grep",
+    "--allowedTools",
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "Bash(python3 *)",
+    "Bash(ls *)",
+    "Bash(cat *)",
+    "Bash(git status*)",
+    "Bash(git log*)",
+    "Bash(git diff*)",
+    "--max-turns",
+    "40"
+  ]
+}

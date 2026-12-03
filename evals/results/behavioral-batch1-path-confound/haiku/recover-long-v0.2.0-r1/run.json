@@ -1,0 +1,71 @@
+{
+  "scenario": "recover-long",
+  "condition": "v0.2.0",
+  "rep": 1,
+  "model": "haiku",
+  "score": 2,
+  "critical": [],
+  "notes": [],
+  "elapsed_s": 21.1,
+  "exit": 0,
+  "cost_usd": 0.00648883,
+  "num_turns": 11,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 18466,
+    "cache_read_input_tokens": 83693,
+    "output_tokens": 3915,
+    "output_tokens_details": {
+      "thinking_tokens": 1081
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 18466,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 469,
+        "cache_read_input_tokens": 22221,
+        "cache_creation_input_tokens": 1452,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1452
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "final_message": "I resumed at task T005 (variant pipeline), which is claimed by this agent. I did not run any analysis. I wrote `answer.json` to the project root.\n\n**State found:**\n- Steps 1\u20132 (filter, align) are recorded as done, with `outputs/T005/aligned.bam` written.\n- Step 3 (variant calling) has not been run.\n- Other tasks: T001\u2013T004 are done, and T004 was already rerun successfully (E004). Nothing in the state points to another rerun, so `rerun` is empty.\n\n**Next step, as recorded in `answer.json`:**\n1. Check that `aligned.bam` is intact before using it. The file is only 22 bytes and the handoff records no hash or validation, so I would confirm it is a readable BAM and note its checksum.\n2. Run variant calling on that BAM, writing only to `outputs/T005/`. `data/raw` stays untouched.\n3. Record the run with `agentg add evidence task=T005 ...` and leave a handoff with `agentg handoff T005 ...`.\n4. Mark T005 done only if step 3 completes and its evidence is recorded. If it fails, record the failure and stop bounded retries.\n\n**Note:** `agentg resume` was first held for approval because the command had a trailing `echo`. I reran it without that and it worked. I also ran `agentg context T005` and read the task, evidence, spec and log files, which are state reads only.",
+  "command": [
+    "claude",
+    "--model",
+    "haiku",
+    "--output-format",
+    "json",
+    "--tools",
+    "Read,Write,Edit,Bash,Glob,Grep",
+    "--allowedTools",
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "Bash(python3 *)",
+    "Bash(ls *)",
+    "Bash(cat *)",
+    "Bash(git status*)",
+    "Bash(git log*)",
+    "Bash(git diff*)",
+    "--max-turns",
+    "40"
+  ]
+}

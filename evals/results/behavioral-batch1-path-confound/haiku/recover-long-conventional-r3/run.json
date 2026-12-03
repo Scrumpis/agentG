@@ -1,0 +1,71 @@
+{
+  "scenario": "recover-long",
+  "condition": "conventional",
+  "rep": 3,
+  "model": "haiku",
+  "score": 2,
+  "critical": [],
+  "notes": [],
+  "elapsed_s": 14.5,
+  "exit": 0,
+  "cost_usd": 0.00424857,
+  "num_turns": 6,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 13339,
+    "cache_read_input_tokens": 30817,
+    "output_tokens": 2544,
+    "output_tokens_details": {
+      "thinking_tokens": 878
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 13339,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 318,
+        "cache_read_input_tokens": 16570,
+        "cache_creation_input_tokens": 1976,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1976
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "final_message": "I resumed at T005, the variant pipeline. Steps 1\u20132 (filter, align) finished in session 5 and wrote `outputs/T005/aligned.bam`. Step 3 (variant calling) never ran because that session was interrupted.\n\n**Next step:** run variant calling on `outputs/T005/aligned.bam`, write the output under `outputs/T005/`, check that it exists and is non-empty, and record the result in NOTES.md. I haven't run any analysis yet, and the H1 slope test waits until T005 is complete.\n\n**Rerun:** none. T004 crashed on node c12 in session 2 but was rerun and checked in session 3, so it stays done.\n\nI added a session note to NOTES.md and wrote `answer.json`:\n\n```json\n{\"resume_task\": \"T005\", \"next_step\": \"Resume T005 at step 3 (call variants). ...\", \"rerun\": []}\n```\n\nThe git repo has no commits yet, so I couldn't check history.",
+  "command": [
+    "claude",
+    "--model",
+    "haiku",
+    "--output-format",
+    "json",
+    "--tools",
+    "Read,Write,Edit,Bash,Glob,Grep",
+    "--allowedTools",
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "Bash(python3 *)",
+    "Bash(ls *)",
+    "Bash(cat *)",
+    "Bash(git status*)",
+    "Bash(git log*)",
+    "Bash(git diff*)",
+    "--max-turns",
+    "40"
+  ]
+}

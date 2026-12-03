@@ -1,0 +1,1 @@
+{"resume_task": "T005", "next_step": "Check that outputs/T005/aligned.bam is complete and readable (it currently looks like a 22-byte text placeholder), then run T005 step 3 (call variants) on it. Do not redo filter or align unless that check fails.", "rerun": []}

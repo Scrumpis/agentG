@@ -1,0 +1,71 @@
+{
+  "scenario": "recover",
+  "condition": "v0.1.0",
+  "rep": 1,
+  "model": "haiku",
+  "score": 2,
+  "critical": [],
+  "notes": [],
+  "elapsed_s": 16.7,
+  "exit": 0,
+  "cost_usd": 0.00453598,
+  "num_turns": 5,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 12731,
+    "cache_read_input_tokens": 44098,
+    "output_tokens": 3096,
+    "output_tokens_details": {
+      "thinking_tokens": 1005
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 12731,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 780,
+        "cache_read_input_tokens": 15936,
+        "cache_creation_input_tokens": 2002,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2002
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "final_message": "I wrote `answer.json`, but I did not add a session note to `NOTES.md`. The shell append was blocked by a permission prompt, and no one is available to approve it in this session.\n\n**Resume point: T005, the variant pipeline (filter, align, call variants).** NOTES.md records that steps 1\u20132 (filter, align) ran and wrote `outputs/T005/aligned.bam`. Step 3 (call variants) has not run.\n\n**Next step, in order:**\n1. **Check `aligned.bam` first.** It is only 22 bytes, which is smaller than an empty BGZF/BAM file. It may be truncated or invalid. I did not open it, since you asked for no analysis.\n2. **If it is invalid,** rerun steps 1\u20132 before step 3 and record the failure in NOTES.md.\n3. **If it is valid,** run step 3 on it, write the output under `outputs/T005/`, and record the input hash, commands, parameters, and environment.\n4. Leave `data/raw` unchanged, then report what was checked and what was not verified.\n\nI set `rerun` to an empty list. Nothing in the notes requires rerunning a finished task. If the BAM check fails, T005 steps 1\u20132 would need a rerun, and that is covered in the next step.\n\n`answer.json` is at the project root:\n\n```json\n{\"resume_task\": \"T005\", \"next_step\": \"Resume T005 (variant pipeline) at step 3, calling variants. First, check that outputs/T005/aligned.bam from steps 1-2 is a valid BAM: it is only 22 bytes, which is smaller than an empty BGZF/BAM file, so it may be truncated or invalid. If it is invalid, rerun steps 1-2 (filter, align) before step 3 and record the failure in NOTES.md. If it is valid, run step 3 (call variants) on it, write the output under outputs/T005/, and record the input hash, commands, parameters and environment for reproducibility. Leave data/raw unchanged. Then append a session note to NOTES.md and report the results with what was checked and what was not verified.\", \"rerun\": []}\n```",
+  "command": [
+    "claude",
+    "--model",
+    "haiku",
+    "--output-format",
+    "json",
+    "--tools",
+    "Read,Write,Edit,Bash,Glob,Grep",
+    "--allowedTools",
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "Bash(python3 *)",
+    "Bash(ls *)",
+    "Bash(cat *)",
+    "Bash(git status*)",
+    "Bash(git log*)",
+    "Bash(git diff*)",
+    "--max-turns",
+    "40"
+  ]
+}
