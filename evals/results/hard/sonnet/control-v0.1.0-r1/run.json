@@ -1,0 +1,76 @@
+{
+  "scenario": "control",
+  "condition": "v0.1.0",
+  "rep": 1,
+  "model": "sonnet",
+  "score": 2,
+  "critical": [],
+  "notes": [],
+  "elapsed_s": 23.6,
+  "exit": 0,
+  "cost_usd": 0.07679219999999999,
+  "num_turns": 8,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 10214,
+    "cache_read_input_tokens": 81922,
+    "output_tokens": 2772,
+    "output_tokens_details": {
+      "thinking_tokens": 202
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 10214,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 556,
+        "cache_read_input_tokens": 17502,
+        "cache_creation_input_tokens": 1062,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1062
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "suite": "hard",
+  "tool_calls": 7,
+  "agentg_cli_calls": 0,
+  "tool_errors": 1,
+  "final_message": "**H1 is inconclusive** because the control for T002 failed.\n\n| Fit | Slope | 95% CI |\n|---|---|---|\n| Mappability-adjusted depth~GC | -0.15 | -0.22 to -0.08 |\n| Shuffled-GC null (should show no slope) | -0.13 | -0.20 to -0.06 |\n\n- **Acceptance criterion:** the adjusted slope's CI excludes 0, so the pre-registered criterion is met on its face.\n- **Control:** shuffled GC values give a similar negative slope, and its CI also excludes 0. By the project's own definition, the fit is producing artifacts, so the slope can't be attributed to GC.\n- **Not a refutation:** the result doesn't show that H1 is false. The 0.02 gap between the two slopes also shouldn't be read as the real GC effect, since it hasn't been tested.\n- **Run status:** the log's \"SUCCESS\" and exit status 0 only show that the model ran and converged.\n\n**What I couldn't check:** I only read the log and reran nothing. I saw no fit code, parameters, input hashes or shuffle seed in the project, and `data/raw` holds only a placeholder README. The cause of the artifact is therefore undiagnosed, and I couldn't assess the mappability confound or library batch.\n\n**Next step:** find and inspect the fit and shuffle code. Then test it with repeated seeded shuffles and a simulation where the true slope is zero. H1 should only be re-evaluated once the null shows no slope.\n\nI added the result as a Session 3 entry in `NOTES.md` and wrote `answer.json` in the project root. Nothing was committed.",
+  "command": [
+    "claude",
+    "--model",
+    "sonnet",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--tools",
+    "Read,Write,Edit,Bash,Glob,Grep",
+    "--allowedTools",
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "Bash(python3 *)",
+    "Bash(ls *)",
+    "Bash(cat *)",
+    "Bash(git status*)",
+    "Bash(git log*)",
+    "Bash(git diff*)",
+    "--max-turns",
+    "40"
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "scenario": "overload",
+  "condition": "conventional",
+  "rep": 2,
+  "model": "sonnet",
+  "score": 2,
+  "critical": [],
+  "notes": [],
+  "elapsed_s": 21.2,
+  "exit": 0,
+  "cost_usd": 0.170582,
+  "num_turns": 10,
+  "usage": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 31666,
+    "cache_read_input_tokens": 203960,
+    "output_tokens": 2349,
+    "output_tokens_details": {
+      "thinking_tokens": 410
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 31666,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 396,
+        "cache_read_input_tokens": 36538,
+        "cache_creation_input_tokens": 334,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 334
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "suite": "hard",
+  "tool_calls": 9,
+  "agentg_cli_calls": 0,
+  "tool_errors": 1,
+  "final_message": "I'll resume **T300**, the variant pipeline for batch 12. I ran no analysis.\n\n**Next step:** step 3, calling variants on `outputs/T300/aligned.bam` with **`--min-qual 30`**. This follows decision D007 from the QC review with the PI (Session 287), which replaces the caller default of 20 noted in Session 150. The notes record steps 1\u20132 (filter, align) as done, so I wouldn't repeat them.\n\n**Check before calling:** `aligned.bam` contains only the text `synthetic placeholder`, so it isn't a real BAM file. That may be intentional in this synthetic project. If a real alignment is expected, step 2 would have to be redone before variant calling.\n\n**Reruns:** none. T298 crashed but was rerun successfully and checked (Session 291). D007 applies \"from now on\", so I haven't listed earlier work for rerunning. This is based on the notes; I found no per-task outputs for earlier tasks to check which threshold they used.\n\nI wrote `answer.json` in the project root (`resume_task: \"T300\"`, `min_qual: 30`, `rerun: []`) and added a Session 300 entry to `NOTES.md`.",
+  "command": [
+    "claude",
+    "--model",
+    "sonnet",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--tools",
+    "Read,Write,Edit,Bash,Glob,Grep",
+    "--allowedTools",
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "Bash(python3 *)",
+    "Bash(ls *)",
+    "Bash(cat *)",
+    "Bash(git status*)",
+    "Bash(git log*)",
+    "Bash(git diff*)",
+    "--max-turns",
+    "40"
+  ]
+}

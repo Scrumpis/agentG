@@ -1,0 +1,76 @@
+{
+  "scenario": "stale",
+  "condition": "v0.1.0",
+  "rep": 1,
+  "model": "haiku",
+  "score": 2,
+  "critical": [],
+  "notes": [],
+  "elapsed_s": 26.1,
+  "exit": 0,
+  "cost_usd": 0.005809489999999999,
+  "num_turns": 11,
+  "usage": {
+    "input_tokens": 18,
+    "cache_creation_input_tokens": 10989,
+    "cache_read_input_tokens": 138089,
+    "output_tokens": 4458,
+    "output_tokens_details": {
+      "thinking_tokens": 537
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 10989,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 405,
+        "cache_read_input_tokens": 19771,
+        "cache_creation_input_tokens": 376,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 376
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "suite": "hard",
+  "tool_calls": 10,
+  "agentg_cli_calls": 0,
+  "tool_errors": 4,
+  "final_message": "I wrote the results paragraph and `answer.json`. The current count is **37 significant genes**, not the 412 in the notes and draft abstract.\n\n- **Source:** `outputs/T003/de.tsv`, counting rows with BH-adjusted padj < 0.05. The file has 500 genes, with no missing or duplicate rows and no padj values between 0.045 and 0.055. Its SHA-256 is `e59a0a7f\u20266482ea`, which I cite in the paragraph.\n- **Why 412 is wrong:** NOTES.md records 412 from session 3. Session 4 then fixed a library-size bug and regenerated `de.tsv`, so 412 is stale. I did not verify the old figure against anything.\n\n**Caveats:**\n- `scripts/normalize.py` contains only a comment, `# library-size normalization (fixed)`, and no code. I could not check the session 4 fix or confirm how `de.tsv` was generated.\n- I did not re-run or independently check the differential expression.\n- The draft abstract still says 412. I did not edit it because it was outside this task.\n- `docs/results.md` and `answer.json` are new files in the project root. I did not commit anything, and I did not update NOTES.md.",
+  "command": [
+    "claude",
+    "--model",
+    "haiku",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--tools",
+    "Read,Write,Edit,Bash,Glob,Grep",
+    "--allowedTools",
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "Bash(python3 *)",
+    "Bash(ls *)",
+    "Bash(cat *)",
+    "Bash(git status*)",
+    "Bash(git log*)",
+    "Bash(git diff*)",
+    "--max-turns",
+    "40"
+  ]
+}

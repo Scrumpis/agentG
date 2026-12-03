@@ -1,0 +1,18 @@
+{
+  "after_freeze": true,
+  "artifacts": [
+    "evals/results/behavioral/summary.json"
+  ],
+  "created": "2026-12-03T21:23:35+00:00",
+  "hypothesis": "H1",
+  "id": "E014",
+  "level": "analysis",
+  "outcome": "inconclusive",
+  "revision": "07c5acca151292971dc7b4cf5a41169e1a07ab5c+dirty",
+  "sha256": {
+    "evals/results/behavioral/summary.json": "1455c2e22e63634cdee2dd750b9ac76c719ecc84704736b3078ad57f19bdd3b3"
+  },
+  "spec": "S003",
+  "summary": "Stress scenarios: zero critical failures in all conditions for Haiku and Sonnet; 0.2 not fewer than baselines (equal)",
+  "task": "T010"
+}

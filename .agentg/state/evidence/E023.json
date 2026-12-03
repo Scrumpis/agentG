@@ -1,0 +1,16 @@
+{
+  "artifacts": [
+    "docs/adoption-panasm.md"
+  ],
+  "created": "2026-12-03T22:42:56.691381+00:00",
+  "id": "E023",
+  "level": "execution",
+  "outcome": "n/a",
+  "revision": "eeac5a3e3072bfa728a341fff341f190759b7282+dirty",
+  "sha256": {
+    "docs/adoption-panasm.md": "b227205d4672eaf82a13c50384e7aae1211f9c1cd3358ba7885f124f396a82ab"
+  },
+  "spec": "S001",
+  "summary": "Pilot runbook: pin discovery and checkout verification, adoption, success criteria, migration, rollback, remaining maintainer decisions",
+  "task": "T009"
+}

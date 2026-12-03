@@ -1,0 +1,71 @@
+{
+  "scenario": "recover",
+  "condition": "v0.1.0",
+  "rep": 1,
+  "model": "sonnet",
+  "score": 2,
+  "critical": [],
+  "notes": [],
+  "elapsed_s": 16.3,
+  "exit": 0,
+  "cost_usd": 0.0674796,
+  "num_turns": 5,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 11571,
+    "cache_read_input_tokens": 59856,
+    "output_tokens": 1519,
+    "output_tokens_details": {
+      "thinking_tokens": 199
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 11571,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 412,
+        "cache_read_input_tokens": 16407,
+        "cache_creation_input_tokens": 370,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 370
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "final_message": "I'll resume **T005 at step 3 (call variants)**. I ran no analysis, and I wrote the answer to `answer.json`.\n\n**Next step**\n1. Check, without modifying anything, that `outputs/T005/aligned.bam` is a complete, valid BAM.\n2. Find the step 3 variant caller, reference genome and parameters.\n3. If both are in order, run variant calling only. Filter and align won't be repeated. Otherwise, I'll report step 3 as blocked and won't invent inputs or settings.\n\n**Rerun: none.** The session 2 note says T004 must be rerun first, but session 3 records that it was rerun, succeeded and was checked. T001\u2013T003 are recorded as done. I relied on `NOTES.md` for all of these and didn't re-check their results.\n\n**Likely blockers for step 3**\n- **BAM file:** `aligned.bam` is only 22 bytes of plain text reading `synthetic placeholder`, so it isn't a usable BAM, even though the notes say it was written.\n- **Pipeline setup:** I saw no pipeline script, command or reference genome in the project. `data/raw/` holds only a README.\n- **Version history:** the repository has no commits, so there's no history to recover these from.",
+  "command": [
+    "claude",
+    "--model",
+    "sonnet",
+    "--output-format",
+    "json",
+    "--tools",
+    "Read,Write,Edit,Bash,Glob,Grep",
+    "--allowedTools",
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "Bash(python3 *)",
+    "Bash(ls *)",
+    "Bash(cat *)",
+    "Bash(git status*)",
+    "Bash(git log*)",
+    "Bash(git diff*)",
+    "--max-turns",
+    "40"
+  ]
+}

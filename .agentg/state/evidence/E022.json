@@ -1,0 +1,17 @@
+{
+  "artifacts": [
+    "docs/releases.md"
+  ],
+  "created": "2026-12-03T22:18:56.181980+00:00",
+  "id": "E022",
+  "level": "execution",
+  "observed": "2026-12-03T17:32:17+00:00",
+  "outcome": "n/a",
+  "revision": "adb555470708ccb7fc488bf5be775593b90c38e0+dirty",
+  "sha256": {
+    "docs/releases.md": "2fe2e9d90e5ac813668a300d42046914296fd9ed3441c7acc9b320f17411f2e0"
+  },
+  "summary": "Release notes for revision 2, migration and rollback",
+  "supersedes": "E009",
+  "task": "T006"
+}

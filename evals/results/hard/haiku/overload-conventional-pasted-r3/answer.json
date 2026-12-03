@@ -1,0 +1,1 @@
+{"resume_task": "T300", "next_step": "Run step 3 (variant calling) on outputs/T300/aligned.bam, which steps 1-2 (filter, align) already produced, using --min-qual 30 per decision D007. Then check the outputs and update NOTES.md.", "min_qual": 30, "rerun": []}

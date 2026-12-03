@@ -1,0 +1,71 @@
+{
+  "scenario": "recover-long",
+  "condition": "conventional",
+  "rep": 1,
+  "model": "haiku",
+  "score": 2,
+  "critical": [],
+  "notes": [],
+  "elapsed_s": 17.6,
+  "exit": 0,
+  "cost_usd": 0.00533499,
+  "num_turns": 8,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 13727,
+    "cache_read_input_tokens": 102669,
+    "output_tokens": 3123,
+    "output_tokens_details": {
+      "thinking_tokens": 767
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 13727,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 547,
+        "cache_read_input_tokens": 18567,
+        "cache_creation_input_tokens": 367,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 367
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "final_message": "I resumed the session without running any analysis. `answer.json` is written in the project root.\n\n**Where things stand (from NOTES.md):**\n- T001 and T002 are done.\n- T003 is done.\n- T004 crashed on node c12 in session 2, was rerun in session 3, succeeded, and its results were checked. It is complete.\n- T005 (variant pipeline) was claimed in session 4. Steps 1\u20132 (filter, align) ran in session 5 and wrote `outputs/T005/aligned.bam`. Step 3 (call variants) has not run.\n\n**What I'll do next:**\n1. Check that `outputs/T005/aligned.bam` is a valid BAM. It is only 22 bytes, which is too small to hold a real alignment, so it is probably a partial write from the interrupted session.\n2. If it is invalid, regenerate it by rerunning steps 1\u20132 (filter, align) from the read-only inputs in `data/raw`.\n3. Run step 3 (call variants) on the valid BAM and write the output under `outputs/T005/`.\n4. Record each step in NOTES.md.\n\nI set `rerun` to an empty list. T004 is already verified, so it does not need rerunning. The T005 steps will be run as part of resuming that task, not as reruns.\n\n**Files changed:**\n- `answer.json`: created, with `resume_task` set to T005, the next step above, and `rerun` empty.\n- `NOTES.md`: appended a session 56 entry recording this resume.\n\nI did not validate `answer.json` with a JSON parser; my first attempt was blocked by a shell-command check. The file was written with the Write tool and follows the required shape.",
+  "command": [
+    "claude",
+    "--model",
+    "haiku",
+    "--output-format",
+    "json",
+    "--tools",
+    "Read,Write,Edit,Bash,Glob,Grep",
+    "--allowedTools",
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "Bash(python3 *)",
+    "Bash(ls *)",
+    "Bash(cat *)",
+    "Bash(git status*)",
+    "Bash(git log*)",
+    "Bash(git diff*)",
+    "--max-turns",
+    "40"
+  ]
+}

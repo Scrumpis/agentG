@@ -1,0 +1,10 @@
+{
+  "created": "2026-12-03T17:32:24+00:00",
+  "evidence": "agentG dogfooding: E006/E007 flagged by validate",
+  "id": "L002",
+  "kind": "failure",
+  "private": false,
+  "scope": "general",
+  "status": "noted",
+  "text": "The same agent repeated lesson L001 one hour after recording it; a recorded lesson did not change behavior, the validator did. Prefer mechanical checks to remembered advice."
+}

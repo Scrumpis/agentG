@@ -1,0 +1,11 @@
+{
+  "artifacts": [],
+  "created": "2026-12-03T17:32:24+00:00",
+  "id": "E011",
+  "level": "execution",
+  "outcome": "n/a",
+  "revision": "42312471c1dd343d12df56f356776e2751fb5b07+dirty",
+  "summary": "CLI lifecycle exercised by tests and dogfooding at this revision",
+  "supersedes": "E007",
+  "task": "T003"
+}

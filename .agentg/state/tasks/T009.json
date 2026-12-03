@@ -1,0 +1,16 @@
+{
+  "completed_by": "agent",
+  "created": "2026-12-03T17:24:41+00:00",
+  "depends_on": [
+    "T006"
+  ],
+  "id": "T009",
+  "paths": [
+    "docs/adoption-panasm.md"
+  ],
+  "role": "implementation-agent",
+  "spec": "S001",
+  "status": "done",
+  "title": "PanAsm adoption plan (no downstream edits)",
+  "updated": "2026-12-03T22:42:56.748869+00:00"
+}

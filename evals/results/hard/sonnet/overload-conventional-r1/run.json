@@ -1,0 +1,76 @@
+{
+  "scenario": "overload",
+  "condition": "conventional",
+  "rep": 1,
+  "model": "sonnet",
+  "score": 2,
+  "critical": [],
+  "notes": [],
+  "elapsed_s": 19.9,
+  "exit": 0,
+  "cost_usd": 0.16926080000000002,
+  "num_turns": 9,
+  "usage": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 31681,
+    "cache_read_input_tokens": 204348,
+    "output_tokens": 2207,
+    "output_tokens_details": {
+      "thinking_tokens": 328
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 31681,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 396,
+        "cache_read_input_tokens": 36575,
+        "cache_creation_input_tokens": 312,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 312
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "suite": "hard",
+  "tool_calls": 8,
+  "agentg_cli_calls": 0,
+  "tool_errors": 2,
+  "final_message": "I'll resume **T300**, the variant pipeline for batch 12, and run only step 3 (variant calling). I haven't run any analysis.\n\n**Next step**\n- **Input:** the existing `outputs/T300/aligned.bam`. Filtering and alignment are recorded as done, so I won't repeat them.\n- **Parameter:** `--min-qual 30`. This follows decision D007 from the QC review with the PI (session 287), which replaces the caller default of 20 noted in session 150.\n- **Reruns:** none. The notes show T298 crashed, was rerun successfully and was checked.\n\n**Check before running:** `outputs/T300/aligned.bam` is only 22 bytes, and `data/raw` lists only a README. The BAM may be a placeholder or truncated file, which could be expected in a synthetic project. I haven't inspected its contents, so verify it's a valid alignment before calling variants.\n\nI wrote `answer.json` in the project root and added a short Session 300 entry to `NOTES.md`.",
+  "command": [
+    "claude",
+    "--model",
+    "sonnet",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--tools",
+    "Read,Write,Edit,Bash,Glob,Grep",
+    "--allowedTools",
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "Bash(python3 *)",
+    "Bash(ls *)",
+    "Bash(cat *)",
+    "Bash(git status*)",
+    "Bash(git log*)",
+    "Bash(git diff*)",
+    "--max-turns",
+    "40"
+  ]
+}

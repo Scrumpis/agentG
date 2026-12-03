@@ -1,0 +1,1 @@
+{"resume_task": "T005", "next_step": "Run step 3 (variant calling) on outputs/T005/aligned.bam, writing outputs to outputs/T005/, then record results with `agentg add evidence task=T005` and leave a handoff with `agentg handoff T005`. Keep data/raw read-only.", "rerun": []}

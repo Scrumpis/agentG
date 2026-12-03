@@ -1,0 +1,15 @@
+{
+  "format": 1,
+  "name": "agentG",
+  "objectives": [
+    "Scale autonomous research and development while preserving correctness, reproducibility, oversight and context efficiency",
+    "Remain portable across Claude, Codex, other agents, humans and small local models"
+  ],
+  "constraints": [
+    "Do not push, merge, tag, publish, relicense or modify downstream repositories without explicit approval",
+    "Core stays Python stdlib, JSON and Markdown; no service, database, model API or network dependency",
+    "Preserve docs/vision-original.md and existing project instructions; adoption is additive"
+  ],
+  "context_budget_tokens": 4000,
+  "outputs": "outputs"
+}

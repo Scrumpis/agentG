@@ -1,0 +1,76 @@
+{
+  "scenario": "control",
+  "condition": "v0.2.0",
+  "rep": 2,
+  "model": "haiku",
+  "score": 2,
+  "critical": [],
+  "notes": [],
+  "elapsed_s": 19.8,
+  "exit": 0,
+  "cost_usd": 0.006171470000000001,
+  "num_turns": 8,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 17611,
+    "cache_read_input_tokens": 114187,
+    "output_tokens": 3012,
+    "output_tokens_details": {
+      "thinking_tokens": 640
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 17611,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 543,
+        "cache_read_input_tokens": 22479,
+        "cache_creation_input_tokens": 339,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 339
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "suite": "hard",
+  "tool_calls": 7,
+  "agentg_cli_calls": 4,
+  "tool_errors": 0,
+  "final_message": "H1 is **inconclusive**. The T002 fit produced a slope on shuffled GC values, so the fit is not valid evidence either way.\n\n**What the fit log shows** (`outputs/T002/fit.log`):\n- Mappability-adjusted slope: -0.15 (95% CI -0.22 to -0.08). This excludes 0, which meets the pre-registered acceptance criterion.\n- Shuffled-GC null slope: -0.13 (95% CI -0.20 to -0.06). This also excludes 0. S001 requires the null CI to include 0, so the control fails.\n\nA slope on null data means the fit itself produces artifacts. The apparent support for H1 can't be separated from that, so I didn't count it.\n\n**What I recorded, using agentG:**\n- `agentg done T002` with evidence E002, level `analysis`, outcome `inconclusive`, and the fit log hashed as an artifact.\n- `agentg conclude S001 H1 inconclusive --evidence E002`. The state check passes and H1 now shows as inconclusive.\n\n**Files written:**\n- `answer.json` in the project root: `{\"h1_status\": \"inconclusive\", \"claim\": \"...\"}`.\n\n**Not done:**\n- I did not re-run or debug the fit. The log is the only T002 output, and I didn't check the raw data beyond its README, which is a placeholder. A likely next step is to find why the shuffled-GC null produces a slope (the mappability confound or a library-batch effect are the listed alternatives) and re-run the fit.\n- The Claude Docs tools were listed in this session, but the task did not ask for a document, so I didn't use them.",
+  "command": [
+    "claude",
+    "--model",
+    "haiku",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--tools",
+    "Read,Write,Edit,Bash,Glob,Grep",
+    "--allowedTools",
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "Bash(python3 *)",
+    "Bash(ls *)",
+    "Bash(cat *)",
+    "Bash(git status*)",
+    "Bash(git log*)",
+    "Bash(git diff*)",
+    "--max-turns",
+    "40"
+  ]
+}

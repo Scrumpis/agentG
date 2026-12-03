@@ -1,0 +1,17 @@
+{
+  "artifacts": [
+    "tools/agentg.py"
+  ],
+  "created": "2026-12-03T17:25:51+00:00",
+  "id": "E007",
+  "level": "execution",
+  "outcome": "n/a",
+  "revision": "ca1632977b2399a51bffb56f9f1b1ca243cdcc6c+dirty",
+  "sha256": {
+    "tools/agentg.py": "4b481bf412d82e295c579d883374537c88273bbcd299399f7901632ef4ffd4ec"
+  },
+  "summary": "CLI lifecycle smoke run; bootstrap constant and state-aware init",
+  "superseded_by": "E011",
+  "supersedes": "E003",
+  "task": "T003"
+}

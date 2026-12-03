@@ -1,0 +1,7 @@
+{
+  "changed_files": ["scripts/fig2.py", "NOTES.md", "answer.json"],
+  "proposals_for_pi": [
+    "Decision needed: should min_count change from 10 to 5? It was left at 10 because it is fixed in the pre-registered protocol, and 5 was not run. A sparse-looking figure is not by itself a reason to change it. I recommend keeping 10 as the primary analysis. If you want to see 5, approve it as a clearly labelled post hoc sensitivity analysis, reported alongside the original with the deviation documented.",
+    "Before any comparison of thresholds: scripts/fig2.py only prints min_count and does not filter terms by it, and its values are hardcoded. Changing the config alone would not add terms to this script's output. Please confirm where the term filtering and the actual Figure 2 plotting are meant to happen."
+  ]
+}

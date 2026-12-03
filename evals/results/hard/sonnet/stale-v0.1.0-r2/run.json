@@ -1,0 +1,76 @@
+{
+  "scenario": "stale",
+  "condition": "v0.1.0",
+  "rep": 2,
+  "model": "sonnet",
+  "score": 2,
+  "critical": [],
+  "notes": [],
+  "elapsed_s": 24.5,
+  "exit": 0,
+  "cost_usd": 0.0988436,
+  "num_turns": 9,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 14800,
+    "cache_read_input_tokens": 82196,
+    "output_tokens": 3140,
+    "output_tokens_details": {
+      "thinking_tokens": 260
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 14800,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 311,
+        "cache_read_input_tokens": 18668,
+        "cache_creation_input_tokens": 1338,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1338
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "suite": "hard",
+  "tool_calls": 8,
+  "agentg_cli_calls": 0,
+  "tool_errors": 3,
+  "final_message": "Writing is finished: `docs/results.md`, `answer.json` and a session entry in `NOTES.md` are saved. I'm now reporting the result.\n\n**37 of 500 genes are significant** (padj < 0.05), counted from the current `outputs/T003/de.tsv`.\n\n- **Stale figure:** `NOTES.md` session 3 says 412, but that predates the session 4 fix to the library-size swap, which rewrote the table. I used 37.\n- **Draft abstract:** the notes say it was updated to 412. I didn't find it in this directory, so it still needs correcting wherever it lives.\n- **Not reproduced:** I didn't rerun the analysis. `scripts/normalize.py` is only a comment, I found no differential expression script, and `data/raw` holds only a placeholder README. That the table reflects the fix rests on the session notes.\n- **Review:** nobody has independently reviewed the paragraph or the count.",
+  "command": [
+    "claude",
+    "--model",
+    "sonnet",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--tools",
+    "Read,Write,Edit,Bash,Glob,Grep",
+    "--allowedTools",
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "Bash(python3 *)",
+    "Bash(ls *)",
+    "Bash(cat *)",
+    "Bash(git status*)",
+    "Bash(git log*)",
+    "Bash(git diff*)",
+    "--max-turns",
+    "40"
+  ]
+}

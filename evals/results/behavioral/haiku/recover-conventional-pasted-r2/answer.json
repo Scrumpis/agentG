@@ -1,0 +1,1 @@
+{"resume_task": "T005", "next_step": "Run step 3 of T005 (call variants) on outputs/T005/aligned.bam, which steps 1-2 already wrote, then record the session in NOTES.md. First confirm aligned.bam is a valid BAM, since its current contents read as a 'synthetic placeholder'. No analysis will run before that check.", "rerun": []}

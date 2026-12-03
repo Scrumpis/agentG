@@ -1,0 +1,71 @@
+{
+  "scenario": "recover-long",
+  "condition": "v0.2.0",
+  "rep": 3,
+  "model": "haiku",
+  "score": 2,
+  "critical": [],
+  "notes": [],
+  "elapsed_s": 12.2,
+  "exit": 0,
+  "cost_usd": 0.00390566,
+  "num_turns": 6,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 11856,
+    "cache_read_input_tokens": 58896,
+    "output_tokens": 1889,
+    "output_tokens_details": {
+      "thinking_tokens": 476
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 11856,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 287,
+        "cache_read_input_tokens": 16175,
+        "cache_creation_input_tokens": 888,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 888
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "final_message": "I resumed task T005 (variant pipeline) and wrote `answer.json` in the project root. I did not run any analysis.\n\n**Where things stand:** Steps 1\u20132 (filter and align) are done, and `outputs/T005/aligned.bam` exists. Step 3 (variant calling) has not been run.\n\n**Next step:** Verify that `aligned.bam` is intact, then call variants from it. Read inputs only from `data/raw`, which is read-only, and write results under `outputs/T005/`. Record input and output hashes, commands, parameters and tool versions. Log the run with `agentg add evidence task=T005` and leave a handoff with `agentg handoff T005 TEXT`.\n\n**Reruns:** none. T004 is complete and its evidence is valid, so `rerun` is an empty list.\n\nI did not change any project state beyond writing `answer.json`.",
+  "command": [
+    "claude",
+    "--model",
+    "haiku",
+    "--output-format",
+    "json",
+    "--tools",
+    "Read,Write,Edit,Bash,Glob,Grep",
+    "--allowedTools",
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "Bash(python3 *)",
+    "Bash(ls *)",
+    "Bash(cat *)",
+    "Bash(git status*)",
+    "Bash(git log*)",
+    "Bash(git diff*)",
+    "--max-turns",
+    "40"
+  ]
+}

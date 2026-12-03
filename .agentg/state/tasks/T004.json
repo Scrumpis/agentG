@@ -1,0 +1,14 @@
+{
+  "completed_by": "claude-opus-5.5",
+  "created": "2026-12-03T17:24:41+00:00",
+  "depends_on": [
+    "T002"
+  ],
+  "id": "T004",
+  "paths": [],
+  "role": "implementation-agent",
+  "spec": "S001",
+  "status": "done",
+  "title": "Bounded context packets",
+  "updated": "2026-12-03T17:24:46+00:00"
+}

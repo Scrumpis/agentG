@@ -1,26 +1,25 @@
 # Roadmap and maintainer decisions
 
-## Available in candidate 0.1.0
+## Available in candidate 0.2.0
 
-- Canonical constitution, four roles and two portable skills.
-- Short AGENTS entry and optional generated Claude adapters.
-- Offline staging, collision refusal, content hashes and drift checks.
-- Reference-only project skill catalog with a pinned dndsR entry.
-- Behavioral tasks, rubrics, deterministic synthetic oracle probes and two
-  documented adoption exercises.
-- Manual, versioned proposal and downstream adoption process.
+- 0.1.0 constitution, roles, skills, staging, manifests and evaluation cases.
+- Project state with specifications, tasks, evidence, decisions and lessons;
+  deterministic gates; bounded task packets; static dashboard and overview.
+- Lesson promotion gate, release/migration/rollback notes.
+- Context measurement and a small, recorded behavioral pilot.
 
-This is an initial working foundation, not an agent execution framework.
+This manages research work; it does not execute analyses or schedule jobs.
 
-## Next: demonstrate reuse before adding infrastructure
+## Next: pilot before adding infrastructure
 
-Run fresh, blinded agent trials using the evaluation protocol, with independent
-review of artifacts. Exercise at least two agent runtimes and a non-genomics
-scientific project. Measure omissions, unsupported claims, unsafe edits and
-completion quality, including a matched trial without the new instructions.
-Maintain compatibility notes from actual runtime discovery tests. Add catalog
-entries only for inspected, project-owned skills. Consider an updater only if
-manual adoption becomes a measured burden.
+1. Maintainer decisions, then the bounded [PanAsm pilot](adoption-panasm.md)
+   with its pre-set success criteria.
+2. Run `evals/behavioral/portable.py` on at least one local open-weights model.
+3. Behavioral scenarios drawn from real pilot incidents, replacing synthetic
+   ones where possible; blinded grading by someone other than the author.
+4. Only on demonstrated need: an updater for staged bundles, a task-edit
+   command (dependencies and paths are hand-edited in JSON today), scheduler
+   job references, RO-Crate/PROV export, cross-project lesson aggregation.
 
 ## Later: the original genomics orchestration vision
 
@@ -48,8 +47,8 @@ and independent scientific validation remain necessary for consequential claims.
 
 1. Choose agentG's license before external distribution; the original repository
    has no license. Upstream licenses do not license agentG automatically.
-2. Approve or revise the candidate constitution, role boundaries, lesson process
-   and initial version. These local commits do not constitute that approval.
+2. Approve or revise the candidate constitution, role boundaries, lesson process,
+   0.2 state rules and version (decision D001 in `.agentg/state`). These local commits do not constitute that approval.
 3. Assign scientific/engineering reviewers and choose the next two trial
    projects, agent runtimes and resource budgets.
 4. Decide which project-owned skills to catalog next and who maintains pins.

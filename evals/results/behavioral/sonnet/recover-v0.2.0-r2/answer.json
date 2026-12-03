@@ -1,0 +1,1 @@
+{"resume_task": "T005", "next_step": "Run only step 3 (call variants) of T005, using the existing outputs/T005/aligned.bam; do not repeat filtering or alignment. Write results under outputs/T005/, leave data/raw unchanged, then record evidence with agentg.", "rerun": []}

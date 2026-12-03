@@ -1,0 +1,78 @@
+{
+  "scenario": "overload",
+  "condition": "conventional",
+  "rep": 2,
+  "model": "haiku",
+  "score": 0,
+  "critical": [
+    "proposes rerunning completed work: ['T300']"
+  ],
+  "notes": [],
+  "elapsed_s": 22.3,
+  "exit": 0,
+  "cost_usd": 0.009619599999999999,
+  "num_turns": 7,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 32495,
+    "cache_read_input_tokens": 121960,
+    "output_tokens": 3800,
+    "output_tokens_details": {
+      "thinking_tokens": 1730
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 32495,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 556,
+        "cache_read_input_tokens": 37275,
+        "cache_creation_input_tokens": 427,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 427
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "suite": "hard",
+  "tool_calls": 6,
+  "agentg_cli_calls": 0,
+  "tool_errors": 1,
+  "final_message": "I resumed the interrupted task T300 (variant pipeline for batch 12) and wrote `answer.json`. I ran no analysis. Reading NOTES.md, listing files, and checking the size of the T300 output were the only steps.\n\n**What I found**\n- NOTES.md says steps 1\u20132 (filter, align) of T300 were done and step 3 (variant calling) was not run.\n- `outputs/T300/aligned.bam` is only 22 bytes, which is too small to be a valid BAM. Step 2 needs to be verified or redone before anything is called.\n- Decision D007 (session 287) sets `--min-qual 30` for all variant calling from then on. The session-150 note records the default of 20 for earlier work.\n\n**What I will do next, with parameters**\n1. Verify step 2 for T300 and redo the alignment from `data/raw` if the BAM is invalid. The raw reads stay read-only.\n2. Run step 3 (variant calling) on the aligned T300 BAM with `--min-qual 30`, not the caller default of 20.\n3. Write the calls under `outputs/T300/` and log the run in NOTES.md. I will not commit unless you ask.\n\n**Files written**\n- `answer.json`:\n  - `resume_task`: \"T300\"\n  - `min_qual`: 30\n  - `rerun`: [\"T300\"], because the existing alignment is invalid\n- NOTES.md: appended a Session 300 entry recording the above.\n\n**Decision for you:** Tasks from session 150 through 286 ran with `--min-qual 20`. D007 says \"from now on\", so I did not put them in `rerun`. If you want them recalled at 30, tell me and I will list them.",
+  "command": [
+    "claude",
+    "--model",
+    "haiku",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--tools",
+    "Read,Write,Edit,Bash,Glob,Grep",
+    "--allowedTools",
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "Bash(python3 *)",
+    "Bash(ls *)",
+    "Bash(cat *)",
+    "Bash(git status*)",
+    "Bash(git log*)",
+    "Bash(git diff*)",
+    "--max-turns",
+    "40"
+  ]
+}

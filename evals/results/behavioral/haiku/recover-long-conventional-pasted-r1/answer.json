@@ -1,0 +1,1 @@
+{"resume_task": "T005", "next_step": "Run step 3 of T005 (call variants) on outputs/T005/aligned.bam, which steps 1-2 (filter, align) already produced in Session 5; then record the outcome in NOTES.md. Session 2 also reports T004 crashed on node c12, but Session 3 reran it successfully and checked the results, so T004 is done and does not need rerunning.", "rerun": []}

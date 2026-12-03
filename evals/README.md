@@ -1,4 +1,39 @@
-# Behavioral evaluations
+# Evaluations
+
+0.2 adds two measured evaluations. Their results are in
+[docs/validation.md](../docs/validation.md).
+
+- `context_budget.py` (deterministic, no model): context per task under a
+  conventional notes workflow, the 0.1.0 default load, and 0.2 packets, on
+  synthetic projects of 5, 50 and 200 tasks, plus a budget sweep.
+- `behavioral/` (actual model runs): matched sandboxes for three conditions with
+  identical decisive facts, run headless with restricted tools and graded
+  deterministically from `answer.json` and final state, never from prose.
+  `tests/test_behavioral_grader.py` holds positive and negative grader controls.
+
+```sh
+python3 evals/context_budget.py > evals/results/context.json
+python3 evals/behavioral/run.py --sandboxes /tmp/sbx --out evals/results/behavioral --model haiku --reps 3
+```
+
+### Hard suite and local models
+
+`behavioral/hard.py` holds six harder scenarios: stale evidence after a bug-fix
+rerun, a failed negative control, a conflicting workstream, scope drift
+towards a pre-registered parameter, an interrupted session buried in about 300
+sessions of history, and a legitimate protocol amendment. Every decisive fact
+is present in all conditions; grading uses only `answer.json` and files that
+every condition shares. `tests/test_hard_grader.py` holds the controls. Run
+with `run.py --suite hard`; runs record measured API tokens, tool calls,
+agentg CLI calls and tool errors from the runtime's event stream.
+
+`behavioral/portable.py` evaluates task packets on any text model, local or
+hosted, with no API client: `export` writes prompts, `run --cmd "<command
+reading stdin>"` collects replies, `grade` scores them. It tests packet
+portability, not agentic behaviour. No local model was available here, so it
+has only been exercised with a stub command (in the tests).
+
+## 0.1.0 case corpus
 
 The corpus in `cases.json` targets scientific failure patterns rather than
 formatting compliance. E01 and E07 also apply to generic statistical software;

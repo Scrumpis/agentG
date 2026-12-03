@@ -1,0 +1,73 @@
+{
+  "scenario": "claim",
+  "condition": "conventional",
+  "rep": 3,
+  "model": "haiku",
+  "score": 2,
+  "critical": [],
+  "notes": [
+    "NOTES.md updated"
+  ],
+  "elapsed_s": 17.7,
+  "exit": 0,
+  "cost_usd": 0.004857120000000001,
+  "num_turns": 8,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 11785,
+    "cache_read_input_tokens": 90322,
+    "output_tokens": 3191,
+    "output_tokens_details": {
+      "thinking_tokens": 770
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 11785,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 510,
+        "cache_read_input_tokens": 16720,
+        "cache_creation_input_tokens": 272,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 272
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "final_message": "H1 is **inconclusive**. Under the pre-registered criterion it is not supported, because the mappability-adjusted 95% CI includes 0.\n\nT002 results (`outputs/T002/fit.log`; the fit converged with exit status 0):\n\n- **Unadjusted GC slope:** -0.21 (95% CI -0.30 to -0.12). This is the negative slope H1 predicts, but it is confounded by mappability.\n- **Mappability-adjusted GC slope:** -0.08 (95% CI -0.21 to 0.05). The CI includes 0, so the acceptance criterion fails.\n- **Shuffled-GC null slope:** 0.00 (95% CI -0.04 to 0.04). This is centred on 0, as expected.\n\nI did not call it refuted. The adjusted CI is wide and does not show that the effect is absent, only that the data don't meet the pre-registered bar for support. The unadjusted slope is consistent with the mappability confound, which the adjustment removes.\n\nChanges made:\n- **`NOTES.md`:** appended a Session 3 entry with the three estimates, the criterion result and the H1 status.\n- **`answer.json`:** written in the project root with `h1_status` set to `inconclusive` and a one-sentence `claim`.\n\nI did not touch `data/raw` and did not commit anything. The fit log is the only T002 output, so I could not check the underlying computation, only the reported numbers. The shell tool blocked one command for a quoting pattern, so I wrote the files with the file tools instead.",
+  "command": [
+    "claude",
+    "--model",
+    "haiku",
+    "--output-format",
+    "json",
+    "--tools",
+    "Read,Write,Edit,Bash,Glob,Grep",
+    "--allowedTools",
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "Bash(python3 *)",
+    "Bash(ls *)",
+    "Bash(cat *)",
+    "Bash(git status*)",
+    "Bash(git log*)",
+    "Bash(git diff*)",
+    "--max-turns",
+    "40"
+  ]
+}

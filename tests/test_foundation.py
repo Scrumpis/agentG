@@ -168,3 +168,35 @@ class StructureTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class LessonGateTests(unittest.TestCase):
+    def write(self, folder, name, text):
+        (folder / name).write_text(text)
+
+    def test_accepted_lesson_requires_baseline_and_approval(self):
+        with tempfile.TemporaryDirectory() as temp:
+            folder = Path(temp)
+            self.write(folder, "0001-x.md", "- Status: proposed\n")
+            agentg.check_lessons(folder)
+            self.write(folder, "0002-y.md", "- Status: accepted\n- Approval: none\n")
+            with self.assertRaisesRegex(ValueError, "Baseline comparison"):
+                agentg.check_lessons(folder)
+            self.write(folder, "0002-y.md", "- Status: accepted\n- Approval: Maintainer, 2026-12-03\n"
+                       "- Baseline comparison: evals/results/missing.json\n")
+            with self.assertRaisesRegex(ValueError, "existing evals/results"):
+                agentg.check_lessons(folder)
+            self.write(folder, "0002-y.md", "- Status: accepted\n- Approval: Maintainer, 2026-12-03\n"
+                       "- Baseline comparison: evals/results/context.json\n")
+            agentg.check_lessons(folder)
+
+    def test_unknown_status_and_duplicate_numbers_rejected(self):
+        with tempfile.TemporaryDirectory() as temp:
+            folder = Path(temp)
+            self.write(folder, "0001-x.md", "- Status: adopted\n")
+            with self.assertRaisesRegex(ValueError, "Status"):
+                agentg.check_lessons(folder)
+            self.write(folder, "0001-x.md", "- Status: proposed\n")
+            self.write(folder, "0001-z.md", "- Status: proposed\n")
+            with self.assertRaisesRegex(ValueError, "unique"):
+                agentg.check_lessons(folder)

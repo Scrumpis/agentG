@@ -1,0 +1,15 @@
+{
+  "artifacts": [
+    "tools/agentg.py"
+  ],
+  "created": "2026-12-03T17:24:42+00:00",
+  "id": "E003",
+  "level": "execution",
+  "outcome": "n/a",
+  "sha256": {
+    "tools/agentg.py": "bf0ef9a3ac18a39fe074e86de373e215ebcd991a15bd8a0399338fcbabbe4291"
+  },
+  "summary": "CLI lifecycle smoke run on synthetic GC-bias study; claim/done/decide/conclude gates refused invalid moves",
+  "superseded_by": "E007",
+  "task": "T003"
+}

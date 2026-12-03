@@ -1,0 +1,18 @@
+{
+  "artifacts": [
+    "docs/adoption-panasm.md"
+  ],
+  "created": "2026-12-03T22:46:31.230663+00:00",
+  "id": "E026",
+  "level": "execution",
+  "observed": "2026-12-03T22:42:56.691381+00:00",
+  "outcome": "n/a",
+  "revision": "0c3dd030f5398c33499c1d58272f4e6ab3a5ccdf+dirty",
+  "sha256": {
+    "docs/adoption-panasm.md": "75cd2363f7d56b9607132b8a681a1863c2cfa979cd1fcad733305f683233b9ad"
+  },
+  "spec": "S001",
+  "summary": "Revised after fresh-agent docs-only adoption test: pin by commit subject, rollback incl. .agentg/build, worked commands",
+  "supersedes": "E023",
+  "task": "T009"
+}

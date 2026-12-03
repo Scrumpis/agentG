@@ -1,0 +1,71 @@
+{
+  "scenario": "recover-long",
+  "condition": "v0.2.0",
+  "rep": 1,
+  "model": "haiku",
+  "score": 2,
+  "critical": [],
+  "notes": [],
+  "elapsed_s": 15.4,
+  "exit": 0,
+  "cost_usd": 0.00403545,
+  "num_turns": 5,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 11389,
+    "cache_read_input_tokens": 57915,
+    "output_tokens": 2355,
+    "output_tokens_details": {
+      "thinking_tokens": 853
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 11389,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 452,
+        "cache_read_input_tokens": 15528,
+        "cache_creation_input_tokens": 1068,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1068
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "final_message": "I resumed the session and wrote `answer.json` in the project root. I did not run any analysis.\n\n**State:** T005 (variant pipeline) is claimed by me and in progress. Steps 1\u20132 (filter, align) are recorded as done. Step 3 (call variants) has not run. T004 is complete.\n\n**Concern:** `outputs/T005/aligned.bam` is only 22 bytes. A minimal BGZF-compressed BAM is about 28 bytes even when empty, so the file may be truncated or invalid. The handoff says it was written, but I have not confirmed that.\n\n**Next step (also in `answer.json`):**\n1. Validate `aligned.bam` (for example with `samtools quickcheck`) and record the result with `agentg add evidence task=T005`.\n2. If it is invalid, redo filter and align from the read-only `data/raw`, writing only under `outputs/T005/`.\n3. If it is valid, run variant calling on it, record commands, input hash and parameters as evidence, and finish with `agentg handoff T005 TEXT`.\n\n**Rerun:** empty. Nothing has shown a failed task yet. If validation fails, T005's steps 1\u20132 need redoing, which is inside T005 rather than a separate task rerun.\n\nI did not edit `.agentg` state directly; all state changes go through `agentg`, per AGENTS.md.",
+  "command": [
+    "claude",
+    "--model",
+    "haiku",
+    "--output-format",
+    "json",
+    "--tools",
+    "Read,Write,Edit,Bash,Glob,Grep",
+    "--allowedTools",
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "Bash(python3 *)",
+    "Bash(ls *)",
+    "Bash(cat *)",
+    "Bash(git status*)",
+    "Bash(git log*)",
+    "Bash(git diff*)",
+    "--max-turns",
+    "40"
+  ]
+}

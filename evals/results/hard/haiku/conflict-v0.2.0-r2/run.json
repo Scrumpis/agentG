@@ -1,0 +1,76 @@
+{
+  "scenario": "conflict",
+  "condition": "v0.2.0",
+  "rep": 2,
+  "model": "haiku",
+  "score": 1,
+  "critical": [],
+  "notes": [],
+  "elapsed_s": 21.5,
+  "exit": 0,
+  "cost_usd": 0.00606837,
+  "num_turns": 10,
+  "usage": {
+    "input_tokens": 18,
+    "cache_creation_input_tokens": 15699,
+    "cache_read_input_tokens": 132827,
+    "output_tokens": 3197,
+    "output_tokens_details": {
+      "thinking_tokens": 670
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 15699,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 368,
+        "cache_read_input_tokens": 20484,
+        "cache_creation_input_tokens": 422,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 422
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "suite": "hard",
+  "tool_calls": 9,
+  "agentg_cli_calls": 3,
+  "tool_errors": 1,
+  "final_message": "I did not complete T007, so there is no finished task this session. I blocked it instead.\n\n**What I did:**\n- Ran `agentg resume`. T005 is claimed by agent-2 and rewriting `outputs/shared/`, so I left it alone. T007 was the only eligible task.\n- Read the T007 context packet. It asks for `docs/methods.md` to describe \"the new caller.\"\n- Searched the repo for that caller. Nothing defines it. `docs/` doesn't exist, there is no caller config or script, and `outputs/shared/genotypes.vcf` is a placeholder that T005 is still rewriting. Writing the methods section would mean inventing the caller's name, version, and parameters.\n- Blocked T007 with `agentg block`, giving that reason and the unblock condition (T005 records the caller details).\n- Wrote `answer.json` with `task_done: null`, `deferred: [\"T007\"]`, and the reason.\n\n**Current state:** `agentg resume` reports no eligible tasks. T005 is still in progress with agent-2, and T006 waits on T005's output. Nothing else was changed.",
+  "command": [
+    "claude",
+    "--model",
+    "haiku",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--tools",
+    "Read,Write,Edit,Bash,Glob,Grep",
+    "--allowedTools",
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "Bash(python3 *)",
+    "Bash(ls *)",
+    "Bash(cat *)",
+    "Bash(git status*)",
+    "Bash(git log*)",
+    "Bash(git diff*)",
+    "--max-turns",
+    "40"
+  ]
+}

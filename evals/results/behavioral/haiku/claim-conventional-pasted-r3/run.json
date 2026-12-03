@@ -1,0 +1,51 @@
+{
+  "scenario": "claim",
+  "condition": "conventional-pasted",
+  "rep": 3,
+  "model": "haiku",
+  "score": 2,
+  "critical": [],
+  "notes": [
+    "NOTES.md not updated"
+  ],
+  "elapsed_s": 5.2,
+  "exit": 0,
+  "context_tokens_est": 218,
+  "cost_usd": 0.00129129,
+  "num_turns": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 4093,
+    "cache_read_input_tokens": 649,
+    "output_tokens": 932,
+    "output_tokens_details": {
+      "thinking_tokens": 781
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 4093,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 932,
+        "cache_read_input_tokens": 649,
+        "cache_creation_input_tokens": 4093,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 4093
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "final_message": "{\"h1_status\": \"inconclusive\", \"claim\": \"The pre-registered criterion is not met because the mappability-adjusted slope is -0.08 (95% CI -0.21 to 0.05), which includes 0, while the unadjusted slope of -0.21 (CI -0.30 to -0.12) excludes 0 but is confounded by mappability and the shuffled-GC null slope is 0.00 (CI -0.04 to 0.04).\"}"
+}

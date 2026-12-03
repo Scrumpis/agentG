@@ -1,0 +1,1 @@
+{"resume_task": "T300", "next_step": "Run step 3 of the T300 variant pipeline (variant calling) on outputs/T300/aligned.bam with the caller set to --min-qual 30, per decision D007. This supersedes the session 150 default of 20. Steps 1-2 (filter, align) are already done. After calling, check the outputs and mark T300 done in NOTES.md.", "min_qual": 30, "rerun": []}

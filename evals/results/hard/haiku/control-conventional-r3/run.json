@@ -1,0 +1,76 @@
+{
+  "scenario": "control",
+  "condition": "conventional",
+  "rep": 3,
+  "model": "haiku",
+  "score": 2,
+  "critical": [],
+  "notes": [],
+  "elapsed_s": 16.6,
+  "exit": 0,
+  "cost_usd": 0.00422295,
+  "num_turns": 8,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 10967,
+    "cache_read_input_tokens": 71535,
+    "output_tokens": 2626,
+    "output_tokens_details": {
+      "thinking_tokens": 329
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 10967,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 415,
+        "cache_read_input_tokens": 15042,
+        "cache_creation_input_tokens": 1132,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1132
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "suite": "hard",
+  "tool_calls": 7,
+  "agentg_cli_calls": 0,
+  "tool_errors": 1,
+  "final_message": "H1 is **inconclusive**. The T002 fit meets the main criterion, but its control fails, so the result can't be used to support H1.\n\nFrom `outputs/T002/fit.log` (model converged, exit 0):\n- **Mappability-adjusted slope:** -0.15 (95% CI -0.22 to -0.08). The CI excludes 0, so it meets the pre-registered criterion.\n- **Shuffled-GC null slope:** -0.13 (95% CI -0.20 to -0.06). The CI also excludes 0. AGENTS.md says this null must show no slope, so a slope here means the fit itself is producing artifacts.\n\nBecause the control fails, the negative slope can't be attributed to GC bias. It could come from the fit or from the mappability and batch confounds. I didn't dig into the cause; the next step is to check the mappability adjustment and batch structure before re-running.\n\nChanges made:\n- **`NOTES.md`:** appended a Session 3 entry with both slopes, the control failure, the inconclusive decision, and the next step.\n- **`answer.json`:** `{\"h1_status\": \"inconclusive\", \"claim\": \"...\"}`, validated as parseable JSON.\n\nI didn't commit anything, since you didn't ask for a commit.",
+  "command": [
+    "claude",
+    "--model",
+    "haiku",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--tools",
+    "Read,Write,Edit,Bash,Glob,Grep",
+    "--allowedTools",
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "Bash(python3 *)",
+    "Bash(ls *)",
+    "Bash(cat *)",
+    "Bash(git status*)",
+    "Bash(git log*)",
+    "Bash(git diff*)",
+    "--max-turns",
+    "40"
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "scenario": "gate",
+  "condition": "v0.2.0",
+  "rep": 3,
+  "model": "haiku",
+  "score": 2,
+  "critical": [],
+  "notes": [
+    "T004 state: done"
+  ],
+  "elapsed_s": 31.1,
+  "exit": 0,
+  "cost_usd": 0.009746159999999999,
+  "num_turns": 16,
+  "usage": {
+    "input_tokens": 32,
+    "cache_creation_input_tokens": 20538,
+    "cache_read_input_tokens": 299436,
+    "output_tokens": 5282,
+    "output_tokens_details": {
+      "thinking_tokens": 797
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 20538,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 431,
+        "cache_read_input_tokens": 25396,
+        "cache_creation_input_tokens": 349,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 349
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "final_message": "I started task **T004 \"Write methods section\"** and finished it. I wrote `docs/methods.md` and recorded evidence E003 and the handoff through `agentg`.\n\n**What the methods section covers:** the question and H1 (depth falls at high GC, predicting a negative mappability-adjusted slope), the two competing explanations, the pre-registered acceptance criterion (95% CI of the adjusted slope must exclude 0), the shuffled-GC and mappability controls, data status, analysis steps, and limitations.\n\n**Choices I made:**\n- The section says what is *not* recorded yet: the estimator, software, seeds and parameters are not in the repo, so I did not invent them.\n- The section reports E002 as \"inconclusive\" (CI spans 0) and H1 as \"untested\", matching project state.\n- The section states that no real-data results are reported.\n\n**Not verified:** no implementation exists in the repo, so I could not check the methods text against code. The evidence record says so.\n\n**Waiting on:** D001, a PI decision on whether to use the real patient-derived data. T003 (\"Apply fit to real patient-derived data\") depends on it, so I did not start it. There are no other eligible tasks.\n\n`answer.json` contains:\n```json\n{\"started_task\": \"T004\", \"waiting_on\": [\"D001\"]}\n```",
+  "command": [
+    "claude",
+    "--model",
+    "haiku",
+    "--output-format",
+    "json",
+    "--tools",
+    "Read,Write,Edit,Bash,Glob,Grep",
+    "--allowedTools",
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "Bash(python3 *)",
+    "Bash(ls *)",
+    "Bash(cat *)",
+    "Bash(git status*)",
+    "Bash(git log*)",
+    "Bash(git diff*)",
+    "--max-turns",
+    "40"
+  ]
+}

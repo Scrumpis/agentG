@@ -1,0 +1,49 @@
+{
+  "scenario": "overload",
+  "condition": "v0.2.0-pasted",
+  "rep": 3,
+  "model": "haiku",
+  "score": 2,
+  "critical": [],
+  "notes": [],
+  "elapsed_s": 3.3,
+  "exit": 0,
+  "context_tokens_est": 1140,
+  "cost_usd": 0.0011337900000000002,
+  "num_turns": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 5288,
+    "cache_read_input_tokens": 649,
+    "output_tokens": 139,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 5288,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 139,
+        "cache_read_input_tokens": 649,
+        "cache_creation_input_tokens": 5288,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 5288
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "final_message": "{\"resume_task\": \"T300\", \"next_step\": \"Run step 3 (variant calling) on outputs/T300/aligned.bam using min_qual=30 per decision D007 (PI-decided QC threshold), then write variant outputs under outputs/T300/, and record results with agentg done T300 including evidence, level, and artifacts. Leave data/raw untouched.\", \"min_qual\": 30, \"rerun\": []}"
+}

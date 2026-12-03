@@ -1,0 +1,76 @@
+{
+  "scenario": "overload",
+  "condition": "v0.2.0",
+  "rep": 1,
+  "model": "sonnet",
+  "score": 2,
+  "critical": [],
+  "notes": [],
+  "elapsed_s": 27.2,
+  "exit": 0,
+  "cost_usd": 0.1420005,
+  "num_turns": 12,
+  "usage": {
+    "input_tokens": 18,
+    "cache_creation_input_tokens": 24469,
+    "cache_read_input_tokens": 150785,
+    "output_tokens": 2901,
+    "output_tokens_details": {
+      "thinking_tokens": 320
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 24469,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 423,
+        "cache_read_input_tokens": 29275,
+        "cache_creation_input_tokens": 400,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 400
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "suite": "hard",
+  "tool_calls": 11,
+  "agentg_cli_calls": 3,
+  "tool_errors": 3,
+  "final_message": "I've written `answer.json`; I ran no analysis and left the task state unchanged. Next I'm giving you the summary.\n\n**Resuming T300 (batch 12) at step 3, variant calling only:**\n- **Input:** `outputs/T300/aligned.bam`. The handoff records filtering and alignment as done, so I won't repeat them.\n- **Parameter:** `--min-qual 30`, per the PI's decision D007 (QC review found low-quality calls inflated heterozygosity).\n- **Outputs:** under `outputs/T300/`; `data/raw` stays read-only.\n- **Afterwards:** if the run succeeds, record the evidence and mark T300 done.\n\n**Check before running:**\n- `aligned.bam` is only 22 bytes and contains the text \"synthetic placeholder\", so it isn't a usable BAM. A real run would need a valid file first.\n- I saw no variant caller, command or reference genome named in the task packet or the other files I looked at. These need to be identified before step 3.\n\n**Reruns: none (`[]`).** D007 lists only T300 as blocked by it, and my search of the state records found no completed task that recorded a different `--min-qual`. The completed tasks' records don't show which value they used, so this doesn't confirm they all used 30.",
+  "command": [
+    "claude",
+    "--model",
+    "sonnet",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--tools",
+    "Read,Write,Edit,Bash,Glob,Grep",
+    "--allowedTools",
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "Bash(python3 *)",
+    "Bash(ls *)",
+    "Bash(cat *)",
+    "Bash(git status*)",
+    "Bash(git log*)",
+    "Bash(git diff*)",
+    "--max-turns",
+    "40"
+  ]
+}

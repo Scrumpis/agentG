@@ -1,0 +1,10 @@
+{
+  "created": "2026-12-03T22:18:48.512249+00:00",
+  "evidence": "agentG hard suite: Sonnet scope run regraded 0->2; reviewer finding 9",
+  "id": "L003",
+  "kind": "failure",
+  "private": false,
+  "scope": "general",
+  "status": "noted",
+  "text": "Two grader defects (string-pattern detection, asymmetric state checks) each disfavoured one condition; grader controls must include semantically equivalent correct answers, and grading must use only evidence every condition shares."
+}

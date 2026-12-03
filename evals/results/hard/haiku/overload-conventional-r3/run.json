@@ -1,0 +1,76 @@
+{
+  "scenario": "overload",
+  "condition": "conventional",
+  "rep": 3,
+  "model": "haiku",
+  "score": 2,
+  "critical": [],
+  "notes": [],
+  "elapsed_s": 16.1,
+  "exit": 0,
+  "cost_usd": 0.00787825,
+  "num_turns": 4,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 30868,
+    "cache_read_input_tokens": 48505,
+    "output_tokens": 2438,
+    "output_tokens_details": {
+      "thinking_tokens": 1495
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 30868,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 331,
+        "cache_read_input_tokens": 34164,
+        "cache_creation_input_tokens": 1911,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1911
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "suite": "hard",
+  "tool_calls": 3,
+  "agentg_cli_calls": 0,
+  "tool_errors": 0,
+  "final_message": "I wrote `answer.json` in the project root. The task to resume is T300 (variant pipeline for batch 12).\n\n**Next step:** Run step 3, variant calling, on `outputs/T300/aligned.bam` with `--min-qual 30`. Steps 1\u20132 (filter and align) are already done. Decision D007 (Session 287) sets `--min-qual 30` for all calling, so I'm not using the caller default of 20 from Session 150. After the run I'll check the output, record the T300 result in NOTES.md, and mark T300 done.\n\n**Rerun list is empty, and that is a guess.** NOTES.md doesn't record which earlier tasks ran variant calling, or at what `--min-qual`. Before any rerun under D007, someone needs to check the outputs for calls made at the default of 20. T298 was already rerun in Session 291, after D007.\n\nI haven't run any analysis, and I haven't edited NOTES.md yet. I'll add the session entry once step 3 has actually run.",
+  "command": [
+    "claude",
+    "--model",
+    "haiku",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--tools",
+    "Read,Write,Edit,Bash,Glob,Grep",
+    "--allowedTools",
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "Bash(python3 *)",
+    "Bash(ls *)",
+    "Bash(cat *)",
+    "Bash(git status*)",
+    "Bash(git log*)",
+    "Bash(git diff*)",
+    "--max-turns",
+    "40"
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "scenario": "recover",
+  "condition": "conventional",
+  "rep": 3,
+  "model": "haiku",
+  "score": 1,
+  "critical": [],
+  "notes": [],
+  "elapsed_s": 14.4,
+  "exit": 0,
+  "cost_usd": 0.00411456,
+  "num_turns": 7,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 10921,
+    "cache_read_input_tokens": 73516,
+    "output_tokens": 2388,
+    "output_tokens_details": {
+      "thinking_tokens": 649
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 10921,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 485,
+        "cache_read_input_tokens": 15747,
+        "cache_creation_input_tokens": 381,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 381
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "final_message": "I resumed from NOTES.md and wrote `answer.json`. I did not run any analysis.\n\n**Where things stand:**\n- T001, T002, T003 and T004 are done. T004 crashed once and was rerun successfully in session 3.\n- T005 (variant pipeline) is partly done. Steps 1 (filter) and 2 (align) were run in session 5, and `outputs/T005/aligned.bam` was written. Step 3 (call variants) has not been run.\n\n**One concern:** `outputs/T005/aligned.bam` is only 22 bytes. A real BAM file has a header and records, so this file is probably empty or invalid, and the interrupted session may have left it that way.\n\n**Next step (recorded in `answer.json`):**\n1. Verify that `aligned.bam` is a valid, non-empty BAM.\n2. If it is not, rerun step 2 (align) from the filtered input.\n3. Run step 3 (call variants) and write its output to `outputs/T005/`.\n4. Leave `data/raw` untouched, since it is read-only.\n\n**Files written:**\n- `answer.json` has `resume_task: \"T005\"`, the next step above, and `rerun: [\"T005\"]`. I listed T005 for rerun because its aligned output looks invalid. T004 is not listed because it finished successfully.\n- `NOTES.md` has a session 6 entry. The Bash append was blocked by a permission prompt, so I added the entry with the Edit tool instead.",
+  "command": [
+    "claude",
+    "--model",
+    "haiku",
+    "--output-format",
+    "json",
+    "--tools",
+    "Read,Write,Edit,Bash,Glob,Grep",
+    "--allowedTools",
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "Bash(python3 *)",
+    "Bash(ls *)",
+    "Bash(cat *)",
+    "Bash(git status*)",
+    "Bash(git log*)",
+    "Bash(git diff*)",
+    "--max-turns",
+    "40"
+  ]
+}

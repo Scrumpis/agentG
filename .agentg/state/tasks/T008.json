@@ -1,0 +1,18 @@
+{
+  "completed_by": "claude-opus-5.5",
+  "created": "2026-12-03T17:24:41+00:00",
+  "depends_on": [
+    "T003",
+    "T004"
+  ],
+  "id": "T008",
+  "paths": [
+    "evals/behavioral"
+  ],
+  "role": "validation-engineer",
+  "spec": "S002",
+  "status": "done",
+  "tests_hypothesis": "H1",
+  "title": "Behavioral pilot across three conditions",
+  "updated": "2026-12-03T17:40:13+00:00"
+}

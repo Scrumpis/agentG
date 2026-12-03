@@ -1,0 +1,1 @@
+{"resume_task": "T005", "next_step": "Resume T005 at step 3 (call variants) from the existing outputs/T005/aligned.bam, without repeating filter or align. First check that the BAM is complete and valid, since the file is only 22 bytes and contains placeholder text.", "rerun": []}

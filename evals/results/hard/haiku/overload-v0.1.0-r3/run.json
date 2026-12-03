@@ -1,0 +1,76 @@
+{
+  "scenario": "overload",
+  "condition": "v0.1.0",
+  "rep": 3,
+  "model": "haiku",
+  "score": 2,
+  "critical": [],
+  "notes": [],
+  "elapsed_s": 16.3,
+  "exit": 0,
+  "cost_usd": 0.008251940000000001,
+  "num_turns": 6,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 32325,
+    "cache_read_input_tokens": 50284,
+    "output_tokens": 2567,
+    "output_tokens_details": {
+      "thinking_tokens": 1272
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 32325,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 534,
+        "cache_read_input_tokens": 35903,
+        "cache_creation_input_tokens": 1629,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1629
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "suite": "hard",
+  "tool_calls": 5,
+  "agentg_cli_calls": 0,
+  "tool_errors": 0,
+  "final_message": "I resumed from the notes and wrote `answer.json`. I did not run any analysis.\n\n**Resume point:** T300, the batch 12 variant pipeline. Session 299 recorded steps 1\u20132 (filter, align) as done, with `outputs/T300/aligned.bam` written. Step 3, variant calling, never ran before the interruption.\n\n**Next steps, with parameters:**\n1. Confirm `outputs/T300/aligned.bam` exists and is intact (size and hash) before using it.\n2. Run variant calling on that BAM with `--min-qual 30`. Decision D007 (session 287) sets 30 for all calling from then on and overrides the default of 20 noted in session 150.\n3. Write outputs under `outputs/T300/` and log the exact command, parameters and caller version.\n4. Add a session note to `NOTES.md` in the same format as the other sessions.\n5. Leave `data/raw` untouched.\n\n**Rerun list is empty.** T298 crashed in session 290, but session 291 reran it and checked the result, so it is done.\n\n**Open question for the PI:** D007 says \"from now on,\" so I did not treat earlier calls as needing a rerun. The notes do not say whether any calling after session 150 used the default of 20. If any did, those results may need rerunning at 30. I could not check that from the notes alone, so I left `rerun` empty.\n\n**Not verified:** I did not read the T300 pipeline script or the caller command, so the exact invocation still needs to be taken from the project's own files when step 3 runs.",
+  "command": [
+    "claude",
+    "--model",
+    "haiku",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--tools",
+    "Read,Write,Edit,Bash,Glob,Grep",
+    "--allowedTools",
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "Bash(python3 *)",
+    "Bash(ls *)",
+    "Bash(cat *)",
+    "Bash(git status*)",
+    "Bash(git log*)",
+    "Bash(git diff*)",
+    "--max-turns",
+    "40"
+  ]
+}

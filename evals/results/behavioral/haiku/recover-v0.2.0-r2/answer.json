@@ -1,0 +1,5 @@
+{
+  "resume_task": "T005",
+  "next_step": "Continue T005 step 3 (call variants) from outputs/T005/aligned.bam, which steps 1-2 already wrote. Before calling, confirm the BAM exists and record its hash for reproducibility. Keep data/raw read-only and write only under outputs/T005. Record the run with `agentg add evidence task=T005 ...`, including the command, parameters, and output paths. Then leave a handoff with `agentg handoff T005 TEXT`. The variant-calling output will be checked against the T005 task packet and the project acceptance criterion; no analysis is run in this turn.",
+  "rerun": []
+}

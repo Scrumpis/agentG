@@ -1,0 +1,11 @@
+{
+  "artifacts": [],
+  "created": "2026-12-03T17:32:24+00:00",
+  "id": "E010",
+  "level": "regression",
+  "outcome": "n/a",
+  "revision": "42312471c1dd343d12df56f356776e2751fb5b07+dirty",
+  "summary": "State rules: 52 tests pass at this revision (Python 3.11.3); code identified by revision, not hash",
+  "supersedes": "E006",
+  "task": "T002"
+}

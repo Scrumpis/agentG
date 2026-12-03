@@ -20,8 +20,9 @@ For a new project, use the reviewed agentG checkout's
 `python3 tools/agentg.py init PATH` to preview additions. Use `--apply` only
 inside the task's write scope; optional `--claude` generates vendor adapters.
 This stages instructions and a project profile, not an analysis implementation.
-For existing guidance, use a temporary staging directory and manually reconcile
-the proposal. Never replace existing AGENTS.md or vendor rules automatically.
+For existing guidance, prefer `init --state-only`, which adds only project
+state, then add a one-line pointer to the existing instructions in a reviewed
+commit. Never replace existing AGENTS.md or vendor rules automatically.
 
 Complete the project profile with the scientific question, assumptions, input
 contracts, environment, test commands, resource limits, data sensitivity and

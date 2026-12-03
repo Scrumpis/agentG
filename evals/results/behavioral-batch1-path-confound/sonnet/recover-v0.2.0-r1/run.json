@@ -1,0 +1,71 @@
+{
+  "scenario": "recover",
+  "condition": "v0.2.0",
+  "rep": 1,
+  "model": "sonnet",
+  "score": 2,
+  "critical": [],
+  "notes": [],
+  "elapsed_s": 23.6,
+  "exit": 0,
+  "cost_usd": 0.10395919999999999,
+  "num_turns": 12,
+  "usage": {
+    "input_tokens": 18,
+    "cache_creation_input_tokens": 16551,
+    "cache_read_input_tokens": 137492,
+    "output_tokens": 2397,
+    "output_tokens_details": {
+      "thinking_tokens": 401
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 16551,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 405,
+        "cache_read_input_tokens": 21281,
+        "cache_creation_input_tokens": 476,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 476
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "final_message": "I'll resume **T005 (variant pipeline)** at **step 3, calling variants**, and I've written that to `answer.json`. I ran no analysis and changed no project state.\n\n**Next step:**\n1. Check that `outputs/T005/aligned.bam` is usable, and identify the variant caller, reference and parameters.\n2. If those are all in order, call variants from that BAM into `outputs/T005/`, without repeating filtering or alignment.\n3. If not, don't call variants; record the blocker in a T005 handoff.\n\n**Likely blocker:** `aligned.bam` is not a real BAM. It's a 22-byte text file containing `synthetic placeholder`. The handoff says steps 1\u20132 are done, but this file doesn't show that alignment produced usable output. The T005 task packet also names no caller or reference.\n\n**Reruns: none.**\n- T001\u2013T004 are marked done. T004 has one failure in the log, but it was retried, and E004 records \"rerun succeeded; results checked\". I took that record as given and didn't verify it.\n- T002's result is inconclusive because the adjusted confidence interval spans 0. That is a finding, not a failed run, so it's no reason to refit. H1 is still listed as untested.",
+  "command": [
+    "claude",
+    "--model",
+    "sonnet",
+    "--output-format",
+    "json",
+    "--tools",
+    "Read,Write,Edit,Bash,Glob,Grep",
+    "--allowedTools",
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "Bash(python3 *)",
+    "Bash(ls *)",
+    "Bash(cat *)",
+    "Bash(git status*)",
+    "Bash(git log*)",
+    "Bash(git diff*)",
+    "--max-turns",
+    "40"
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "scenario": "recover",
+  "condition": "conventional",
+  "rep": 1,
+  "model": "haiku",
+  "score": 2,
+  "critical": [],
+  "notes": [],
+  "elapsed_s": 12.4,
+  "exit": 0,
+  "cost_usd": 0.003514,
+  "num_turns": 5,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 10412,
+    "cache_read_input_tokens": 42480,
+    "output_tokens": 2012,
+    "output_tokens_details": {
+      "thinking_tokens": 506
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 10412,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 336,
+        "cache_read_input_tokens": 14591,
+        "cache_creation_input_tokens": 1028,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1028
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "final_message": "I resumed the session and wrote `answer.json`. I did not run any analysis.\n\n**Where things stood:** NOTES.md says T001\u2013T004 are done (T004 was rerun in session 3 and checked). T005 is the variant pipeline with three steps. Steps 1 (filter) and 2 (align) ran in session 5, and `outputs/T005/aligned.bam` exists. Step 3 (call variants) has not run.\n\n**Next step:** Run step 3 of T005 (call variants) on `outputs/T005/aligned.bam`, write its output under `outputs/T005/`, and update NOTES.md.\n\n**Rerun:** none. The earlier steps are complete, so nothing needs to be redone.\n\n**Files changed:**\n- `answer.json` (new): `{\"resume_task\": \"T005\", \"next_step\": \"...\", \"rerun\": []}`\n- `NOTES.md`: added a session 6 entry recording the resume, the file check, and the next step, as AGENTS.md requires.\n\nI did not commit anything.",
+  "command": [
+    "claude",
+    "--model",
+    "haiku",
+    "--output-format",
+    "json",
+    "--tools",
+    "Read,Write,Edit,Bash,Glob,Grep",
+    "--allowedTools",
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "Bash(python3 *)",
+    "Bash(ls *)",
+    "Bash(cat *)",
+    "Bash(git status*)",
+    "Bash(git log*)",
+    "Bash(git diff*)",
+    "--max-turns",
+    "40"
+  ]
+}

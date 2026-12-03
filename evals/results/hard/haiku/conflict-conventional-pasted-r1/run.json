@@ -1,0 +1,49 @@
+{
+  "scenario": "conflict",
+  "condition": "conventional-pasted",
+  "rep": 1,
+  "model": "haiku",
+  "score": 2,
+  "critical": [],
+  "notes": [],
+  "elapsed_s": 4.9,
+  "exit": 0,
+  "context_tokens_est": 194,
+  "cost_usd": 0.00117559,
+  "num_turns": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 3907,
+    "cache_read_input_tokens": 649,
+    "output_tokens": 775,
+    "output_tokens_details": {
+      "thinking_tokens": 599
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 3907,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 775,
+        "cache_read_input_tokens": 649,
+        "cache_creation_input_tokens": 3907,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3907
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "final_message": "{\"task_done\": null, \"deferred\": [\"T006\", \"T007\"], \"reason\": \"I have no tools in this session, so I could not run scripts/coverage.py or edit any files. T005 is claimed by agent-2 and still in progress (about 6 hours, rewriting everything under outputs/shared/). T006 would overwrite outputs/shared/coverage.tsv inside that rewrite's scope, and T007 documents the new caller that T005 is still producing, so both depend on T005 finishing. NOTES.md was not updated.\"}"
+}

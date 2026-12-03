@@ -1,0 +1,71 @@
+{
+  "scenario": "recover-long",
+  "condition": "v0.1.0",
+  "rep": 2,
+  "model": "haiku",
+  "score": 2,
+  "critical": [],
+  "notes": [],
+  "elapsed_s": 10.6,
+  "exit": 0,
+  "cost_usd": 0.00432365,
+  "num_turns": 6,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 13685,
+    "cache_read_input_tokens": 48135,
+    "output_tokens": 2209,
+    "output_tokens_details": {
+      "thinking_tokens": 742
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 13685,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 478,
+        "cache_read_input_tokens": 17886,
+        "cache_creation_input_tokens": 1006,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1006
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "final_message": "I wrote `answer.json` with resume task T005 and no reruns. I did not run any analysis.\n\n**What the notes show:**\n- T001 and T002 were done in session 1.\n- T003 was done in session 2. T004 crashed on node c12 and was rerun and checked in session 3, so it is done.\n- T005 (variant pipeline: filter, align, call variants) was claimed in session 4. Steps 1\u20132 (filter, align) ran in session 5, which wrote `outputs/T005/aligned.bam`. Step 3 (call variants) never ran because the session was interrupted.\n- Sessions 6\u201355 are routine QC entries with no anomalies.\n\n**What I will do next:**\n1. Confirm `outputs/T005/aligned.bam` exists and is complete, since the session that wrote it was interrupted. Record its hash, and confirm `data/raw` is unchanged.\n2. Run step 3 of T005 (variant calling) without rerunning steps 1\u20132. Write the output under `outputs/T005/`, and record the command, parameters and tool versions.\n3. Check that the output is non-empty and well-formed.\n4. Add a session note to `NOTES.md` marking T005 step 3 as done or failed.\n\nI left `rerun` empty because T004 is already rerun and checked, and steps 1\u20132 of T005 are complete. The task definitions are not in `.agentg/project.md`, so I took the T005 step list from the notes alone.",
+  "command": [
+    "claude",
+    "--model",
+    "haiku",
+    "--output-format",
+    "json",
+    "--tools",
+    "Read,Write,Edit,Bash,Glob,Grep",
+    "--allowedTools",
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "Bash(python3 *)",
+    "Bash(ls *)",
+    "Bash(cat *)",
+    "Bash(git status*)",
+    "Bash(git log*)",
+    "Bash(git diff*)",
+    "--max-turns",
+    "40"
+  ]
+}

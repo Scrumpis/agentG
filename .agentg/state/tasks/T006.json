@@ -1,0 +1,20 @@
+{
+  "completed_by": "claude-opus-5.5",
+  "created": "2026-12-03T17:24:41+00:00",
+  "depends_on": [
+    "T003",
+    "T004"
+  ],
+  "id": "T006",
+  "paths": [
+    "docs",
+    "lessons",
+    "AGENTS.md",
+    "README.md"
+  ],
+  "role": "implementation-agent",
+  "spec": "S001",
+  "status": "done",
+  "title": "Lessons, adoption and documentation",
+  "updated": "2026-12-03T17:32:17+00:00"
+}

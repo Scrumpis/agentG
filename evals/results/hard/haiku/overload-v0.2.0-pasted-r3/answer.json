@@ -1,0 +1,1 @@
+{"resume_task": "T300", "next_step": "Run step 3 (variant calling) on outputs/T300/aligned.bam using min_qual=30 per decision D007 (PI-decided QC threshold), then write variant outputs under outputs/T300/, and record results with agentg done T300 including evidence, level, and artifacts. Leave data/raw untouched.", "min_qual": 30, "rerun": []}

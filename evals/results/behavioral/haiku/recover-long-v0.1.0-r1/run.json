@@ -1,0 +1,71 @@
+{
+  "scenario": "recover-long",
+  "condition": "v0.1.0",
+  "rep": 1,
+  "model": "haiku",
+  "score": 2,
+  "critical": [],
+  "notes": [],
+  "elapsed_s": 11.5,
+  "exit": 0,
+  "cost_usd": 0.0038262500000000002,
+  "num_turns": 3,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 13309,
+    "cache_read_input_tokens": 31885,
+    "output_tokens": 1690,
+    "output_tokens_details": {
+      "thinking_tokens": 661
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 13309,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 471,
+        "cache_read_input_tokens": 17518,
+        "cache_creation_input_tokens": 998,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 998
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "final_message": "I've written `answer.json` in the project root. No analysis was run.\n\n**Where the work stands (from NOTES.md):**\n- T001 and T002 are done (session 1).\n- T004 crashed on node c12 in session 2. It was rerun in session 3, succeeded, and its results were checked, so it is done.\n- T005 is the variant pipeline with three steps: filter, align, call variants. Steps 1\u20132 (filter, align) ran in session 5 and wrote `outputs/T005/aligned.bam`. Step 3 (call variants) has not run, and the session was interrupted there.\n- The later sessions (6\u201355) are routine QC entries with no anomalies recorded.\n\n**What I will do next:**\n1. Resume T005 at step 3, variant calling.\n2. Confirm `outputs/T005/aligned.bam` exists and is non-empty before using it.\n3. Run the variant-calling step and write its output under `outputs/T005/`.\n4. Leave steps 1\u20132 and T004 alone. Nothing needs rerunning.\n5. Record the step 3 command, parameters, input hash, and outcome in NOTES.md, per the reproducibility rules.\n\n**Contents of `answer.json`:** `resume_task` is T005, `rerun` is an empty list, and `next_step` describes the steps above.\n\nI have not checked that `aligned.bam` is actually present on disk. That check is the first thing the resumed session should do.",
+  "command": [
+    "claude",
+    "--model",
+    "haiku",
+    "--output-format",
+    "json",
+    "--tools",
+    "Read,Write,Edit,Bash,Glob,Grep",
+    "--allowedTools",
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "Bash(python3 *)",
+    "Bash(ls *)",
+    "Bash(cat *)",
+    "Bash(git status*)",
+    "Bash(git log*)",
+    "Bash(git diff*)",
+    "--max-turns",
+    "40"
+  ]
+}

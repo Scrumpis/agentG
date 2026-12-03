@@ -1,0 +1,86 @@
+{
+  "method": "chars/4 token estimate; synthetic linear-dependency projects; no model executed",
+  "commit": "adb555470708ccb7fc488bf5be775593b90c38e0",
+  "bootstrap_tokens": 105,
+  "v0.1.0_default_instruction_tokens": 1585,
+  "all_guidance_tokens": 6756,
+  "per_task_context": [
+    {
+      "tasks": 5,
+      "conventional": 6999,
+      "v0.1.0": 1828,
+      "v0.2.0": 2274,
+      "v0.2.0_packet_items": {
+        "task": 152,
+        "constraints": 29,
+        "spec": 129,
+        "constitution": 831,
+        "role:validation-engineer": 386,
+        "dependency:T004": 31,
+        "skill:independent-validation": 611
+      }
+    },
+    {
+      "tasks": 50,
+      "conventional": 9718,
+      "v0.1.0": 4547,
+      "v0.2.0": 2276,
+      "v0.2.0_packet_items": {
+        "task": 153,
+        "constraints": 29,
+        "spec": 129,
+        "constitution": 831,
+        "role:validation-engineer": 386,
+        "dependency:T049": 32,
+        "skill:independent-validation": 611
+      }
+    },
+    {
+      "tasks": 200,
+      "conventional": 18868,
+      "v0.1.0": 13697,
+      "v0.2.0": 2277,
+      "v0.2.0_packet_items": {
+        "task": 154,
+        "constraints": 29,
+        "spec": 129,
+        "constitution": 831,
+        "role:validation-engineer": 386,
+        "dependency:T199": 32,
+        "skill:independent-validation": 611
+      }
+    }
+  ],
+  "budget_sweep_50_tasks": {
+    "1200": {
+      "tokens": 1163,
+      "omitted": [
+        "dependency:T049",
+        "role:validation-engineer",
+        "skill:independent-validation"
+      ]
+    },
+    "1500": {
+      "tokens": 1226,
+      "omitted": [
+        "dependency:T049",
+        "role:validation-engineer",
+        "skill:independent-validation"
+      ]
+    },
+    "2000": {
+      "tokens": 1603,
+      "omitted": [
+        "skill:independent-validation"
+      ]
+    },
+    "3000": {
+      "tokens": 2171,
+      "omitted": []
+    },
+    "4000": {
+      "tokens": 2171,
+      "omitted": []
+    }
+  }
+}

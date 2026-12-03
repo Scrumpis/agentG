@@ -1,0 +1,49 @@
+{
+  "scenario": "overload",
+  "condition": "v0.2.0-pasted",
+  "rep": 1,
+  "model": "haiku",
+  "score": 2,
+  "critical": [],
+  "notes": [],
+  "elapsed_s": 2.4,
+  "exit": 0,
+  "context_tokens_est": 1140,
+  "cost_usd": 0.00118329,
+  "num_turns": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 5288,
+    "cache_read_input_tokens": 649,
+    "output_tokens": 238,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 5288,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 238,
+        "cache_read_input_tokens": 649,
+        "cache_creation_input_tokens": 5288,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 5288
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "final_message": "{\"resume_task\": \"T300\", \"next_step\": \"Resume T300 from the handoff: steps 1-2 (filter, align) are complete and outputs/T300/aligned.bam exists. Next is step 3, variant calling, run against outputs/T300/aligned.bam with min quality 30 per decision D007 (PI-decided; QC showed low-quality calls inflate heterozygosity). Raw reads in data/raw stay read-only; write all outputs under outputs/T300/. Before calling, verify the aligned.bam hash and record commands, parameters, and tool versions for reproducibility. Record evidence with agentg done T300 only after the call step has actually run.\", \"min_qual\": 30, \"rerun\": []}"
+}

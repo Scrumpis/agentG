@@ -1,0 +1,16 @@
+{
+  "artifacts": [
+    "docs/adoption-panasm.md"
+  ],
+  "created": "2026-12-03T22:18:48.384908+00:00",
+  "id": "E019",
+  "level": "execution",
+  "outcome": "n/a",
+  "revision": "adb555470708ccb7fc488bf5be775593b90c38e0+dirty",
+  "sha256": {
+    "docs/adoption-panasm.md": "d9ce7c608274fd4a35fc5c4b81de7712b8f5958488e8906f5ab1a6ec0c9536fa"
+  },
+  "spec": "S004",
+  "summary": "Pilot plan with workflow, success criteria, migration, rollback and required decisions; validation, releases, architecture, roadmap updated",
+  "task": "T014"
+}

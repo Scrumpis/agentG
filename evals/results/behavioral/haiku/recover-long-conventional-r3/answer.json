@@ -1,0 +1,1 @@
+{"resume_task": "T005", "next_step": "Confirm outputs/T005/aligned.bam exists and is non-empty (steps 1-2 of the variant pipeline, filter and align, were completed in session 5). Then run step 3, variant calling, on aligned.bam and write its output under outputs/T005/. Log the result in NOTES.md. Do not modify data/raw.", "rerun": []}

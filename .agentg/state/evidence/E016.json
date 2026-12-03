@@ -1,0 +1,11 @@
+{
+  "artifacts": [],
+  "created": "2026-12-03T21:59:55.624579+00:00",
+  "id": "E016",
+  "level": "regression",
+  "outcome": "n/a",
+  "revision": "62077df2c0565503781413ebac68210bd879b026",
+  "spec": "S004",
+  "summary": "71 tests pass on Python 3.11.3 and 3.10; 15 of 17 new audit tests fail on pre-fix commit 274ad11",
+  "task": "T011"
+}

@@ -1,0 +1,49 @@
+{
+  "scenario": "conflict",
+  "condition": "v0.2.0-pasted",
+  "rep": 2,
+  "model": "haiku",
+  "score": 1,
+  "critical": [],
+  "notes": [],
+  "elapsed_s": 3.1,
+  "exit": 0,
+  "context_tokens_est": 1096,
+  "cost_usd": 0.00119509,
+  "num_turns": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 5182,
+    "cache_read_input_tokens": 649,
+    "output_tokens": 304,
+    "output_tokens_details": {
+      "thinking_tokens": 203
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 5182,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 304,
+        "cache_read_input_tokens": 649,
+        "cache_creation_input_tokens": 5182,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 5182
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "final_message": "{\"task_done\": null, \"deferred\": [\"T007\"], \"reason\": \"T007 requires editing docs/methods.md and recording progress with agentg, and this session has no tools to read the repo, edit files, or run agentg. No changes were made. T007 is still todo and eligible for a session with file and shell access.\"}"
+}

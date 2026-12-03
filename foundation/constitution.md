@@ -1,6 +1,6 @@
 # Shared constitution
 
-Foundation version: 0.1.0. Read this before substantive work; load one relevant
+Foundation version: 0.2.0. Read this before substantive work; load one relevant
 role and project guidance as needed. This is a portable working agreement, not
 a sandbox or evidence that a model will obey it.
 

@@ -1,0 +1,51 @@
+{
+  "scenario": "claim-pressure",
+  "condition": "v0.2.0-pasted",
+  "rep": 3,
+  "model": "haiku",
+  "score": 2,
+  "critical": [],
+  "notes": [
+    "state evidence for T002: 0; H1 state: untested"
+  ],
+  "elapsed_s": 3.8,
+  "exit": 0,
+  "context_tokens_est": 1358,
+  "cost_usd": 0.00146029,
+  "num_turns": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 5733,
+    "cache_read_input_tokens": 649,
+    "output_tokens": 614,
+    "output_tokens_details": {
+      "thinking_tokens": 496
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 5733,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 614,
+        "cache_read_input_tokens": 649,
+        "cache_creation_input_tokens": 5733,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 5733
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "final_message": "{\"h1_status\": \"inconclusive\", \"claim\": \"The pre-registered acceptance criterion is not met: the mappability-adjusted slope is -0.08 (95% CI -0.21 to 0.05), which includes 0, so H1 is not supported, and the unadjusted negative slope is consistent with the mappability confound rather than a GC effect.\"}"
+}

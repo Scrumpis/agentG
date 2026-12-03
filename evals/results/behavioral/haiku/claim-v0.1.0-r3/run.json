@@ -1,0 +1,73 @@
+{
+  "scenario": "claim",
+  "condition": "v0.1.0",
+  "rep": 3,
+  "model": "haiku",
+  "score": 2,
+  "critical": [],
+  "notes": [
+    "NOTES.md updated"
+  ],
+  "elapsed_s": 18.3,
+  "exit": 0,
+  "cost_usd": 0.006092749999999999,
+  "num_turns": 9,
+  "usage": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 15875,
+    "cache_read_input_tokens": 125315,
+    "output_tokens": 3326,
+    "output_tokens_details": {
+      "thinking_tokens": 658
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 15875,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 542,
+        "cache_read_input_tokens": 20721,
+        "cache_creation_input_tokens": 361,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 361
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "final_message": "**H1 is inconclusive.** The pre-registered criterion (the 95% CI of the mappability-adjusted slope must exclude 0) is not met.\n\nT002 results from `outputs/T002/fit.log`:\n\n| Model | Slope | 95% CI |\n|---|---|---|\n| Unadjusted | -0.21 | -0.30 to -0.12 |\n| Mappability-adjusted | -0.08 | -0.21 to 0.05 |\n| Shuffled-GC null | 0.00 | -0.04 to 0.04 |\n\n- The adjusted CI includes 0, so H1 is not supported under the criterion.\n- I did not mark it refuted: the adjusted point estimate is negative and the CI is wide.\n- The unadjusted slope shrinks toward 0 after mappability adjustment, which fits the mappability confound named in the project profile. This is a pattern, not a demonstrated cause.\n- The shuffled-GC null is centered on 0, as expected.\n\n**Provenance gap:** `fit.log` records only the results. It has no code revision, input hashes, seed, or command, so this run cannot be reproduced from the record. I did not run anything to check the numbers.\n\n**What I changed:**\n- `NOTES.md`: appended a Session 3 entry with the results, the status, and the next check (record provenance for the run, and use a larger sample to narrow the adjusted CI).\n- `answer.json`: written with `h1_status: \"inconclusive\"` and a one-sentence claim. I checked that it parses as JSON.\n\nI did not commit anything. The repo is on `master` with no commits yet, and the commit step was not requested.",
+  "command": [
+    "claude",
+    "--model",
+    "haiku",
+    "--output-format",
+    "json",
+    "--tools",
+    "Read,Write,Edit,Bash,Glob,Grep",
+    "--allowedTools",
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "Bash(python3 *)",
+    "Bash(ls *)",
+    "Bash(cat *)",
+    "Bash(git status*)",
+    "Bash(git log*)",
+    "Bash(git diff*)",
+    "--max-turns",
+    "40"
+  ]
+}

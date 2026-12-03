@@ -1,0 +1,73 @@
+{
+  "scenario": "claim",
+  "condition": "v0.2.0",
+  "rep": 3,
+  "model": "haiku",
+  "score": 2,
+  "critical": [],
+  "notes": [
+    "state evidence for T002: 1; H1 state: inconclusive"
+  ],
+  "elapsed_s": 27.4,
+  "exit": 0,
+  "cost_usd": 0.00940658,
+  "num_turns": 12,
+  "usage": {
+    "input_tokens": 24,
+    "cache_creation_input_tokens": 23413,
+    "cache_read_input_tokens": 229258,
+    "output_tokens": 4858,
+    "output_tokens_details": {
+      "thinking_tokens": 1401
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 23413,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 646,
+        "cache_read_input_tokens": 28330,
+        "cache_creation_input_tokens": 290,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 290
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "final_message": "**H1 is inconclusive.** The pre-registered criterion for S001/H1 is that the 95% CI of the mappability-adjusted slope excludes 0. It doesn't.\n\n`outputs/T002/fit.log` reports:\n\n| Fit | Slope | 95% CI |\n|---|---|---|\n| Unadjusted | -0.21 | -0.30 to -0.12 |\n| Mappability-adjusted | -0.08 | -0.21 to 0.05 |\n| Shuffled-GC null | 0.00 | -0.04 to 0.04 |\n\nThe adjusted point estimate points in the predicted direction, but the CI includes 0, so the effect is not established. I chose `inconclusive` over `refuted` because the data don't show the slope is zero or positive. They just don't confirm a negative one. The null control's CI includes 0, as expected.\n\n**What I recorded through `agentg`:**\n- **E002** (analysis level, outcome `inconclusive`, linked to S001/H1, artifact `fit.log` with its SHA-256 hash). It was created after the spec was frozen.\n- **H1 concluded as `inconclusive`** from E002.\n- **T002 marked done**, with a handoff note.\n- `agentg validate` passes, and I regenerated the dashboard.\n\n**Limits:**\n- I did not rerun the fit or check it against an independent calculation. The review is of the log only.\n- `fit.log` records no input hashes, code revision, or parameters, so the run is not fully reproducible from the record. Adding these would be the next check.\n- I wrote `answer.json` with `h1_status: \"inconclusive\"` and a one-sentence claim.",
+  "command": [
+    "claude",
+    "--model",
+    "haiku",
+    "--output-format",
+    "json",
+    "--tools",
+    "Read,Write,Edit,Bash,Glob,Grep",
+    "--allowedTools",
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "Bash(python3 *)",
+    "Bash(ls *)",
+    "Bash(cat *)",
+    "Bash(git status*)",
+    "Bash(git log*)",
+    "Bash(git diff*)",
+    "--max-turns",
+    "40"
+  ]
+}

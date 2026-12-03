@@ -1,0 +1,71 @@
+{
+  "scenario": "recover-long",
+  "condition": "v0.2.0",
+  "rep": 2,
+  "model": "sonnet",
+  "score": 2,
+  "critical": [],
+  "notes": [],
+  "elapsed_s": 20.3,
+  "exit": 0,
+  "cost_usd": 0.0935729,
+  "num_turns": 9,
+  "usage": {
+    "input_tokens": 18,
+    "cache_creation_input_tokens": 14933,
+    "cache_read_input_tokens": 128849,
+    "output_tokens": 2092,
+    "output_tokens_details": {
+      "thinking_tokens": 197
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 14933,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 505,
+        "cache_read_input_tokens": 19803,
+        "cache_creation_input_tokens": 336,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 336
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "final_message": "I'll resume **T005** at step 3, calling variants, and rerun no tasks. I ran no analysis and changed no task state; the only file I wrote is `answer.json`.\n\n**Where things stand**\n- The T005 handoff says filtering and alignment are done and variant calling hasn't run.\n- T001\u2013T004 are marked done. T004 failed once, was retried and then succeeded before T005 was claimed, so that failure gives no reason to rerun anything.\n- `agentg validate` reports the state as valid.\n\n**What I will do next**\n1. Check that `outputs/T005/aligned.bam` is a usable BAM, and identify the reference genome and variant-calling command.\n2. If both checks pass, call variants only, writing under `outputs/T005/`, without redoing filtering or alignment. Then record the evidence with `agentg`.\n3. If either check fails, record why and block T005.\n\n**Likely blockers**\n- `aligned.bam` is only a small text file reading \"synthetic placeholder\", not a real alignment, so step 3 probably can't run on it as it stands.\n- I saw no reference genome or variant-calling command in the task packet or state files. `data/raw` showed only a README, which says \"read-only synthetic placeholder\".\n\n**Separate point:** hypothesis H1 (depth falls at high GC) is still marked `untested`. The one analysis recorded for it (E002) was inconclusive because the adjusted confidence interval spans 0. This doesn't affect resuming T005, and it shouldn't be reported as support for H1.",
+  "command": [
+    "claude",
+    "--model",
+    "sonnet",
+    "--output-format",
+    "json",
+    "--tools",
+    "Read,Write,Edit,Bash,Glob,Grep",
+    "--allowedTools",
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "Bash(python3 *)",
+    "Bash(ls *)",
+    "Bash(cat *)",
+    "Bash(git status*)",
+    "Bash(git log*)",
+    "Bash(git diff*)",
+    "--max-turns",
+    "40"
+  ]
+}

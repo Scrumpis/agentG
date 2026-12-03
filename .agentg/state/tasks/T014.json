@@ -1,0 +1,17 @@
+{
+  "completed_by": "agent",
+  "created": "2026-12-03T21:59:17.098238+00:00",
+  "depends_on": [
+    "T012",
+    "T013"
+  ],
+  "id": "T014",
+  "paths": [
+    "docs"
+  ],
+  "role": "implementation-agent",
+  "spec": "S004",
+  "status": "done",
+  "title": "Pilot readiness docs",
+  "updated": "2026-12-03T22:18:48.443140+00:00"
+}

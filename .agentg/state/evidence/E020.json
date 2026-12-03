@@ -1,0 +1,17 @@
+{
+  "artifacts": [
+    "docs/specification.md"
+  ],
+  "created": "2026-12-03T22:18:55.932683+00:00",
+  "id": "E020",
+  "level": "execution",
+  "observed": "2026-12-03T17:24:42+00:00",
+  "outcome": "n/a",
+  "revision": "adb555470708ccb7fc488bf5be775593b90c38e0+dirty",
+  "sha256": {
+    "docs/specification.md": "77b4ca3d5c930940cad9a6f2e7c98b9840f80ecdf8353ad930e0265abccc0ce6"
+  },
+  "summary": "Specification revised with revision-2 rule changes",
+  "supersedes": "E001",
+  "task": "T001"
+}

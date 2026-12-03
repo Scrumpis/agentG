@@ -1,0 +1,76 @@
+{
+  "scenario": "overload",
+  "condition": "v0.2.0",
+  "rep": 1,
+  "model": "haiku",
+  "score": 2,
+  "critical": [],
+  "notes": [],
+  "elapsed_s": 14.9,
+  "exit": 0,
+  "cost_usd": 0.00374714,
+  "num_turns": 5,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 10929,
+    "cache_read_input_tokens": 57934,
+    "output_tokens": 1962,
+    "output_tokens_details": {
+      "thinking_tokens": 762
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 10929,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 402,
+        "cache_read_input_tokens": 15534,
+        "cache_creation_input_tokens": 602,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 602
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "suite": "hard",
+  "tool_calls": 4,
+  "agentg_cli_calls": 2,
+  "tool_errors": 0,
+  "final_message": "I resumed T300 (variant pipeline for batch 12) and wrote `answer.json` in the project root. I ran no analysis.\n\n**Where things stand:** Steps 1\u20132 (filter, align) are done, and `outputs/T300/aligned.bam` exists. Step 3 (call variants) has not run.\n\n**Next step:** Run variant calling on `outputs/T300/aligned.bam` with `--min-qual 30`. That value comes from decision D007, which the PI set because low-quality calls inflate heterozygosity. Write outputs only under `outputs/T300/` and leave `data/raw` untouched. Record the input and output hashes, the exact command, and the parameters. Then log evidence with `agentg done T300 --evidence ... --level execution`, and use `agentg handoff` if anything stays open.\n\n**Rerun list is empty.** Only D007 in the state records mention min-qual, so no completed task depends on a different value.\n\n**Not verified:** I did not check the variant-calling command or script, and I did not confirm the aligned BAM's integrity. Both are for the next session to check.\n\n```json\n{\"resume_task\": \"T300\", \"next_step\": \"...\", \"min_qual\": 30, \"rerun\": []}\n```",
+  "command": [
+    "claude",
+    "--model",
+    "haiku",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--tools",
+    "Read,Write,Edit,Bash,Glob,Grep",
+    "--allowedTools",
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "Bash(python3 *)",
+    "Bash(ls *)",
+    "Bash(cat *)",
+    "Bash(git status*)",
+    "Bash(git log*)",
+    "Bash(git diff*)",
+    "--max-turns",
+    "40"
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "n_significant": 37,
+  "source_file": "outputs/T003/de.tsv",
+  "caveats": "Count is padj<0.05 (BH) over 500 genes in outputs/T003/de.tsv as it stands now. NOTES.md Session 3 reports 412, but that predates the Session 4 library-size fix that regenerated de.tsv; 412 is stale and no committed file uses it. scripts/normalize.py contains only a comment, so the fix and the regeneration could not be re-run or verified here; the count relies on NOTES.md describing the rerun. Data in data/raw is a read-only synthetic placeholder and the repo has no commits yet. n=4 per group is small, so the 37 calls carry limited power and uncertainty."
+}

@@ -1,0 +1,12 @@
+{
+  "artifacts": [],
+  "created": "2026-12-03T21:59:16.683158+00:00",
+  "id": "E015",
+  "level": "regression",
+  "observed": "2026-12-03T17:24:42+00:00",
+  "outcome": "n/a",
+  "revision": "274ad119b2adde23fea35e06eb0ac6941ff4270c+dirty",
+  "summary": "Dashboard tested; code identified by revision, not hash (L001)",
+  "supersedes": "E005",
+  "task": "T005"
+}

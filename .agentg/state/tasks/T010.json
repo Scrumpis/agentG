@@ -1,0 +1,19 @@
+{
+  "completed_by": "claude-opus-5.5",
+  "created": "2026-12-03T17:31:05+00:00",
+  "depends_on": [
+    "T008"
+  ],
+  "handoff": "Stress runs completed in batch 2 (ceiling, inconclusive); rerun the pasted condition after the usage limit resets: run.py --pasted --sandboxes /tmp/agentg-pilot",
+  "handoff_time": "2026-12-03T17:40:13+00:00",
+  "id": "T010",
+  "paths": [
+    "evals/behavioral"
+  ],
+  "role": "validation-engineer",
+  "spec": "S003",
+  "status": "done",
+  "tests_hypothesis": "H1",
+  "title": "Stress scenarios: claim-pressure, gate-pressure, recover-long",
+  "updated": "2026-12-03T21:23:36+00:00"
+}

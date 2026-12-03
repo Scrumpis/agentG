@@ -1,0 +1,17 @@
+{
+  "artifacts": [
+    "evals/results/context.json"
+  ],
+  "created": "2026-12-03T22:18:56.059246+00:00",
+  "id": "E021",
+  "level": "execution",
+  "observed": "2026-12-03T17:26:10+00:00",
+  "outcome": "n/a",
+  "revision": "adb555470708ccb7fc488bf5be775593b90c38e0+dirty",
+  "sha256": {
+    "evals/results/context.json": "2b3bd16b07e09351d1ba700ffd59f081597a177cd1a498429f1f3dd4d3fbd7be"
+  },
+  "summary": "Context remeasured at adb5554: bootstrap 105; packet 2,274-2,277 at 5/50/200 tasks; conventional 6,999-18,868; 0.1.0+notes 1,828-13,697",
+  "supersedes": "E008",
+  "task": "T007"
+}

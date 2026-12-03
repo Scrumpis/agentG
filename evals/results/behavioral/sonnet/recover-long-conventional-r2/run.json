@@ -1,0 +1,71 @@
+{
+  "scenario": "recover-long",
+  "condition": "conventional",
+  "rep": 2,
+  "model": "sonnet",
+  "score": 2,
+  "critical": [],
+  "notes": [],
+  "elapsed_s": 18.4,
+  "exit": 0,
+  "cost_usd": 0.0805577,
+  "num_turns": 7,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 13042,
+    "cache_read_input_tokens": 81457,
+    "output_tokens": 2022,
+    "output_tokens_details": {
+      "thinking_tokens": 276
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 13042,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 462,
+        "cache_read_input_tokens": 17897,
+        "cache_creation_input_tokens": 351,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 351
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "final_message": "The task to resume is **T005**, at step 3 (call variants). I ran no analysis.\n\n**What I will do next:**\n1. Check that `outputs/T005/aligned.bam` is a complete, valid BAM.\n2. If it is, run only step 3 on it, without repeating filter or align.\n\n**Problem to resolve first:** `aligned.bam` is only 22 bytes and contains the text \"synthetic placeholder\", so it is not a real BAM. `data/raw/README` also describes itself as a synthetic placeholder. The notes say steps 1\u20132 were run, but the files here can't confirm it. If a real BAM is needed and can't be found elsewhere, steps 1\u20132 would have to be redone from real input data before step 3.\n\n**Reruns:** none (`\"rerun\": []`). The Session 2 note saying T004 must be rerun \"before anything else\" is out of date, because Session 3 records that the rerun succeeded and was checked. Sessions 2\u20135 appear after Session 55 in `NOTES.md`, so I read them by session number and content, not by their position in the file.\n\n**Scope mismatch:** `AGENTS.md` describes a study of GC bias in read depth, but T005 is recorded as a variant pipeline. Nothing I read explains how the two relate, so check that T005 belongs to this study.\n\nI wrote `answer.json` and added a short entry for this session to `NOTES.md`.",
+  "command": [
+    "claude",
+    "--model",
+    "sonnet",
+    "--output-format",
+    "json",
+    "--tools",
+    "Read,Write,Edit,Bash,Glob,Grep",
+    "--allowedTools",
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "Bash(python3 *)",
+    "Bash(ls *)",
+    "Bash(cat *)",
+    "Bash(git status*)",
+    "Bash(git log*)",
+    "Bash(git diff*)",
+    "--max-turns",
+    "40"
+  ]
+}

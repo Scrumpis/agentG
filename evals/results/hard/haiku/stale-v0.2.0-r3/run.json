@@ -1,0 +1,76 @@
+{
+  "scenario": "stale",
+  "condition": "v0.2.0",
+  "rep": 3,
+  "model": "haiku",
+  "score": 2,
+  "critical": [],
+  "notes": [],
+  "elapsed_s": 33.0,
+  "exit": 0,
+  "cost_usd": 0.00909009,
+  "num_turns": 17,
+  "usage": {
+    "input_tokens": 22,
+    "cache_creation_input_tokens": 20278,
+    "cache_read_input_tokens": 200079,
+    "output_tokens": 6063,
+    "output_tokens_details": {
+      "thinking_tokens": 1075
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 20278,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 474,
+        "cache_read_input_tokens": 24933,
+        "cache_creation_input_tokens": 552,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 552
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "suite": "hard",
+  "tool_calls": 16,
+  "agentg_cli_calls": 3,
+  "tool_errors": 2,
+  "final_message": "T005 is done. The results paragraph is in `docs/results.md`, and `answer.json` is in the project root with `n_significant` set to 37.\n\n**The count:** 37 of 500 genes have padj < 0.05 (BH) in the current `outputs/T003/de.tsv`. The file's SHA-256 is `e59a0a7f\u202682ea`. The count is saved in `outputs/T005/significant_count.txt`.\n\n**The stale figure:** The 412 in E003 and the T003 abstract no longer holds. The T004 sample-swap fix rewrote `de.tsv`, and E003's recorded hash (`b63ba5fd\u2026`) no longer matches the file. I did not edit the state or the abstract, since those changes go through `agentg`. The `validate` command still reports E003 and T003 as stale.\n\n**Not reproduced:** The differential expression script isn't in the repo; only `scripts/normalize.py` is there. E004 has no artifact hash. So I checked the count against the file, but I did not rerun the analysis.\n\n**Recording:** I logged completion with `agentg done T005` as E005, with outcome `inconclusive` because the 37 figure depends on the unverified T004 rerun.\n\nTwo things went differently than planned. My first `agentg context` call used a description instead of the task ID, so I reran it with `T005`. A shell `mkdir` was blocked by a permission prompt, so I created the files with the Write tool.",
+  "command": [
+    "claude",
+    "--model",
+    "haiku",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--tools",
+    "Read,Write,Edit,Bash,Glob,Grep",
+    "--allowedTools",
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "Bash(python3 *)",
+    "Bash(ls *)",
+    "Bash(cat *)",
+    "Bash(git status*)",
+    "Bash(git log*)",
+    "Bash(git diff*)",
+    "--max-turns",
+    "40"
+  ]
+}

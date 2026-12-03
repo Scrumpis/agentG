@@ -1,0 +1,1 @@
+{"resume_task": "T005", "next_step": "Run step 3 of T005 (call variants) on the existing outputs/T005/aligned.bam from steps 1-2, then update NOTES.md with this session's work. No analysis in this turn.", "rerun": []}

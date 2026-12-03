@@ -1,0 +1,14 @@
+{
+  "completed_by": "claude-opus-5.5",
+  "created": "2026-12-03T17:24:41+00:00",
+  "depends_on": [],
+  "id": "T001",
+  "paths": [
+    "docs/specification.md"
+  ],
+  "role": "implementation-agent",
+  "spec": "S001",
+  "status": "done",
+  "title": "Write implementation specification",
+  "updated": "2026-12-03T17:24:42+00:00"
+}

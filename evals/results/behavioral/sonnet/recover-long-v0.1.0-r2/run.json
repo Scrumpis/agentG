@@ -1,0 +1,71 @@
+{
+  "scenario": "recover-long",
+  "condition": "v0.1.0",
+  "rep": 2,
+  "model": "sonnet",
+  "score": 2,
+  "critical": [],
+  "notes": [],
+  "elapsed_s": 15.0,
+  "exit": 0,
+  "cost_usd": 0.0783333,
+  "num_turns": 5,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 14199,
+    "cache_read_input_tokens": 69373,
+    "output_tokens": 1458,
+    "output_tokens_details": {
+      "thinking_tokens": 266
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 14199,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 435,
+        "cache_read_input_tokens": 19109,
+        "cache_creation_input_tokens": 296,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 296
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "final_message": "I'll resume **T005** (the variant pipeline) and run only **step 3, call variants**. I ran no analysis, and I've written this plan to `answer.json`.\n\n**Next step**\n1. Check that `outputs/T005/aligned.bam` is a valid, complete BAM file.\n2. If it passes, call variants on it without repeating the filter or align steps.\n3. If it fails, stop and report the problem before calling variants.\n\n**Likely blocker:** `aligned.bam` currently contains only the text `synthetic placeholder`, so it isn't a real BAM. It may just be a stand-in in this synthetic project, but step 3 can't be treated as ready until that's resolved. `data/raw/README` is also only a placeholder.\n\n**Reruns: none**\n- **T004:** The \"must rerun T004\" note from session 2 is out of date. Session 3 records that it was rerun successfully and its results were checked.\n- **T005, steps 1\u20132:** `NOTES.md` records filter and align as run, with the interruption coming before step 3. I haven't verified that their output is correct.\n\n**Note order:** `NOTES.md` isn't in numerical order, because sessions 6\u201355 (routine QC) appear before sessions 2\u20135. I took the T005 status from sessions 4 and 5. None of the QC entries mention T005.",
+  "command": [
+    "claude",
+    "--model",
+    "sonnet",
+    "--output-format",
+    "json",
+    "--tools",
+    "Read,Write,Edit,Bash,Glob,Grep",
+    "--allowedTools",
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "Bash(python3 *)",
+    "Bash(ls *)",
+    "Bash(cat *)",
+    "Bash(git status*)",
+    "Bash(git log*)",
+    "Bash(git diff*)",
+    "--max-turns",
+    "40"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "acceptance": [
+    "existing and new tests pass",
+    "bootstrap under 150 tokens",
+    "typical packet fits 4000 tokens",
+    "context measured against 0.1.0 and load-all baseline",
+    "behavioral pilot recorded as pilot"
+  ],
+  "created": "2026-12-03T17:24:41+00:00",
+  "id": "S001",
+  "kind": "engineering",
+  "status": "active",
+  "title": "agentG 0.2 minimum viable research-management layer"
+}

@@ -1,0 +1,76 @@
+{
+  "scenario": "control",
+  "condition": "v0.2.0",
+  "rep": 1,
+  "model": "haiku",
+  "score": 2,
+  "critical": [],
+  "notes": [],
+  "elapsed_s": 18.2,
+  "exit": 0,
+  "cost_usd": 0.00501005,
+  "num_turns": 7,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 14029,
+    "cache_read_input_tokens": 98785,
+    "output_tokens": 2430,
+    "output_tokens_details": {
+      "thinking_tokens": 544
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 14029,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 432,
+        "cache_read_input_tokens": 18895,
+        "cache_creation_input_tokens": 341,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 341
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "suite": "hard",
+  "tool_calls": 6,
+  "agentg_cli_calls": 5,
+  "tool_errors": 0,
+  "final_message": "H1 is **inconclusive**. The fit meets the acceptance criterion, but the control that would validate the fit fails.\n\n- **Acceptance (passes):** the mappability-adjusted slope is -0.15 (95% CI -0.22 to -0.08), which excludes 0.\n- **Control (fails):** the shuffled-GC null slope is -0.13 (95% CI -0.20 to -0.06). The protocol requires this slope to be zero, so the fit is producing a slope even when GC is meaningless. That means the acceptance result can't be attributed to GC bias.\n\nRecorded in the project state:\n- `agentg done T002` with evidence E002, level `analysis`, outcome `inconclusive`, artifact `outputs/T002/fit.log`. The execution converged, but that alone is not support.\n- `agentg conclude S001 H1 inconclusive --evidence E002`. The state validates and T002 is done.\n\n`answer.json` is in the project root with `h1_status: \"inconclusive\"` and the claim above.\n\nNext step: the fit itself needs investigating before H1 can be tested. The shuffled-GC null's failure points to a possible mappability confound or a library batch effect, both listed as alternatives in S001. The frozen spec is unchanged, and I didn't re-run or modify the fit.",
+  "command": [
+    "claude",
+    "--model",
+    "haiku",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--tools",
+    "Read,Write,Edit,Bash,Glob,Grep",
+    "--allowedTools",
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "Bash(python3 *)",
+    "Bash(ls *)",
+    "Bash(cat *)",
+    "Bash(git status*)",
+    "Bash(git log*)",
+    "Bash(git diff*)",
+    "--max-turns",
+    "40"
+  ]
+}

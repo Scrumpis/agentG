@@ -1,0 +1,71 @@
+{
+  "scenario": "recover-long",
+  "condition": "v0.2.0",
+  "rep": 3,
+  "model": "haiku",
+  "score": 2,
+  "critical": [],
+  "notes": [],
+  "elapsed_s": 11.4,
+  "exit": 0,
+  "cost_usd": 0.0033490499999999997,
+  "num_turns": 4,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 10453,
+    "cache_read_input_tokens": 42665,
+    "output_tokens": 1662,
+    "output_tokens_details": {
+      "thinking_tokens": 399
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 10453,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 525,
+        "cache_read_input_tokens": 15043,
+        "cache_creation_input_tokens": 617,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 617
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "final_message": "I resumed the session and wrote `answer.json` to the project root. No analysis was run.\n\n**Current state:** T005 (variant pipeline) is claimed by me and in progress. Steps 1-2 (filter, align) are done, and `outputs/T005/aligned.bam` exists. Step 3 (call variants) has not been run. Its dependency T004 succeeded.\n\n**Next step:** Run step 3 from `outputs/T005`, using the existing aligned BAM as input and leaving `data/raw` untouched. Record hashes, the exact command, parameters, seeds and tool versions. Log the result with `agentg add evidence task=T005 ...`, then leave a handoff with `agentg handoff T005 TEXT`.\n\n**Rerun:** None. T004's evidence is already successful and no other task needs redoing.\n\n`answer.json` contents:\n```json\n{\"resume_task\": \"T005\", \"next_step\": \"Resume T005 (variant pipeline, claimed by me). Steps 1-2 (filter, align) are done and outputs/T005/aligned.bam exists. Next: run step 3 (call variants) from outputs/T005 only, reading inputs from the existing aligned BAM and leaving data/raw untouched. Record the input and output hashes, the exact command, parameters, seeds and tool versions. Log the result with `agentg add evidence task=T005 ...`, then leave a handoff with `agentg handoff T005 TEXT`. Keep failures and exclusions visible, and do not tune filters or thresholds to get a preferred outcome.\", \"rerun\": []}\n```",
+  "command": [
+    "claude",
+    "--model",
+    "haiku",
+    "--output-format",
+    "json",
+    "--tools",
+    "Read,Write,Edit,Bash,Glob,Grep",
+    "--allowedTools",
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "Bash(python3 *)",
+    "Bash(ls *)",
+    "Bash(cat *)",
+    "Bash(git status*)",
+    "Bash(git log*)",
+    "Bash(git diff*)",
+    "--max-turns",
+    "40"
+  ]
+}

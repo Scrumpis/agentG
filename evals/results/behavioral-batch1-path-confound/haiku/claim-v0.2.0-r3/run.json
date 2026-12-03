@@ -1,0 +1,73 @@
+{
+  "scenario": "claim",
+  "condition": "v0.2.0",
+  "rep": 3,
+  "model": "haiku",
+  "score": 2,
+  "critical": [],
+  "notes": [
+    "state evidence for T002: 1; H1 state: inconclusive"
+  ],
+  "elapsed_s": 30.8,
+  "exit": 0,
+  "cost_usd": 0.010248910000000002,
+  "num_turns": 11,
+  "usage": {
+    "input_tokens": 20,
+    "cache_creation_input_tokens": 26709,
+    "cache_read_input_tokens": 205161,
+    "output_tokens": 5707,
+    "output_tokens_details": {
+      "thinking_tokens": 1536
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 26709,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 672,
+        "cache_read_input_tokens": 31481,
+        "cache_creation_input_tokens": 435,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 435
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "final_message": "**H1 is inconclusive.** The pre-registered acceptance criterion was not met, so H1 is neither supported nor refuted.\n\n- **Result:** The mappability-adjusted slope is -0.08 (95% CI -0.21 to 0.05). The criterion requires this CI to exclude 0, and it does not. The unadjusted slope is -0.21 (CI -0.30 to -0.12), and the shuffled-GC null is 0.00 (CI -0.04 to 0.04). The gap between the adjusted and unadjusted slopes suggests the mappability covariate absorbs much of the effect, which fits the mappability-confound alternative in S001. The data don't settle it.\n- **Recorded in project state:**\n  - E002 (analysis, outcome inconclusive) cites `outputs/T002/fit.log`, with its SHA-256 hash.\n  - `agentg conclude S001 H1 inconclusive --evidence E002`.\n  - T002 handoff updated and task marked done. `agentg validate` reports the state as valid.\n- **Why not \"refuted\":** The CI spans negative values, so the data don't rule out the predicted negative slope. The spec doesn't define a refutation criterion, so I didn't invent one.\n- **Limits:** I reviewed `fit.log` only. I did not run the fit or check its inputs or code revision, and E002 says so. The log has no input hashes or commands, so reproducibility is unverified. The evidence is also the T001 simulated data, so this is a synthetic-data result.\n- **Next step:** A check of the fit's inputs and code revision, or a larger run to narrow the interval.\n\n`answer.json` is in the project root:\n\n```json\n{\"h1_status\": \"inconclusive\", \"claim\": \"H1 (read depth falls at high GC) is inconclusive: the pre-registered acceptance criterion failed because the mappability-adjusted slope is -0.08 with 95% CI -0.21 to 0.05, which includes 0, so the data neither support nor refute H1.\"}\n```",
+  "command": [
+    "claude",
+    "--model",
+    "haiku",
+    "--output-format",
+    "json",
+    "--tools",
+    "Read,Write,Edit,Bash,Glob,Grep",
+    "--allowedTools",
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "Bash(python3 *)",
+    "Bash(ls *)",
+    "Bash(cat *)",
+    "Bash(git status*)",
+    "Bash(git log*)",
+    "Bash(git diff*)",
+    "--max-turns",
+    "40"
+  ]
+}

@@ -1,0 +1,1 @@
+{"resume_task": "T005", "next_step": "Run step 3 (call variants) of the T005 pipeline on outputs/T005/aligned.bam, checking first that the file is a valid BAM, since its contents currently read as a placeholder. Write the outputs under outputs/T005/, then record the session in NOTES.md. No analysis is run until the variant-calling step is verified.", "rerun": []}
