@@ -11,21 +11,26 @@ and adaptive genomics workflows. The [original README](docs/vision-original.md)
 is preserved verbatim. The immediate foundation supports that longer-term work;
 it does not yet orchestrate genomics analyses or select parameters automatically.
 
-## Try the initial foundation
+## Use it
 
 Python 3.9+ and Git are sufficient; no model API or network is required.
 
 ```sh
-python3 tools/agentg.py check
-python3 -m unittest discover -s tests -v
-python3 tools/agentg.py init /tmp/my-research-project --claude
+alias agentg='python3 /path/to/agentG/tools/agentg.py'
+agentg init ~/my-project --state-only           # preview; add --apply to create
+agentg --root ~/my-project add task title="Align reads" paths=outputs/align
+agentg --root ~/my-project next
+agentg --root ~/my-project context T001         # bounded packet for any agent or local model
+agentg --root ~/my-project dashboard            # static HTML from project state
 ```
 
-The last command previews additions without writing files. Add `--apply` to
-stage into a fresh, authorized directory, then complete `.agentg/project.md`.
-Existing instruction files cause refusal; stage elsewhere for manual adoption.
-See [architecture and adoption](docs/architecture.md) for bundle contents and
-`verify`, and the [genomics example](examples/new-genomics-project.md).
+Project state is one JSON file per specification, task, evidence item,
+decision and lesson. Software, not prompts, decides task eligibility, decision
+gates, write-path ownership and whether evidence can support a hypothesis
+(successful execution never can). Packets have a token budget and never cut
+binding constraints. See [architecture and workflow](docs/architecture.md),
+the [0.2 specification](docs/specification.md) and
+[releases and migration](docs/releases.md).
 
 ## What to read
 
@@ -34,9 +39,11 @@ See [architecture and adoption](docs/architecture.md) for bundle contents and
   [independent validation](skills/independent-validation/SKILL.md) skills.
 - [Project-owned skill catalog](catalog/README.md), retaining authoritative sources.
 - [Research audit](docs/research-audit.md), including applicability and licenses.
-- [Behavioral evaluations](evals/README.md) and [actual validation](docs/validation.md).
-- [Versioned lessons](docs/lessons.md) and [roadmap](docs/roadmap.md).
+- [Evaluations](evals/README.md) and [actual validation results](docs/validation.md).
+- [Versioned lessons](docs/lessons.md), [roadmap](docs/roadmap.md) and
+  [PanAsm pilot plan](docs/adoption-panasm.md).
 
-Candidate version 0.1.0 is under active development. File and test checks do not
-prove agent behavior or scientific validity. agentG's license and maintainer
-approval remain open decisions; no upstream material is silently relicensed.
+Candidate version 0.2.0 is under active development. Tests and a small
+behavioral pilot do not prove agent behavior or scientific validity in
+general. agentG's license and maintainer approval remain open decisions; no
+upstream material is silently relicensed.

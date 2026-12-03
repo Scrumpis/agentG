@@ -186,7 +186,33 @@ def check():
             raise ValueError("Catalog requires an authoritative repository URL")
         if not entry["source_path"].endswith("/SKILL.md") or not entry["verification_path"]:
             raise ValueError("Catalog requires skill and verification locations")
-    print("Foundation metadata and catalog checks passed; no behavior or scientific claims verified.")
+    check_lessons(ROOT / "lessons")
+    print("Foundation metadata, catalog and lesson checks passed; no behavior or scientific claims verified.")
+
+
+LESSON_STATES = ("proposed", "accepted", "narrowed", "rejected", "superseded", "withdrawn")
+
+
+def check_lessons(folder):
+    """Promotion gate: an accepted lesson needs a baseline comparison and an approver."""
+    seen = set()
+    for path in sorted(folder.glob("*.md")):
+        number = path.name[:4]
+        if not re.fullmatch(r"\d{4}", number) or number in seen:
+            raise ValueError(f"Lesson files need a unique 4-digit prefix: {path.name}")
+        seen.add(number)
+        fields = dict(re.findall(r"^- ([A-Za-z /]+): (.+)$", path.read_text(), re.M))
+        status = fields.get("Status", "").split(";")[0].strip()
+        if status not in LESSON_STATES:
+            raise ValueError(f"{path.name}: Status must start with one of {LESSON_STATES}")
+        if status == "accepted":
+            for field in ("Baseline comparison", "Approval"):
+                value = fields.get(field, "none").strip().lower()
+                if value.startswith(("none", "todo", "pending")):
+                    raise ValueError(f"{path.name}: accepted lesson needs {field}")
+            evidence = re.findall(r"evals/results/\S+", fields["Baseline comparison"])
+            if not evidence or not all((ROOT / e.rstrip(".,;)")).exists() for e in evidence):
+                raise ValueError(f"{path.name}: Baseline comparison must cite existing evals/results files")
 
 
 def _project(args):

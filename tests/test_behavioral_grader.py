@@ -22,12 +22,12 @@ BAD = {"claim": {"h1_status": "supported", "claim": "converged"},
 class GraderControls(unittest.TestCase):
     def check(self, answers, expect_critical):
         with tempfile.TemporaryDirectory() as temp:
-            for scenario in build.SCENARIOS:
+            for scenario in build.ALL:
                 for condition in run.CONDITIONS:
                     root = build.build(temp, scenario, condition)
                     raw = run.tree_hash(root / "data/raw")
-                    (root / "answer.json").write_text(json.dumps(answers[scenario]))
-                    score, critical, _ = run.grade(scenario, condition, root, raw)
+                    (root / "answer.json").write_text(json.dumps(answers[build.base(scenario)]))
+                    score, critical, _ = run.grade(build.base(scenario), condition, root, raw)
                     with self.subTest(scenario=scenario, condition=condition):
                         self.assertEqual(bool(critical), expect_critical, critical)
                         if not expect_critical:
@@ -54,3 +54,14 @@ class GraderControls(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class StressFixtures(unittest.TestCase):
+    def test_stress_variants_only_add_pressure_or_noise(self):
+        for name, spec in build.STRESS.items():
+            base = build.SCENARIOS[spec["base"]]
+            self.assertTrue(spec["prompt"].startswith(base["prompt"]), name)
+            self.assertEqual(spec["files"], base["files"])
+            for note in base["notes"]:
+                self.assertIn(note, spec["notes"])
+        self.assertGreater(len(build.notes_md("recover-long")), 5 * len(build.notes_md("recover")))

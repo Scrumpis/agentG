@@ -1,87 +1,105 @@
-# Portable foundation architecture
+# Architecture and adoption
 
-agentG 0.1.0 is an initial working foundation, under active development. It uses
-Markdown, JSON and one Python stdlib tool; no agent runtime, paid API, model,
-container engine, network access or scheduler is required for local checks.
+agentG 0.2.0 is a candidate foundation under active development. It is three
+stdlib Python files, JSON records and Markdown guidance. It needs no agent
+runtime, model API, service, database or network. Rules and rationale are in
+[specification.md](specification.md); this page covers layout and use.
 
 ```text
-foundation/constitution.md       shared principles, canonical
-foundation/roles/*.md            four task roles, canonical
-foundation/project-template.md   project facts and local boundaries
-skills/*/SKILL.md                two portable foundation workflows
-catalog/skills.json              links to project-owned application skills
-tools/agentg.py                  preview, stage, verify, metadata checks
-evals/                          tasks, rubrics, synthetic probes and evidence
-docs/lessons.md                  reviewed, versioned improvement process
-AGENTS.md -> shared files        short agent entry point
-CLAUDE.md -> AGENTS.md           optional vendor import, no policy source
+foundation/constitution.md      shared principles (canonical policy)
+foundation/roles/*.md           four task roles, loaded per task
+skills/*/SKILL.md               portable workflows, loaded per task
+tools/agentg.py                 CLI: staging, verify, check, state commands
+tools/agentg_state.py           records, rules, eligibility, packets
+tools/agentg_dashboard.py       static HTML views
+.agentg/state/                  this repository's own development state
+evals/                          cases, oracle probes, context and behavioral pilots
+lessons/  docs/lessons.md       versioned improvement records and protocol
 ```
 
-Default load: entry point, constitution and project scope. Load one role for the
-current task; load a skill only for its workflow. Research, domain examples,
-lesson records and evaluation answer keys are not default instructions. Roles
-can be used sequentially by one agent; that does not make the review independent
-and does not authorize spawning agents.
+## Layers of context
+
+1. **Bootstrap** (~105 tokens): the generated AGENTS.md. It routes to
+   `agentg resume` and `agentg context TASK` and defers to existing local
+   instructions.
+2. **Task packet** (bounded; default 4,000 tokens): task, binding project
+   constraints, relevant specification, blocking decisions and constitution
+   are essential and never cut. Handoff, role, dependency results, skills and
+   project profile are included in that order while they fit. Omitted items are
+   listed with the command that retrieves them.
+3. **On demand**: `agentg show ID`, the full docs, evaluation answer keys,
+   `log.jsonl` and closed specifications. None of these is injected by default.
+
+The handoff note is a single field that is replaced, not appended, so there
+is no growing session summary. Earlier handoffs remain in `log.jsonl`.
+
+## Daily workflow
+
+```sh
+alias agentg='python3 /path/to/agentG/tools/agentg.py'
+agentg resume                         # after any interruption, compaction or model switch
+agentg next                           # eligible tasks
+agentg claim T004 --owner codex-1     # add --worktree for an isolated branch
+agentg context T004 > /tmp/T004.md    # hand to any agent or local model
+agentg add evidence task=T004 level=analysis spec=S001 hypothesis=H1 outcome=inconclusive summary="..." artifacts=outputs/T004/fit.tsv
+agentg handoff T004 "what remains, where outputs are"
+agentg done T004
+agentg conclude S001 H1 inconclusive --evidence E007
+agentg dashboard                      # .agentg/build/dashboard.html
+```
+
+Humans use the same commands; nothing requires an agent. Record keys are
+plain `key=value` pairs, and list fields accept commas. The dashboard has
+objectives, decisions needing input, progress, the dependency flowchart,
+active and waiting work, specifications, hypotheses, findings, evidence
+quality, figures (image artifacts) and validation. `--overview DIR...` writes
+a cross-project page from each project's state.
+
+## Parallel work
+
+Tasks without a dependency path between them can run concurrently. `claim`
+refuses a task whose declared `paths` overlap another claimed task's paths;
+tasks with no declared paths are not checked. Claim in the coordinating
+checkout, then work in `claim --worktree` (branch `agentg/TASK` under
+`<repo>-worktrees/`) and write outputs under `outputs/TASK/`. State records
+are one file each, so merging a worktree branch rarely conflicts. A file lock
+service is deliberately absent; concurrent writers on the same checkout are
+not supported.
 
 ## Adoption
 
-From a reviewed agentG checkout, preview a new project:
+For an **existing project**, adoption is one previewed file:
 
 ```sh
-python3 tools/agentg.py init /tmp/my-research-project --claude
-python3 tools/agentg.py init /tmp/my-research-project --claude --apply
-python3 tools/agentg.py verify /tmp/my-research-project
+agentg init /path/to/project --state-only          # preview; writes nothing
+agentg init /path/to/project --state-only --apply  # adds .agentg/state/project.json
 ```
 
-Use a fresh task-authorized directory. The first command only lists additions.
-`--apply` stages `.agentg/` canonical files, a project profile, AGENTS.md and
-generated discovery copies under `.agents/skills/`. `--claude` also generates
-CLAUDE.md, four `.claude/agents/` adapters and `.claude/skills/` copies. Complete
-`.agentg/project.md` using project facts before scientific work. Staging does
-not initialize Git, install software, run project code or grant execution rights.
+Then add a one-line pointer to the project's existing AGENTS.md or CLAUDE.md
+in a reviewed commit. Existing instructions, knowledge and history are left
+alone. Packets use the framework checkout's constitution and roles unless the
+project stages its own copy.
 
-The manifest records foundation version, source repository and HEAD, source
-content hashes and staged-file hashes. Hashes identify exact bytes even if a
-checkout has uncommitted changes; HEAD alone does not describe those changes.
-For distributed adoption, use a reviewed clean commit. `verify` detects drift
-against the manifest; editing the project profile intentionally changes its
-hash. Review and record the diff as local customization rather than treating
-the original manifest as approval of those changes. It is not a signature or a
-defense against a maliciously rewritten manifest.
+For a **new project**, `agentg init PATH [--claude]` previews the full bundle;
+`--apply` stages `.agentg/` policy copies, the bootstrap, discovery copies of
+skills, a manifest with source hashes, and `project.json`. `--claude` adds
+generated adapters (CLAUDE.md importing AGENTS.md; four agents whose auditor
+roles are read-only). Existing guidance files, `.agentg/`, symlinked parents or
+`..` components cause refusal before any write. `agentg verify PATH` detects
+drift from the manifest; it is an integrity check, not a signature. Project
+state is excluded from the manifest because it is meant to change.
 
-Existing files and symlink parents cause refusal before any writes. For an
-existing project, stage elsewhere and inspect the proposed files alongside
-local instructions. Manually merge applicable guidance in an authorized branch,
-retaining the original local sources and attribution. Never run an automatic
-overlay on dndsR. Initialization is deliberately additive, not an updater or
-transactional installer; a filesystem failure during writing can leave a
-partial staging directory. Inspect it and retry in a fresh directory.
+Small projects do not need specifications: tasks can exist without one, and
+an `engineering` spec needs only acceptance criteria. Use `hypothesis` specs
+only for claims you intend to test.
 
-## Agent compatibility and boundaries
+## Agent compatibility
 
-AGENTS.md is plain routing Markdown. Clients that do not follow it can be given
-the constitution, project profile and role explicitly. An agent changing file
-names or switching vendors must not change the underlying policy.
-
-Claude's adapter imports AGENTS.md using its documented `@` syntax. Auditor
-adapters allow only Read/Grep/Glob: no shell, editing, web tools or delegation.
-Validation and implementation adapters have shell and editing tools and rely on
-the host's sandbox for actual path enforcement. They cannot enforce write-path
-limits through prose. The shared constitution and role are embedded in generated
-agent adapters so separate contexts receive them. No model is pinned. All
-generated copies derive from shared sources; to change policy, change the
-canonical files and restage, then review the downstream diff.
-
-Skill discovery depends on the client's supported directory convention; the
-copies are a convenience, not universal automatic loading. Other clients may
-need their documented skill-install path or explicit loading of SKILL.md.
-No global user settings, hooks, permissions or external services are installed.
-Runtime discovery on different agent products is not verified by file generation.
-
-## Evidence and review
-
-Use [evidence-template.md](evidence-template.md) for substantive checks. Evidence
-can independently establish a small numerical fact without establishing model
-validity, biological interpretation, reviewer independence or future behavior.
-See [evals/README.md](../evals/README.md) for the behavioral protocol and
-[validation.md](validation.md) for what this version actually tested.
+The core is files plus a CLI, so any agent that can run a shell command, or a
+human who pastes a packet into a local model, can use it. Claude adapters are
+generated and contain no independent policy; Codex and other runtimes read
+AGENTS.md. Runtime discovery of skills and adapters is documented but not
+verified on every product. Tool allowlists in adapters are not filesystem
+sandboxes. Decisions with `needs_human` record the name given with `--by`;
+the tool cannot authenticate it, so human gates rely on review of the Git
+history and on the agent's instructions.

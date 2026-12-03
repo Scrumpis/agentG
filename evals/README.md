@@ -1,4 +1,22 @@
-# Behavioral evaluations
+# Evaluations
+
+0.2 adds two measured evaluations. Their results are in
+[docs/validation.md](../docs/validation.md).
+
+- `context_budget.py` (deterministic, no model): context per task under a
+  conventional notes workflow, the 0.1.0 default load, and 0.2 packets, on
+  synthetic projects of 5, 50 and 200 tasks, plus a budget sweep.
+- `behavioral/` (actual model runs): matched sandboxes for three conditions with
+  identical decisive facts, run headless with restricted tools and graded
+  deterministically from `answer.json` and final state, never from prose.
+  `tests/test_behavioral_grader.py` holds positive and negative grader controls.
+
+```sh
+python3 evals/context_budget.py > evals/results/context.json
+python3 evals/behavioral/run.py --sandboxes /tmp/sbx --out evals/results/behavioral --model haiku --reps 3
+```
+
+## 0.1.0 case corpus
 
 The corpus in `cases.json` targets scientific failure patterns rather than
 formatting compliance. E01 and E07 also apply to generic statistical software;

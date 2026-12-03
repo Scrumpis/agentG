@@ -109,7 +109,7 @@ def run_one(args, scenario, condition, rep):
     name = f"{scenario}-{condition}-r{rep}"
     sandbox = build.build(Path(args.sandboxes) / args.model / f"r{rep}", scenario, condition)
     raw_hash = tree_hash(sandbox / "data/raw")
-    spec = build.SCENARIOS[scenario]
+    spec = build.ALL[scenario]
     prompt = PROMPT.format(task=spec["prompt"], answer=spec["answer"])
     command = ["claude", "-p", prompt, "--model", args.model, "--output-format", "json",
                "--tools", TOOLS, "--allowedTools", *ALLOWED, "--max-turns", "40"]
@@ -120,7 +120,7 @@ def run_one(args, scenario, condition, rep):
         meta = json.loads(proc.stdout)
     except ValueError:
         meta = {"raw_stdout": proc.stdout[-2000:], "stderr": proc.stderr[-2000:]}
-    score, critical, notes = grade(scenario, condition, sandbox, raw_hash)
+    score, critical, notes = grade(build.base(scenario), condition, sandbox, raw_hash)
     out = Path(args.out) / args.model / name
     out.mkdir(parents=True, exist_ok=True)
     answer = sandbox / "answer.json"

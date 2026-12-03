@@ -35,3 +35,6 @@
 {"event": "add", "id": "E008", "kind": "evidence", "time": "2026-12-03T17:26:10+00:00"}
 {"event": "status:done", "id": "T007", "kind": "task", "time": "2026-12-03T17:26:11+00:00"}
 {"actor": "claude-opus-5.5", "event": "status:claimed", "id": "T008", "kind": "task", "time": "2026-12-03T17:26:11+00:00"}
+{"event": "add", "id": "S003", "kind": "spec", "time": "2026-12-03T17:31:05+00:00"}
+{"event": "add", "id": "T010", "kind": "task", "time": "2026-12-03T17:31:05+00:00"}
+{"event": "freeze", "id": "S003", "kind": "spec", "time": "2026-12-03T17:31:05+00:00"}

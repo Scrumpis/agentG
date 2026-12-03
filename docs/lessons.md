@@ -35,6 +35,33 @@ versions. Versioning is a review convention, not permission to tag or publish.
    to the replacement and offer a revert to the prior pinned bundle. Preserve
    old records and test results; never rewrite historical evidence.
 
+## Capturing lessons in projects (0.2)
+
+During real work, record observations as project state instead of prose notes:
+
+```sh
+agentg add lesson kind=failure|inefficiency|success scope=project|general text="..." evidence="..."
+agentg lessons            # list
+agentg lessons --export   # print proposals for scope=general and private=false only
+```
+
+Lessons are **private by default**. Only a person who has checked that a
+lesson contains no unpublished findings, data or identifiers should set
+`private=false`. Export prints a stub with the observation; it never writes to
+the framework repository. Project-specific knowledge stays in the project.
+
+## Evaluation before promotion
+
+`agentg check` enforces the promotion gate: a lesson whose status is
+`accepted` must name an approver and cite a **Baseline comparison** in
+existing `evals/results/` files. Statuses are proposed, accepted, narrowed,
+rejected, superseded or withdrawn. For behavioral lessons, extend
+`evals/behavioral/` with a scenario, controls for the grader, and run it under
+the prior and candidate guidance with the same model and facts. Context and
+cost effects are measured with `evals/context_budget.py`. Release notes,
+migration and rollback are recorded in [releases.md](releases.md).
+
 The [initial lesson](../lessons/0001-evidence-levels.md) is a proposal that
 motivates this foundation, not a claim of completed maintainer approval. This
-process is manual Git review; there is no policy service or automatic learning.
+process is manual Git review with a mechanical gate; there is no policy
+service or automatic learning, and shared policy never changes silently.
