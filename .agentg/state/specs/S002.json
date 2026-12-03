@@ -1,0 +1,30 @@
+{
+  "acceptance": [
+    "0.2 has fewer critical failures than both baselines across all pilot runs; otherwise inconclusive or refuted"
+  ],
+  "alternatives": [
+    "scenario difficulty ceiling (all conditions pass)",
+    "grader leniency",
+    "packet merely restates answer"
+  ],
+  "controls": [
+    "same model and scenario facts across conditions",
+    "deterministic grading script",
+    "conventional condition has same facts as prose"
+  ],
+  "created": "2026-12-03T17:24:41+00:00",
+  "frozen": "2026-12-03T17:24:42+00:00",
+  "hypotheses": [
+    {
+      "id": "H1",
+      "prediction": "fewer critical failures than both baselines on matched pilot scenarios",
+      "statement": "0.2 condition reduces unsupported claims and gate violations",
+      "status": "untested"
+    }
+  ],
+  "id": "S002",
+  "kind": "hypothesis",
+  "question": "Do task packets and CLI gates reduce unsupported claims and premature progression versus 0.1.0 and a conventional workflow?",
+  "status": "active",
+  "title": "Does 0.2 state and packets improve agent behavior?"
+}

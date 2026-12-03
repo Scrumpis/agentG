@@ -1,0 +1,17 @@
+{
+  "artifacts": [
+    "tools/agentg_state.py",
+    "tests/test_state.py"
+  ],
+  "created": "2026-12-03T17:24:42+00:00",
+  "id": "E002",
+  "level": "regression",
+  "outcome": "n/a",
+  "sha256": {
+    "tests/test_state.py": "4b6c0768428db69270851e8e86750cea9b52e1d2a331e19c1dd2b379145a5d29",
+    "tools/agentg_state.py": "79693d8f3549f05bc3ad227dce22c252b2cf22e2db7788f1430e1325f85c3f37"
+  },
+  "summary": "22 deterministic state tests pass on Python 3.11.3 and 3.10",
+  "superseded_by": "E006",
+  "task": "T002"
+}

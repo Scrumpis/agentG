@@ -1,0 +1,10 @@
+{
+  "created": "2026-12-03T17:25:58+00:00",
+  "evidence": "agentG 0.2 dogfooding: validate flagged E002/E003 after code edits",
+  "id": "L001",
+  "kind": "inefficiency",
+  "private": false,
+  "scope": "general",
+  "status": "noted",
+  "text": "Hashing evolving source files as evidence artifacts made evidence stale on every edit; hash outputs, record the Git revision for code, and supersede rather than edit evidence."
+}

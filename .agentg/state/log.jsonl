@@ -1,0 +1,33 @@
+{"event": "add", "id": "S001", "kind": "spec", "time": "2026-12-03T17:24:41+00:00"}
+{"event": "add", "id": "S002", "kind": "spec", "time": "2026-12-03T17:24:41+00:00"}
+{"event": "add", "id": "T001", "kind": "task", "time": "2026-12-03T17:24:41+00:00"}
+{"event": "add", "id": "T002", "kind": "task", "time": "2026-12-03T17:24:41+00:00"}
+{"event": "add", "id": "T003", "kind": "task", "time": "2026-12-03T17:24:41+00:00"}
+{"event": "add", "id": "T004", "kind": "task", "time": "2026-12-03T17:24:41+00:00"}
+{"event": "add", "id": "T005", "kind": "task", "time": "2026-12-03T17:24:41+00:00"}
+{"event": "add", "id": "T006", "kind": "task", "time": "2026-12-03T17:24:41+00:00"}
+{"event": "add", "id": "T007", "kind": "task", "time": "2026-12-03T17:24:41+00:00"}
+{"event": "add", "id": "T008", "kind": "task", "time": "2026-12-03T17:24:41+00:00"}
+{"event": "add", "id": "T009", "kind": "task", "time": "2026-12-03T17:24:41+00:00"}
+{"event": "add", "id": "D001", "kind": "decision", "time": "2026-12-03T17:24:41+00:00"}
+{"actor": "claude-opus-5.5", "event": "status:claimed", "id": "T001", "kind": "task", "time": "2026-12-03T17:24:41+00:00"}
+{"event": "add", "id": "E001", "kind": "evidence", "time": "2026-12-03T17:24:42+00:00"}
+{"event": "add", "id": "E002", "kind": "evidence", "time": "2026-12-03T17:24:42+00:00"}
+{"event": "add", "id": "E003", "kind": "evidence", "time": "2026-12-03T17:24:42+00:00"}
+{"event": "add", "id": "E004", "kind": "evidence", "time": "2026-12-03T17:24:42+00:00"}
+{"event": "add", "id": "E005", "kind": "evidence", "time": "2026-12-03T17:24:42+00:00"}
+{"event": "status:done", "id": "T001", "kind": "task", "time": "2026-12-03T17:24:42+00:00"}
+{"event": "freeze", "id": "S002", "kind": "spec", "time": "2026-12-03T17:24:42+00:00"}
+{"actor": "claude-opus-5.5", "event": "status:claimed", "id": "T002", "kind": "task", "time": "2026-12-03T17:24:46+00:00"}
+{"event": "status:done", "id": "T002", "kind": "task", "time": "2026-12-03T17:24:46+00:00"}
+{"actor": "claude-opus-5.5", "event": "status:claimed", "id": "T003", "kind": "task", "time": "2026-12-03T17:24:46+00:00"}
+{"event": "status:done", "id": "T003", "kind": "task", "time": "2026-12-03T17:24:46+00:00"}
+{"actor": "claude-opus-5.5", "event": "status:claimed", "id": "T004", "kind": "task", "time": "2026-12-03T17:24:46+00:00"}
+{"event": "status:done", "id": "T004", "kind": "task", "time": "2026-12-03T17:24:46+00:00"}
+{"actor": "claude-opus-5.5", "event": "status:claimed", "id": "T005", "kind": "task", "time": "2026-12-03T17:24:46+00:00"}
+{"event": "status:done", "id": "T005", "kind": "task", "time": "2026-12-03T17:24:47+00:00"}
+{"event": "add", "id": "E006", "kind": "evidence", "time": "2026-12-03T17:25:51+00:00"}
+{"event": "superseded", "id": "E002", "kind": "evidence", "time": "2026-12-03T17:25:51+00:00"}
+{"event": "add", "id": "E007", "kind": "evidence", "time": "2026-12-03T17:25:51+00:00"}
+{"event": "superseded", "id": "E003", "kind": "evidence", "time": "2026-12-03T17:25:51+00:00"}
+{"event": "add", "id": "L001", "kind": "lesson", "time": "2026-12-03T17:25:58+00:00"}

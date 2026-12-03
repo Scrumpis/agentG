@@ -1,0 +1,560 @@
+"""Authoritative project state, deterministic rules and context packets.
+
+Python 3.9+, standard library only. One JSON file per record under
+.agentg/state/; generated views (status, packets, dashboards) are never stored
+as sources of truth.
+"""
+
+import datetime
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+
+FRAMEWORK = Path(__file__).resolve().parents[1]
+KINDS = {"spec": "specs", "task": "tasks", "evidence": "evidence",
+         "decision": "decisions", "lesson": "lessons"}
+PREFIX = {"spec": "S", "task": "T", "evidence": "E", "decision": "D", "lesson": "L"}
+SPEC_KINDS = ("hypothesis", "exploratory", "engineering")
+TASK_STATES = ("todo", "claimed", "done", "failed", "blocked", "cancelled")
+TRANSITIONS = {  # from -> allowed targets; enforced, not advisory
+    "todo": {"claimed", "blocked", "cancelled"},
+    "claimed": {"done", "failed", "todo", "blocked", "cancelled"},
+    "blocked": {"todo", "cancelled"},
+    "failed": {"todo", "cancelled"},
+    "done": set(), "cancelled": set(),
+}
+LEVELS = ("execution", "regression", "analysis", "independent")
+SUPPORTING_LEVELS = ("analysis", "independent")
+OUTCOMES = ("supports", "refutes", "inconclusive", "n/a")
+HYPOTHESIS_STATES = ("untested", "supported", "refuted", "inconclusive")
+LIST_FIELDS = {"depends_on", "paths", "skills", "options", "blocks", "artifacts",
+               "alternatives", "controls", "acceptance", "constraints"}
+DEFAULT_BUDGET = 4000
+CHARS_PER_TOKEN = 4.0
+
+
+class StateError(ValueError):
+    pass
+
+
+def now():
+    return datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0).isoformat()
+
+
+def tokens(text, ratio=CHARS_PER_TOKEN):
+    """Approximate token count; reported as an estimate everywhere."""
+    return int(len(text) / ratio + 0.999)
+
+
+def git_revision(root):
+    """HEAD plus a dirty marker, or None outside Git; recorded on evidence."""
+    try:
+        head = subprocess.run(["git", "-C", str(root), "rev-parse", "HEAD"], capture_output=True,
+                              text=True, check=True).stdout.strip()
+        dirty = subprocess.run(["git", "-C", str(root), "status", "--porcelain", "--untracked-files=no"],
+                               capture_output=True, text=True, check=True).stdout.strip()
+        return head + ("+dirty" if dirty else "")
+    except (OSError, subprocess.CalledProcessError):
+        return None
+
+
+def find_root(start="."):
+    path = Path(start).absolute()
+    for candidate in (path, *path.parents):
+        if (candidate / ".agentg/state/project.json").is_file():
+            return candidate
+    raise StateError("No .agentg/state/project.json here or above; run `agentg init --state-only`")
+
+
+class Project:
+    """Loads and writes state records; every mutation is logged."""
+
+    def __init__(self, root):
+        self.root = Path(root)
+        self.state = self.root / ".agentg/state"
+        self.meta = json.loads((self.state / "project.json").read_text())
+        self.records = {kind: {} for kind in KINDS}
+        for kind, folder in KINDS.items():
+            directory = self.state / folder
+            if directory.is_dir():
+                for path in sorted(directory.glob("*.json")):
+                    record = json.loads(path.read_text())
+                    if record.get("id") != path.stem:
+                        raise StateError(f"{path}: id does not match filename")
+                    self.records[kind][path.stem] = record
+
+    # -- persistence -------------------------------------------------------
+    def _write(self, path, data):
+        path.parent.mkdir(parents=True, exist_ok=True)
+        temporary = path.with_suffix(".tmp")
+        temporary.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n")
+        os.replace(temporary, path)  # atomic on POSIX; no partial records
+
+    def save(self, kind, record, event, actor=None):
+        self._write(self.state / KINDS[kind] / f"{record['id']}.json", record)
+        self.records[kind][record["id"]] = record
+        entry = {"time": now(), "event": event, "kind": kind, "id": record["id"]}
+        if actor:
+            entry["actor"] = actor
+        with (self.state / "log.jsonl").open("a") as handle:
+            handle.write(json.dumps(entry, sort_keys=True) + "\n")
+
+    def get(self, kind, ident):
+        try:
+            return self.records[kind][ident]
+        except KeyError:
+            raise StateError(f"Unknown {kind}: {ident}") from None
+
+    def next_id(self, kind):
+        numbers = [int(i[1:]) for i in self.records[kind] if re.fullmatch(r"[A-Z]\d+", i)]
+        return f"{PREFIX[kind]}{max(numbers, default=0) + 1:03d}"
+
+    # -- creation ----------------------------------------------------------
+    def add(self, kind, fields, actor=None):
+        if kind not in KINDS:
+            raise StateError(f"Kind must be one of {', '.join(KINDS)}")
+        record = {key: value for key, value in fields.items() if value not in (None, "")}
+        for key in LIST_FIELDS & set(record):
+            if isinstance(record[key], str):
+                record[key] = [v.strip() for v in record[key].split(",") if v.strip()]
+        record.setdefault("id", self.next_id(kind))
+        if record["id"] in self.records[kind]:
+            raise StateError(f"{record['id']} already exists")
+        record["created"] = now()
+        defaults = {
+            "spec": {"status": "active", "kind": "engineering"},
+            "task": {"status": "todo", "depends_on": [], "paths": []},
+            "decision": {"status": "pending", "needs_human": True, "blocks": []},
+            "lesson": {"scope": "project", "private": True, "status": "noted"},
+            "evidence": {"outcome": "n/a", "artifacts": []},
+        }[kind]
+        for key, value in defaults.items():
+            record.setdefault(key, value)
+        for flag in ("needs_human", "private"):
+            if isinstance(record.get(flag), str):
+                record[flag] = record[flag].lower() in ("1", "true", "yes")
+        if kind == "spec" and "hypotheses" in record and isinstance(record["hypotheses"], str):
+            # "H1: statement => prediction; H2: ..." keeps the CLI one-line friendly
+            hypotheses = []
+            for index, part in enumerate(p for p in record["hypotheses"].split(";") if p.strip()):
+                label, _, rest = part.partition(":") if ":" in part else (f"H{index + 1}", "", part)
+                statement, _, prediction = rest.partition("=>")
+                hypotheses.append({"id": label.strip(), "statement": statement.strip(),
+                                   "prediction": prediction.strip(), "status": "untested"})
+            record["hypotheses"] = hypotheses
+        if kind == "evidence":
+            self._hash_artifacts(record)
+            record.setdefault("revision", git_revision(self.root))
+            old = self.records["evidence"].get(record.get("supersedes", ""))
+            if record.get("supersedes") and not old:
+                raise StateError(f"unknown evidence {record['supersedes']}")
+            if record.get("hypothesis") and record.get("spec"):
+                spec = self.get("spec", record["spec"])
+                record["after_freeze"] = bool(spec.get("frozen"))
+        problems = self.record_problems(kind, record)
+        if problems:
+            raise StateError("; ".join(problems))
+        self.save(kind, record, "add", actor)
+        if kind == "evidence" and record.get("supersedes"):
+            old["superseded_by"] = record["id"]  # history kept; only the link is added
+            self.save("evidence", old, "superseded", actor)
+        return record
+
+    def _hash_artifacts(self, record):
+        hashes = {}
+        for name in record.get("artifacts", []):
+            path = self.root / name
+            if path.is_file():
+                hashes[name] = hashlib.sha256(path.read_bytes()).hexdigest()
+        if hashes:
+            record["sha256"] = hashes
+
+    # -- rules ---------------------------------------------------------------
+    def record_problems(self, kind, r):
+        p = []
+        if kind == "spec":
+            if r["kind"] not in SPEC_KINDS:
+                p.append(f"{r['id']}: kind must be one of {SPEC_KINDS}")
+            if not r.get("title"):
+                p.append(f"{r['id']}: title required")
+            if r["kind"] == "hypothesis":
+                for field in ("question", "hypotheses", "alternatives", "controls", "acceptance"):
+                    if not r.get(field):
+                        p.append(f"{r['id']}: hypothesis spec requires {field}")
+                for h in r.get("hypotheses", []):
+                    if not h.get("prediction"):
+                        p.append(f"{r['id']}/{h.get('id')}: hypothesis requires a prediction")
+                    if h.get("status", "untested") not in HYPOTHESIS_STATES:
+                        p.append(f"{r['id']}/{h.get('id')}: invalid status")
+            if r["kind"] == "exploratory":
+                for field in ("question", "stopping_rule"):
+                    if not r.get(field):
+                        p.append(f"{r['id']}: exploratory spec requires {field}")
+            if r["kind"] == "engineering" and not r.get("acceptance"):
+                p.append(f"{r['id']}: engineering spec requires acceptance criteria")
+        elif kind == "task":
+            if not r.get("title"):
+                p.append(f"{r['id']}: title required")
+            if r["status"] not in TASK_STATES:
+                p.append(f"{r['id']}: invalid status {r['status']}")
+            for ref, k in [(d, "task") for d in r.get("depends_on", [])] + \
+                          ([(r["spec"], "spec")] if r.get("spec") else []):
+                if ref not in self.records[k] and ref != r["id"]:
+                    p.append(f"{r['id']}: unknown {k} {ref}")
+            if r["id"] in r.get("depends_on", []):
+                p.append(f"{r['id']}: depends on itself")
+            if r["status"] == "claimed" and not r.get("owner"):
+                p.append(f"{r['id']}: claimed without owner")
+        elif kind == "evidence":
+            if r.get("level") not in LEVELS:
+                p.append(f"{r['id']}: level must be one of {LEVELS}")
+            if r.get("outcome") not in OUTCOMES:
+                p.append(f"{r['id']}: outcome must be one of {OUTCOMES}")
+            if not r.get("summary"):
+                p.append(f"{r['id']}: summary required")
+            if r.get("task") and r["task"] not in self.records["task"]:
+                p.append(f"{r['id']}: unknown task {r['task']}")
+            if r.get("hypothesis"):
+                spec = self.records["spec"].get(r.get("spec", ""))
+                if not spec or r["hypothesis"] not in {h["id"] for h in spec.get("hypotheses", [])}:
+                    p.append(f"{r['id']}: hypothesis needs a spec that defines it")
+                if r["outcome"] in ("supports", "refutes") and r.get("level") not in SUPPORTING_LEVELS:
+                    p.append(f"{r['id']}: {r.get('level')} evidence cannot {r['outcome'][:-1]} a "
+                             "hypothesis; successful execution is not scientific support")
+        elif kind == "decision":
+            if not r.get("question"):
+                p.append(f"{r['id']}: question required")
+            for t in r.get("blocks", []):
+                if t not in self.records["task"]:
+                    p.append(f"{r['id']}: blocks unknown task {t}")
+        elif kind == "lesson":
+            if r.get("kind") not in ("failure", "inefficiency", "success"):
+                p.append(f"{r['id']}: kind must be failure, inefficiency or success")
+            if r.get("scope") not in ("project", "general"):
+                p.append(f"{r['id']}: scope must be project or general")
+            if not r.get("text"):
+                p.append(f"{r['id']}: text required")
+        return p
+
+    def blocking_decisions(self, task_id):
+        return [d for d in self.records["decision"].values()
+                if d["status"] == "pending" and task_id in d.get("blocks", [])]
+
+    def eligibility(self, task):
+        """Return reasons a task cannot start; empty means eligible."""
+        reasons = []
+        if task["status"] != "todo":
+            reasons.append(f"status is {task['status']}")
+        for dep in task.get("depends_on", []):
+            status = self.records["task"].get(dep, {}).get("status", "missing")
+            if status != "done":
+                reasons.append(f"waits for {dep} ({status})")
+        for d in self.blocking_decisions(task["id"]):
+            reasons.append(f"waits for decision {d['id']}")
+        spec = self.records["spec"].get(task.get("spec", ""))
+        if spec and spec["kind"] == "hypothesis" and not spec.get("frozen") \
+                and task.get("tests_hypothesis"):
+            reasons.append(f"{spec['id']} criteria not frozen")
+        if spec and spec.get("status") == "closed":
+            reasons.append(f"{spec['id']} is closed")
+        return reasons
+
+    def eligible(self):
+        return [t for t in self.records["task"].values() if not self.eligibility(t)]
+
+    @staticmethod
+    def _overlap(a, b):
+        pa, pb = Path(a).parts, Path(b).parts
+        n = min(len(pa), len(pb))
+        return pa[:n] == pb[:n]
+
+    def transition(self, task_id, target, actor=None, **fields):
+        task = self.get("task", task_id)
+        if target not in TRANSITIONS[task["status"]]:
+            raise StateError(f"{task_id}: cannot move {task['status']} -> {target}")
+        if target == "claimed":
+            reasons = self.eligibility(task)
+            if reasons:
+                raise StateError(f"{task_id} not eligible: " + "; ".join(reasons))
+            if not fields.get("owner"):
+                raise StateError("claim requires --owner")
+            for other in self.records["task"].values():
+                if other["status"] == "claimed":
+                    clash = [(a, b) for a in task.get("paths", []) for b in other.get("paths", [])
+                             if self._overlap(a, b)]
+                    if clash:
+                        raise StateError(f"{task_id} write paths overlap {other['id']} "
+                                         f"(owner {other.get('owner')}): {clash[0]}")
+        if target == "done":
+            cited = [e for e in self.records["evidence"].values() if e.get("task") == task_id]
+            if not cited:
+                raise StateError(f"{task_id}: record evidence citing this task before done")
+        if target in ("blocked", "failed") and not fields.get("reason"):
+            raise StateError(f"{target} requires --reason")
+        if target == "done":
+            fields.setdefault("completed_by", task.get("owner"))
+        if target in ("todo", "done", "cancelled"):
+            fields.setdefault("owner", None)
+        if target in ("todo", "claimed", "done"):
+            fields.setdefault("reason", None)
+        task.update({k: v for k, v in fields.items()})
+        task = {k: v for k, v in task.items() if v is not None}
+        task["status"] = target
+        task["updated"] = now()
+        self.save("task", task, f"status:{target}", actor)
+        return task
+
+    def freeze(self, spec_id, actor=None):
+        spec = self.get("spec", spec_id)
+        if spec.get("frozen"):
+            raise StateError(f"{spec_id} already frozen at {spec['frozen']}")
+        problems = self.record_problems("spec", spec)
+        if problems:
+            raise StateError("; ".join(problems))
+        spec["frozen"] = now()
+        self.save("spec", spec, "freeze", actor)
+        return spec
+
+    def conclude(self, spec_id, hypothesis_id, status, evidence_ids, actor=None):
+        spec = self.get("spec", spec_id)
+        if status not in HYPOTHESIS_STATES[1:]:
+            raise StateError(f"status must be one of {HYPOTHESIS_STATES[1:]}")
+        if not spec.get("frozen"):
+            raise StateError(f"{spec_id}: freeze acceptance criteria before concluding")
+        hypothesis = next((h for h in spec.get("hypotheses", []) if h["id"] == hypothesis_id), None)
+        if not hypothesis:
+            raise StateError(f"{spec_id} has no hypothesis {hypothesis_id}")
+        evidence = [self.get("evidence", e) for e in evidence_ids]
+        if not evidence:
+            raise StateError("conclude requires --evidence")
+        for e in evidence:
+            if e.get("hypothesis") != hypothesis_id or e.get("spec") != spec_id:
+                raise StateError(f"{e['id']} does not bear on {spec_id}/{hypothesis_id}")
+        wanted = {"supported": "supports", "refuted": "refutes"}.get(status)
+        if wanted:
+            usable = [e for e in evidence if e["outcome"] == wanted
+                      and e["level"] in SUPPORTING_LEVELS and e.get("after_freeze")]
+            if not usable:
+                raise StateError(f"'{status}' needs pre-registered {'/'.join(SUPPORTING_LEVELS)} "
+                                 f"evidence with outcome '{wanted}' recorded after freezing; "
+                                 "use 'inconclusive' otherwise")
+        hypothesis.update(status=status, evidence=list(evidence_ids), concluded=now())
+        self.save("spec", spec, f"conclude:{hypothesis_id}:{status}", actor)
+        return spec
+
+    def decide(self, decision_id, choice, by, rationale=""):
+        decision = self.get("decision", decision_id)
+        if decision["status"] != "pending":
+            raise StateError(f"{decision_id} already {decision['status']}")
+        if not choice or not by:
+            raise StateError("decide requires --choice and --by")
+        if decision.get("options") and choice not in decision["options"]:
+            raise StateError(f"choice must be one of {decision['options']}")
+        decision.update(status="decided", decision=choice, by=by, rationale=rationale, decided=now())
+        self.save("decision", decision, "decide", by)
+        return decision
+
+    def validate(self):
+        problems = []
+        for kind, records in self.records.items():
+            for record in records.values():
+                problems.extend(self.record_problems(kind, record))
+        tasks = self.records["task"]
+        state = {}
+
+        def visit(node, trail):
+            if state.get(node) == 1:
+                problems.append("dependency cycle: " + " -> ".join(trail + [node]))
+                return
+            if state.get(node) == 2 or node not in tasks:
+                return
+            state[node] = 1
+            for dep in tasks[node].get("depends_on", []):
+                visit(dep, trail + [node])
+            state[node] = 2
+        for node in tasks:
+            visit(node, [])
+        for t in tasks.values():
+            if t["status"] in ("claimed", "done"):
+                for dep in t.get("depends_on", []):
+                    if tasks.get(dep, {}).get("status") != "done":
+                        problems.append(f"{t['id']} is {t['status']} before dependency {dep} is done")
+            if t["status"] == "done" and not any(e.get("task") == t["id"]
+                                                 for e in self.records["evidence"].values()):
+                problems.append(f"{t['id']} done without evidence")
+        for spec in self.records["spec"].values():
+            for h in spec.get("hypotheses", []):
+                if h.get("status") in ("supported", "refuted"):
+                    wanted = "supports" if h["status"] == "supported" else "refutes"
+                    ok = [e for e in h.get("evidence", [])
+                          if self.records["evidence"].get(e, {}).get("outcome") == wanted
+                          and self.records["evidence"][e].get("level") in SUPPORTING_LEVELS]
+                    if not ok:
+                        problems.append(f"{spec['id']}/{h['id']} {h['status']} without "
+                                        "qualifying analysis/independent evidence")
+        for e in self.records["evidence"].values():
+            if e.get("superseded_by"):
+                continue
+            for name, expected in e.get("sha256", {}).items():
+                path = self.root / name
+                if not path.is_file():
+                    problems.append(f"{e['id']}: artifact missing: {name}")
+                elif hashlib.sha256(path.read_bytes()).hexdigest() != expected:
+                    problems.append(f"{e['id']}: artifact changed since recorded: {name}")
+        return problems
+
+    # -- views ---------------------------------------------------------------
+    def summary(self):
+        tasks = self.records["task"].values()
+        counts = {s: sum(1 for t in tasks if t["status"] == s) for s in TASK_STATES}
+        return {
+            "project": self.meta.get("name", self.root.name),
+            "objectives": self.meta.get("objectives", []),
+            "tasks": counts,
+            "eligible": [t["id"] for t in self.eligible()],
+            "claimed": {t["id"]: t.get("owner") for t in tasks if t["status"] == "claimed"},
+            "blocked": {t["id"]: t.get("reason") for t in tasks if t["status"] == "blocked"},
+            "human_decisions": [d["id"] for d in self.records["decision"].values()
+                                if d["status"] == "pending" and d.get("needs_human")],
+            "hypotheses": {f"{s['id']}/{h['id']}": h.get("status", "untested")
+                           for s in self.records["spec"].values() if s.get("status") != "closed"
+                           for h in s.get("hypotheses", [])},
+        }
+
+
+# -- context packets ---------------------------------------------------------
+def guidance_path(root, relative):
+    """Prefer the project's staged bundle, then this framework checkout."""
+    staged = Path(root) / ".agentg" / relative
+    if staged.is_file():
+        return staged
+    canonical = {"constitution.md": "foundation/constitution.md",
+                 "project.md": None}.get(relative)
+    if relative.startswith("roles/"):
+        canonical = "foundation/" + relative
+    if relative.startswith("skills/"):
+        canonical = relative
+    if canonical and (FRAMEWORK / canonical).is_file():
+        return FRAMEWORK / canonical
+    return None
+
+
+def _fmt(record, keys):
+    return "\n".join(f"- {k}: {record[k] if not isinstance(record[k], list) else '; '.join(map(str, record[k]))}"
+                     for k in keys if record.get(k) not in (None, "", []))
+
+
+def packet_items(project, task_id):
+    """Ordered (tier, name, text, retrieve) tuples. Tier 0 is never omitted."""
+    task = project.get("task", task_id)
+    items = []
+    header = (f"# Task packet {task_id}: {task['title']}\n"
+              f"Project: {project.meta.get('name', project.root.name)}. agentG "
+              f"{(FRAMEWORK / 'VERSION').read_text().strip()}. Generated from "
+              f".agentg/state; do not edit. Status: {task['status']}"
+              f"{', owner ' + task['owner'] if task.get('owner') else ''}.\n"
+              f"Record results with `agentg add evidence task={task_id} ...`; "
+              f"leave a handoff with `agentg handoff {task_id} TEXT`.\n")
+    body = _fmt(task, ["description", "acceptance", "paths", "role", "skills", "depends_on"])
+    out = project.meta.get("outputs", "outputs")
+    items.append((0, "task", header + body + f"\n- outputs: {out}/{task_id}/\n", f"agentg show {task_id}"))
+    constraints = project.meta.get("constraints", [])
+    if constraints:
+        items.append((0, "constraints", "## Project constraints (binding)\n" +
+                      "\n".join(f"- {c}" for c in constraints) + "\n", "project.json"))
+    spec = project.records["spec"].get(task.get("spec", ""))
+    if spec:
+        text = f"## Specification {spec['id']} ({spec['kind']}): {spec['title']}\n"
+        text += _fmt(spec, ["question", "acceptance", "controls", "alternatives",
+                            "stopping_rule", "frozen"]) + "\n"
+        for h in spec.get("hypotheses", []):
+            text += f"- {h['id']} [{h.get('status', 'untested')}]: {h['statement']} => predicts {h['prediction']}\n"
+        text += ("Execution success is not support. Conclude only with "
+                 "`agentg conclude`; negative or inconclusive results are valid.\n")
+        items.append((0, "spec", text, f"agentg show {spec['id']}"))
+    blocking = project.blocking_decisions(task_id)
+    if blocking:
+        items.append((0, "decisions", "## Pending decisions blocking this task\n" + "\n".join(
+            f"- {d['id']}: {d['question']} (needs human: {d.get('needs_human')})"
+            for d in blocking) + "\n", "agentg status"))
+    path = guidance_path(project.root, "constitution.md")
+    if path:
+        items.append((0, "constitution", path.read_text(), str(path)))
+    if task.get("handoff"):
+        items.append((1, "handoff", f"## Latest handoff\n{task['handoff']}\n", f"agentg show {task_id}"))
+    if task.get("role"):
+        path = guidance_path(project.root, f"roles/{task['role']}.md")
+        if path:
+            items.append((1, f"role:{task['role']}", path.read_text(), str(path)))
+    for dep in task.get("depends_on", []):
+        evidence = [e for e in project.records["evidence"].values() if e.get("task") == dep]
+        text = f"## Result of dependency {dep}\n" + "\n".join(
+            f"- {e['id']} [{e['level']}, {e['outcome']}]: {e['summary']}" for e in evidence) + "\n"
+        items.append((2, f"dependency:{dep}", text, f"agentg show {dep}"))
+    for skill in task.get("skills", []):
+        path = guidance_path(project.root, f"skills/{skill}/SKILL.md")
+        if path:
+            items.append((3, f"skill:{skill}", path.read_text(), str(path)))
+    profile = project.root / ".agentg/project.md"
+    if profile.is_file():
+        items.append((4, "project-profile", profile.read_text(), ".agentg/project.md"))
+    return items
+
+
+def build_packet(project, task_id, budget=None, ratio=None):
+    budget = budget or project.meta.get("context_budget_tokens", DEFAULT_BUDGET)
+    ratio = ratio or project.meta.get("chars_per_token", CHARS_PER_TOKEN)
+    items = packet_items(project, task_id)
+    essential = sum(tokens(t, ratio) for tier, _, t, _ in items if tier == 0)
+    if essential > budget:
+        detail = ", ".join(f"{n}={tokens(t, ratio)}" for tier, n, t, _ in items if tier == 0)
+        raise StateError(f"Essential context needs ~{essential} tokens, over budget {budget} "
+                         f"({detail}). Raise --budget; essential items are never truncated.")
+    footer_reserve = 120
+    used, included, omitted = essential, [], []
+    for tier, name, text, retrieve in items:
+        if tier == 0:
+            included.append((name, text))
+            continue
+        size = tokens(text, ratio)
+        if used + size + footer_reserve <= budget:
+            included.append((name, text))
+            used += size
+        else:
+            omitted.append((name, size, retrieve))
+    footer = ""
+    if omitted:
+        footer = "\n## Omitted to fit budget (retrieve only if needed)\n" + "\n".join(
+            f"- {n} (~{s} tokens): {r}" for n, s, r in omitted) + "\n"
+    text = "\n".join(t.rstrip() + "\n" for _, t in included) + footer
+    stats = {"budget": budget, "estimated_tokens": tokens(text, ratio), "chars_per_token": ratio,
+             "included": {n: tokens(t, ratio) for n, t in included},
+             "omitted": {n: s for n, s, _ in omitted}}
+    return text, stats
+
+
+# -- adoption --------------------------------------------------------------------
+def init_state(target, name, apply=False):
+    target = Path(target).absolute()
+    path = target / ".agentg/state/project.json"
+    if path.exists() or path.is_symlink():
+        raise StateError(f"State already exists: {path}")
+    meta = {"format": 1, "name": name or target.name, "objectives": [],
+            "constraints": [], "context_budget_tokens": DEFAULT_BUDGET, "outputs": "outputs"}
+    if apply:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with path.open("x") as handle:
+            handle.write(json.dumps(meta, indent=2) + "\n")
+    return path, meta
+
+
+def worktree(project, task_id):
+    """Create an isolated Git worktree and branch for a claimed task."""
+    base = project.meta.get("worktree_root") or str(project.root.parent / (project.root.name + "-worktrees"))
+    path = Path(base) / task_id
+    subprocess.run(["git", "-C", str(project.root), "worktree", "add", "-b", f"agentg/{task_id}",
+                    str(path)], check=True, capture_output=True, text=True)
+    return path

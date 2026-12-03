@@ -1,0 +1,16 @@
+{
+  "completed_by": "claude-opus-5.5",
+  "created": "2026-12-03T17:24:41+00:00",
+  "depends_on": [
+    "T002"
+  ],
+  "id": "T005",
+  "paths": [
+    "tools/agentg_dashboard.py"
+  ],
+  "role": "implementation-agent",
+  "spec": "S001",
+  "status": "done",
+  "title": "Static dashboard",
+  "updated": "2026-12-03T17:24:47+00:00"
+}

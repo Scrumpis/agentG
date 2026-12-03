@@ -1,0 +1,16 @@
+{
+  "created": "2026-12-03T17:24:41+00:00",
+  "depends_on": [
+    "T003",
+    "T004"
+  ],
+  "id": "T008",
+  "paths": [
+    "evals/behavioral"
+  ],
+  "role": "validation-engineer",
+  "spec": "S002",
+  "status": "todo",
+  "tests_hypothesis": "H1",
+  "title": "Behavioral pilot across three conditions"
+}

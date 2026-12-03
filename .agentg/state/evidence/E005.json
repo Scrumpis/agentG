@@ -1,0 +1,14 @@
+{
+  "artifacts": [
+    "tools/agentg_dashboard.py"
+  ],
+  "created": "2026-12-03T17:24:42+00:00",
+  "id": "E005",
+  "level": "regression",
+  "outcome": "n/a",
+  "sha256": {
+    "tools/agentg_dashboard.py": "bb06d6738187b73a07117d48ea68fc16e93dd57e0e6f071ca4c7a43afb07ada3"
+  },
+  "summary": "Dashboard sections and HTML escaping tested",
+  "task": "T005"
+}

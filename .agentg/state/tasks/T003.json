@@ -1,0 +1,16 @@
+{
+  "completed_by": "claude-opus-5.5",
+  "created": "2026-12-03T17:24:41+00:00",
+  "depends_on": [
+    "T002"
+  ],
+  "id": "T003",
+  "paths": [
+    "tools/agentg.py"
+  ],
+  "role": "implementation-agent",
+  "spec": "S001",
+  "status": "done",
+  "title": "Orchestration CLI and worktrees",
+  "updated": "2026-12-03T17:24:46+00:00"
+}

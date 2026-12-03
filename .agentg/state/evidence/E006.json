@@ -1,0 +1,18 @@
+{
+  "artifacts": [
+    "tools/agentg_state.py",
+    "tests/test_state.py"
+  ],
+  "created": "2026-12-03T17:25:51+00:00",
+  "id": "E006",
+  "level": "regression",
+  "outcome": "n/a",
+  "revision": "ca1632977b2399a51bffb56f9f1b1ca243cdcc6c+dirty",
+  "sha256": {
+    "tests/test_state.py": "198502345091c94fbc550402bc1497e76672578a76abc03ab88345585233358c",
+    "tools/agentg_state.py": "dd1a819bb648b5f9e9ebe5ec2a82a31eaf1ac6e34f15de089a5ab9d168ff673d"
+  },
+  "summary": "23 state tests pass after supersedes/revision change",
+  "supersedes": "E002",
+  "task": "T002"
+}

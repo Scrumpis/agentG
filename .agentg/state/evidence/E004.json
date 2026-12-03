@@ -1,0 +1,9 @@
+{
+  "artifacts": [],
+  "created": "2026-12-03T17:24:42+00:00",
+  "id": "E004",
+  "level": "regression",
+  "outcome": "n/a",
+  "summary": "Packet budget, omission listing and essential-overflow refusal tested",
+  "task": "T004"
+}

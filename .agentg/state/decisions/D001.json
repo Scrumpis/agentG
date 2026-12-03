@@ -1,0 +1,15 @@
+{
+  "blocks": [
+    "T009"
+  ],
+  "created": "2026-12-03T17:24:41+00:00",
+  "id": "D001",
+  "needs_human": true,
+  "options": [
+    "approve",
+    "revise",
+    "reject"
+  ],
+  "question": "Approve agentG 0.2 policy additions and licensing before any downstream pilot?",
+  "status": "pending"
+}

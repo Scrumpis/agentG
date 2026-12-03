@@ -1,18 +1,31 @@
 #!/usr/bin/env python3
-"""Offline foundation staging and integrity checks. Python 3.9+, stdlib only."""
+"""agentG CLI: foundation staging, project state, packets, dashboard. Python 3.9+, stdlib only."""
 
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
 import sys
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import agentg_dashboard as dashboard  # noqa: E402
+import agentg_state as state  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[1]
 ROLES = ("scientific-auditor", "software-auditor", "validation-engineer",
          "implementation-agent")
 SKILLS = ("initialize-project", "independent-validation")
+BOOTSTRAP = """# Project guidance (agentG)
+
+Run `agentg resume`, then `agentg context TASK` for a bounded task packet with
+binding constraints, constitution and role (`agentg` = python3 AGENTG/tools/agentg.py).
+Change state only through `agentg`; dashboards and summaries are generated.
+Without project state, read .agentg/constitution.md and .agentg/project.md.
+Existing project instructions and task authorization take precedence.
+"""
 
 
 def digest(data):
@@ -39,15 +52,7 @@ def payload(claude=False):
         data = (ROOT / source).read_bytes()
         files[target] = data
         sources[source] = digest(data)
-    files["AGENTS.md"] = (
-        "# Scientific project guidance\n\n"
-        "Read [.agentg/constitution.md](.agentg/constitution.md) before substantive work.\n"
-        "Read [.agentg/project.md](.agentg/project.md) for project facts and task boundaries.\n"
-        "Load the relevant role in `.agentg/roles/` only when needed.\n"
-        "Portable skills are in `.agentg/skills/`; discovery copies in `.agents/skills/`\n"
-        "are generated. Complete the project profile before scientific analysis.\n"
-        "Existing scoped project instructions and task authorization remain in force.\n"
-    ).encode()
+    files["AGENTS.md"] = BOOTSTRAP.encode()
     for name in SKILLS:
         files[f".agents/skills/{name}/SKILL.md"] = files[f".agentg/skills/{name}/SKILL.md"]
     if claude:
@@ -121,7 +126,10 @@ def initialize(target, apply=False, claude=False):
             path.parent.mkdir(parents=True, exist_ok=True)
             with path.open("xb") as handle:
                 handle.write(data)
-    if not apply:
+    print(".agentg/state/project.json (project state, excluded from manifest)")
+    if apply:
+        state.init_state(target, target.name, apply=True)
+    else:
         print("No files written. Use --apply within your authorized scope to stage this plan.")
 
 
@@ -181,24 +189,202 @@ def check():
     print("Foundation metadata and catalog checks passed; no behavior or scientific claims verified.")
 
 
+def _project(args):
+    return state.Project(state.find_root(args.root))
+
+
+def _pairs(values):
+    fields = {}
+    for item in values:
+        if "=" not in item:
+            raise ValueError(f"Expected key=value, got: {item}")
+        key, value = item.split("=", 1)
+        fields[key.strip()] = value
+    return fields
+
+
+def _show(record):
+    print(json.dumps(record, indent=2, sort_keys=True))
+
+
+def run_state_command(args):
+    if args.command == "init" and args.state_only:
+        path, meta = state.init_state(args.target, args.name, args.apply)
+        verb = "Created" if args.apply else "Plan only; would create"
+        print(f"{verb} {path}\n" + json.dumps(meta, indent=2))
+        print("\nOptional, after review: add to your existing AGENTS.md (do not replace it):\n"
+              "  Project state: run `agentg resume`, then `agentg context TASK` for a task packet.")
+        return
+    project = _project(args)
+    actor = getattr(args, "actor", None)
+    cmd = args.command
+    if cmd == "add":
+        _show(project.add(args.kind, _pairs(args.fields), actor))
+    elif cmd == "show":
+        kind = next(k for k, v in state.PREFIX.items() if args.id.startswith(v))
+        _show(project.get(kind, args.id))
+    elif cmd == "freeze":
+        _show(project.freeze(args.spec, actor))
+    elif cmd == "next":
+        for task in project.eligible():
+            print(f"{task['id']}  {task['title']}  role={task.get('role', '-')}  "
+                  f"paths={','.join(task.get('paths', [])) or '-'}")
+    elif cmd == "claim":
+        task = project.transition(args.task, "claimed", actor or args.owner, owner=args.owner)
+        if args.worktree:
+            path = state.worktree(project, args.task)
+            task["worktree"] = str(path)
+            project.save("task", task, "worktree", args.owner)
+            print(f"Worktree: {path} (branch agentg/{args.task})")
+        _show(task)
+    elif cmd in ("done", "fail", "block", "release", "unblock", "cancel", "retry"):
+        target = {"done": "done", "fail": "failed", "block": "blocked", "release": "todo",
+                  "unblock": "todo", "cancel": "cancelled", "retry": "todo"}[cmd]
+        extra = {"reason": args.reason} if args.reason else {}
+        _show(project.transition(args.task, target, actor, **extra))
+    elif cmd == "handoff":
+        task = project.get("task", args.task)
+        task["handoff"] = " ".join(args.text)
+        task["handoff_time"] = state.now()
+        project.save("task", task, "handoff", actor)
+        print(f"Handoff recorded for {args.task}; previous handoffs remain in log.jsonl only.")
+    elif cmd == "conclude":
+        _show(project.conclude(args.spec, args.hypothesis, args.status, args.evidence, actor))
+    elif cmd == "decide":
+        _show(project.decide(args.decision, args.choice, args.by, args.rationale or ""))
+    elif cmd == "status":
+        print(json.dumps(project.summary(), indent=2))
+    elif cmd == "resume":
+        summary = project.summary()
+        print(f"Project {summary['project']}: tasks {summary['tasks']}")
+        mine = [t for t in project.records["task"].values() if t["status"] == "claimed"
+                and (not args.owner or t.get("owner") == args.owner)]
+        for task in mine:
+            print(f"IN PROGRESS {task['id']} ({task.get('owner')}): {task['title']}\n"
+                  f"  handoff: {task.get('handoff', 'none')}\n  next: agentg context {task['id']}")
+        if summary["human_decisions"]:
+            print("Waiting for human decisions: " + ", ".join(summary["human_decisions"]))
+        print("Eligible to start: " + (", ".join(summary["eligible"]) or "none"))
+        problems = project.validate()
+        print("State validation: " + ("ok" if not problems else f"{len(problems)} issue(s); run validate"))
+    elif cmd == "context":
+        text, stats = state.build_packet(project, args.task, args.budget)
+        if args.stats:
+            print(json.dumps(stats, indent=2))
+        else:
+            print(text)
+    elif cmd == "validate":
+        problems = project.validate()
+        for problem in problems:
+            print(problem)
+        if problems:
+            raise ValueError(f"{len(problems)} state problem(s)")
+        print("State valid: references, dependencies, transitions, claims and artifact hashes.")
+    elif cmd == "dashboard":
+        out = Path(args.out) if args.out else project.root / ".agentg/build/dashboard.html"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        if args.overview:
+            rows = []
+            for other in [project.root] + [Path(p) for p in args.overview]:
+                proj = state.Project(state.find_root(other))
+                link = proj.root / ".agentg/build/dashboard.html"
+                link.parent.mkdir(parents=True, exist_ok=True)
+                link.write_text(dashboard.render(proj, proj.validate(), link.parent))
+                rows.append((proj.meta.get("name", proj.root.name),
+                             os.path.relpath(link, out.parent), proj.summary(), len(proj.validate())))
+            out.write_text(dashboard.render_overview(rows))
+        else:
+            out.write_text(dashboard.render(project, project.validate(), out.parent))
+        print(f"Wrote {out}")
+    elif cmd == "lessons":
+        lessons = list(project.records["lesson"].values())
+        if args.export:
+            ready = [l for l in lessons if l["scope"] == "general" and not l.get("private", True)]
+            held = len([l for l in lessons if l["scope"] == "general"]) - len(ready)
+            for l in ready:
+                print(f"# Proposed lesson from {project.meta.get('name')} {l['id']}\n\n"
+                      f"- Status: proposed\n- Kind: {l['kind']}\n- Observation: {l['text']}\n"
+                      f"- Evidence: {l.get('evidence', 'not recorded')}\n- Proposed rule: TODO\n"
+                      "- Counterexample: TODO\n- Baseline comparison: TODO\n- Approval: none\n")
+            print(f"{len(ready)} exportable; {held} general lesson(s) held back as private. "
+                  "Nothing was written to the framework repository.", file=sys.stderr)
+        else:
+            for l in lessons:
+                print(f"{l['id']} [{l['kind']}, {l['scope']}{', private' if l.get('private') else ''}] {l['text']}")
+
+
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description="agentG: portable scientific project state and guidance.")
+    parser.add_argument("--root", default=".", help="project directory (searched upward)")
     sub = parser.add_subparsers(dest="command", required=True)
     init = sub.add_parser("init", help="preview or stage additions; never overwrite")
     init.add_argument("target")
     init.add_argument("--apply", action="store_true")
     init.add_argument("--claude", action="store_true")
+    init.add_argument("--state-only", action="store_true",
+                      help="only add .agentg/state/project.json (safe for existing projects)")
+    init.add_argument("--name")
     integrity = sub.add_parser("verify", help="check an initialized bundle against its manifest")
     integrity.add_argument("target")
-    sub.add_parser("check", help="validate foundation metadata and catalog offline")
+    sub.add_parser("check", help="validate foundation metadata, catalog and lessons offline")
+    add = sub.add_parser("add", help="add spec|task|evidence|decision|lesson from key=value pairs")
+    add.add_argument("kind", choices=sorted(state.KINDS))
+    add.add_argument("fields", nargs="*")
+    add.add_argument("--actor")
+    show = sub.add_parser("show", help="print one record")
+    show.add_argument("id")
+    freeze = sub.add_parser("freeze", help="fix a spec's criteria before testing")
+    freeze.add_argument("spec")
+    freeze.add_argument("--actor")
+    sub.add_parser("next", help="list tasks eligible to start")
+    claim = sub.add_parser("claim", help="take ownership of an eligible task")
+    claim.add_argument("task")
+    claim.add_argument("--owner", required=True)
+    claim.add_argument("--worktree", action="store_true", help="create Git worktree agentg/TASK")
+    claim.add_argument("--actor")
+    for name in ("done", "fail", "block", "release", "unblock", "cancel", "retry"):
+        p = sub.add_parser(name, help=f"task transition: {name}")
+        p.add_argument("task")
+        p.add_argument("--reason")
+        p.add_argument("--actor")
+    handoff = sub.add_parser("handoff", help="replace a task's handoff note (bounded)")
+    handoff.add_argument("task")
+    handoff.add_argument("text", nargs="+")
+    handoff.add_argument("--actor")
+    conclude = sub.add_parser("conclude", help="record a hypothesis outcome from evidence")
+    conclude.add_argument("spec")
+    conclude.add_argument("hypothesis")
+    conclude.add_argument("status", choices=state.HYPOTHESIS_STATES[1:])
+    conclude.add_argument("--evidence", nargs="+", default=[])
+    conclude.add_argument("--actor")
+    decide = sub.add_parser("decide", help="record a decision (humans for needs_human)")
+    decide.add_argument("decision")
+    decide.add_argument("--choice", required=True)
+    decide.add_argument("--by", required=True)
+    decide.add_argument("--rationale")
+    sub.add_parser("status", help="machine-readable summary")
+    resume = sub.add_parser("resume", help="recover after interruption or model switch")
+    resume.add_argument("--owner")
+    context = sub.add_parser("context", help="bounded task packet")
+    context.add_argument("task")
+    context.add_argument("--budget", type=int)
+    context.add_argument("--stats", action="store_true")
+    sub.add_parser("validate", help="check state integrity and scientific claim rules")
+    dash = sub.add_parser("dashboard", help="write static HTML dashboard")
+    dash.add_argument("--out")
+    dash.add_argument("--overview", nargs="*", help="other project roots for a cross-project page")
+    lessons = sub.add_parser("lessons", help="list project lessons or print exportable proposals")
+    lessons.add_argument("--export", action="store_true")
     args = parser.parse_args()
     try:
-        if args.command == "init":
+        if args.command == "init" and not args.state_only:
             initialize(args.target, args.apply, args.claude)
         elif args.command == "verify":
             verify(args.target)
-        else:
+        elif args.command == "check":
             check()
+        else:
+            run_state_command(args)
     except (OSError, ValueError, KeyError, subprocess.CalledProcessError) as exc:
         print(str(exc), file=sys.stderr)
         return 1
